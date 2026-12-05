@@ -2,15 +2,36 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Tijaratul Khair — Premium Hijab & Modest Fashion</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8F6F4; color: #1A1818; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F8F6F4;
+      color: #1A1818;
+      overflow-x: hidden;
+    }
     .font-serif-brand { font-family: 'Playfair Display', serif; }
-    .glass-card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(229, 219, 213, 0.6); }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(229, 219, 213, 0.7);
+    }
+    /* Prevent iOS Safari auto-zoom on mobile inputs */
+    @media screen and (max-width: 640px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up { animation: slideUp 0.25s ease-out forwards; }
+    /* Hide scrollbar for clean horizontal pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @media print {
       body * { visibility: hidden; }
       #print-area, #print-area * { visibility: visible; }
@@ -18,33 +39,300 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#4A2E3B] selection:text-white">
+<body class="min-h-screen flex flex-col selection:bg-[#4A2E3B] selection:text-white pb-16 sm:pb-0">
+
+  <!-- Global Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2.5 max-w-sm w-[92vw] sm:w-full pointer-events-none"></div>
+
+  <!-- Global Custom Confirmation Modal (Replaces native confirm) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[110] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-[#EBE3DE] space-y-4 animate-slide-up">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="confirm-title" class="font-bold text-base text-[#1A1818]">Confirm Action</h3>
+          <p id="confirm-message" class="text-xs text-gray-500 mt-0.5">Are you sure you want to proceed?</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-xs font-bold text-gray-600 bg-gray-100 hover:bg-gray-200 transition">Cancel</button>
+        <button id="confirm-ok-btn" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 transition shadow-sm">Yes, Proceed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success & Shareable Parcel Link Modal -->
+  <div id="order-success-modal" class="hidden fixed inset-0 z-[105] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-[#EBE3DE] text-center space-y-5 animate-slide-up">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto shadow-inner">
+        <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+      </div>
+      <div class="space-y-1">
+        <h3 class="font-serif-brand text-2xl font-bold text-[#3A222C]">Order Confirmed!</h3>
+        <p class="text-xs text-gray-500">JazakAllahu Khairan! Your parcel is registered and ready for dispatch.</p>
+      </div>
+      <div id="order-receipt-details" class="bg-[#FAF8F6] rounded-2xl p-4 text-left text-xs space-y-2 border border-[#EBE3DE]"></div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="copy-track-link-btn" class="flex items-center justify-center gap-1.5 bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] py-3 rounded-2xl font-bold text-xs uppercase tracking-wider transition border border-[#E5DCD4]">
+          <i data-lucide="share-2" class="w-4 h-4"></i> Copy Track Link
+        </button>
+        <button id="open-track-now-btn" class="flex items-center justify-center gap-1.5 bg-[#3A222C] hover:bg-[#28171E] text-white py-3 rounded-2xl font-bold text-xs uppercase tracking-wider transition shadow-md">
+          <i data-lucide="truck" class="w-4 h-4"></i> Track Parcel
+        </button>
+      </div>
+      <a id="receipt-whatsapp-btn" href="#" target="_blank" class="flex items-center justify-center gap-2 w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-2xl font-bold text-xs uppercase tracking-wider transition shadow-md">
+        <i data-lucide="message-circle" class="w-4 h-4"></i> Share Order on WhatsApp
+      </a>
+      <button onclick="closeOrderSuccessModal()" class="text-xs font-bold text-gray-400 hover:text-[#3A222C] underline">
+        Continue Shopping
+      </button>
+    </div>
+  </div>
+
+  <!-- Secret Admin Login Modal (Triggered ONLY by typing "Acess@ADMIN" in Search Bar) -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-[115] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-[#EBE3DE] space-y-4 animate-slide-up">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-[#3A222C] text-amber-300 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </div>
+          <h3 class="font-bold font-serif-brand text-lg text-[#3A222C]">Authorized Access</h3>
+        </div>
+        <button onclick="closeAdminLoginModal()" class="p-1.5 rounded-full hover:bg-gray-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <p class="text-xs text-gray-500">Enter your admin username and password to manage Tijaratul Khair.</p>
+      <div class="space-y-3">
+        <div>
+          <label class="text-[11px] font-bold uppercase text-gray-600">Username</label>
+          <input type="text" id="admin-login-un" autocomplete="off" placeholder="Enter Username" class="w-full mt-1 px-4 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-medium bg-[#FAFAFA] focus:outline-none focus:border-[#3A222C]">
+        </div>
+        <div>
+          <label class="text-[11px] font-bold uppercase text-gray-600">Password</label>
+          <input type="password" id="admin-login-pw" onkeydown="if(event.key==='Enter') verifyAdminCredentials()" placeholder="Enter Password" class="w-full mt-1 px-4 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-medium bg-[#FAFAFA] focus:outline-none focus:border-[#3A222C]">
+        </div>
+      </div>
+      <button onclick="verifyAdminCredentials()" class="w-full bg-[#3A222C] hover:bg-[#28171E] text-white py-3 rounded-2xl font-bold text-xs uppercase tracking-wider transition shadow-md">
+        Login to Dashboard
+      </button>
+    </div>
+  </div>
+
+  <!-- AI Virtual Try-On Studio Modal -->
+  <div id="virtual-tryon-modal" class="hidden fixed inset-0 z-[108] bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-7 shadow-2xl border border-[#EBE3DE] space-y-5 max-h-[94vh] overflow-y-auto animate-slide-up">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#3A222C] to-pink-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="wand-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold font-serif-brand text-lg sm:text-xl text-[#3A222C]">AI Virtual Try-On Studio</h3>
+            <p class="text-[11px] text-gray-500">Upload your full-body or portrait photo & pick a color to see yourself wearing it!</p>
+          </div>
+        </div>
+        <button onclick="closeVirtualTryOn()" class="p-2 rounded-full hover:bg-gray-100 shrink-0"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Step 1: Select Outfit, Color & Upload Photo -->
+        <div class="space-y-4">
+          <div>
+            <label class="text-[11px] font-bold uppercase tracking-wider text-gray-600 block mb-1">1. Select Hijab / Dress</label>
+            <select id="tryon-product-select" onchange="onTryOnProductChange()" class="w-full px-3.5 py-2.5 rounded-2xl border border-[#E5DCD4] bg-[#FAFAFA] text-xs font-bold text-[#1A1818]">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div>
+            <label class="text-[11px] font-bold uppercase tracking-wider text-gray-600 block mb-1.5">2. Choose Outfit Color</label>
+            <div id="tryon-color-pills" class="flex flex-wrap gap-2"></div>
+            <input type="hidden" id="tryon-selected-color" value="Standard">
+          </div>
+
+          <div>
+            <label class="text-[11px] font-bold uppercase tracking-wider text-gray-600 block mb-1.5">3. Upload Your Full Body / Portrait Photo</label>
+            <label for="tryon-photo-input" class="cursor-pointer flex flex-col items-center justify-center border-2 border-dashed border-[#D5C7CE] hover:border-[#3A222C] rounded-2xl p-4 bg-[#FAF8F6] transition text-center">
+              <img id="tryon-user-preview" src="" class="hidden max-h-44 rounded-xl object-contain mb-2 shadow-sm" alt="Uploaded Photo">
+              <div id="tryon-upload-placeholder" class="space-y-1 py-3">
+                <i data-lucide="upload-cloud" class="w-7 h-7 text-[#3A222C] mx-auto"></i>
+                <p class="text-xs font-bold text-[#3A222C]">Tap to Upload Your Photo</p>
+                <p class="text-[10px] text-gray-400">Clear full-body or upper-body photo works best (JPG/PNG)</p>
+              </div>
+              <input type="file" id="tryon-photo-input" accept="image/*" onchange="handleTryOnPhotoUpload(event)" class="hidden">
+            </label>
+          </div>
+
+          <button id="tryon-generate-btn" onclick="generateVirtualTryOn()" class="w-full bg-gradient-to-r from-[#3A222C] to-[#5D3647] hover:from-[#28171E] hover:to-[#452835] text-white py-3.5 rounded-2xl font-bold text-xs uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+            <span>Try On Now with Gemini AI</span>
+          </button>
+        </div>
+
+        <!-- Step 2: Generated Result Display -->
+        <div class="bg-[#FAF8F6] rounded-3xl border border-[#EBE3DE] p-4 flex flex-col justify-between min-h-[300px]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#3A222C]">AI Try-On Preview</span>
+            <span id="tryon-badge-info" class="text-[10px] font-bold text-pink-700 bg-pink-50 px-2.5 py-0.5 rounded-full">Ready</span>
+          </div>
+
+          <div id="tryon-result-stage" class="flex-1 flex flex-col items-center justify-center text-center p-4 rounded-2xl bg-white border border-gray-100">
+            <i data-lucide="shirt" class="w-10 h-10 text-gray-300 mb-2"></i>
+            <p class="text-xs font-bold text-gray-500">Your Virtual Try-On Look Will Appear Here</p>
+            <p class="text-[11px] text-gray-400 mt-1 max-w-xs">Select a color, upload your photo, and tap "Try On Now" to see yourself wearing the outfit.</p>
+          </div>
+
+          <div id="tryon-result-actions" class="hidden grid grid-cols-2 gap-2.5 pt-3">
+            <a id="tryon-download-btn" href="#" download="tijaratul-khair-tryon.png" class="bg-gray-100 hover:bg-gray-200 text-[#1A1818] py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-center transition">
+              Save Photo
+            </a>
+            <button id="tryon-order-btn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition shadow-sm">
+              Order This Look
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Product Modal (Admin) -->
+  <div id="edit-product-modal" class="hidden fixed inset-0 z-[105] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#EBE3DE] space-y-4 max-h-[92vh] overflow-y-auto animate-slide-up">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+        <h3 class="font-bold font-serif-brand text-lg text-[#3A222C]">Edit Hijab / Product Details</h3>
+        <button onclick="closeEditProductModal()" class="p-1.5 rounded-full hover:bg-gray-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <input type="hidden" id="edit-prod-id">
+      <div class="space-y-3">
+        <div>
+          <label class="text-[11px] font-bold uppercase text-gray-500">Product Name</label>
+          <input type="text" id="edit-prod-title" class="w-full mt-1 px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-[11px] font-bold uppercase text-gray-500">Price (৳)</label>
+            <input type="number" id="edit-prod-price" class="w-full mt-1 px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold uppercase text-gray-500">Old Price (৳)</label>
+            <input type="number" id="edit-prod-old-price" class="w-full mt-1 px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-[11px] font-bold uppercase text-gray-500">Category</label>
+            <select id="edit-prod-cat" class="w-full mt-1 px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+              <option value="Georgette">Georgette</option>
+              <option value="Dubai Cherry">Dubai Cherry</option>
+              <option value="Cotton">Cotton</option>
+              <option value="Khimar & Niqab">Khimar & Niqab</option>
+              <option value="Abaya & Dress">Abaya & Dress</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold uppercase text-gray-500">Only * Left in Stock</label>
+            <input type="number" id="edit-prod-stock-count" placeholder="e.g. 5 (0 = hide)" class="w-full mt-1 px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-[11px] font-bold uppercase text-gray-500">Colors (Comma Separated)</label>
+            <input type="text" id="edit-prod-colors" placeholder="Black, Maroon, Nude" class="w-full mt-1 px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold uppercase text-gray-500">Sizes (Comma Separated)</label>
+            <input type="text" id="edit-prod-sizes" placeholder="52, 54, 56, Free Size" class="w-full mt-1 px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <label class="flex items-center gap-2 text-xs font-bold text-[#3A222C] bg-[#FAF8F6] px-3 py-2 rounded-xl border border-[#EBE3DE] cursor-pointer">
+            <input type="checkbox" id="edit-prod-instock" checked class="accent-[#3A222C]"> In Stock
+          </label>
+          <label class="flex items-center gap-2 text-xs font-bold text-amber-800 bg-amber-50 px-3 py-2 rounded-xl border border-amber-200 cursor-pointer">
+            <input type="checkbox" id="edit-prod-limited" class="accent-amber-700"> Limited Stock Label
+          </label>
+          <label class="flex items-center gap-2 text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200 cursor-pointer">
+            <input type="checkbox" id="edit-prod-freedelivery" class="accent-emerald-700"> Free Delivery Label
+          </label>
+        </div>
+        <div>
+          <label class="text-[11px] font-bold uppercase text-gray-500">Image URLs (One per line)</label>
+          <textarea id="edit-prod-images" rows="2" placeholder="https://..." class="w-full mt-1 px-3 py-2 border rounded-2xl text-[11px] font-mono bg-[#FAFAFA]"></textarea>
+        </div>
+        <div>
+          <label class="text-[11px] font-bold uppercase text-gray-500">Description</label>
+          <textarea id="edit-prod-desc" rows="2" class="w-full mt-1 px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]"></textarea>
+        </div>
+      </div>
+      <button id="save-edit-prod-btn" onclick="saveEditedProduct()" class="w-full bg-[#3A222C] hover:bg-[#28171E] text-white py-3 rounded-2xl font-bold text-xs uppercase tracking-wider transition">
+        Save Changes
+      </button>
+    </div>
+  </div>
+
+  <!-- Live Offer Countdown Bar (Configured from Admin Panel) -->
+  <div id="live-offer-banner" class="hidden bg-gradient-to-r from-amber-600 via-rose-700 to-[#3A222C] text-white py-2 px-4 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-center">
+      <span id="offer-banner-label" class="font-bold tracking-wide flex items-center gap-1.5">
+        <i data-lucide="flame" class="w-4 h-4 text-amber-300 shrink-0"></i> Special Eid & Modest Collection Offer!
+      </span>
+      <div id="offer-countdown-timer" class="flex items-center gap-1.5 font-mono font-extrabold text-[11px]">
+        <span class="bg-black/35 px-2 py-0.5 rounded-lg" id="cd-days">00d</span>:
+        <span class="bg-black/35 px-2 py-0.5 rounded-lg" id="cd-hours">00h</span>:
+        <span class="bg-black/35 px-2 py-0.5 rounded-lg" id="cd-mins">00m</span>:
+        <span class="bg-black/35 px-2 py-0.5 rounded-lg text-amber-300" id="cd-secs">00s</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Top Announcement Bar -->
   <div class="bg-[#3A222C] text-[#EFEAE6] text-xs py-2.5 px-4 text-center tracking-wider font-medium flex items-center justify-center gap-2">
-    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
-    <span>Free Home Delivery & Cash on Delivery All Over Bangladesh | Helpline: <a href="tel:01314884277" class="underline font-semibold text-white">01314884277</a></span>
+    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+    <span>Auto Steadfast Delivery • AI Virtual Try-On • bKash, Nagad, Card & COD | Helpline: <a href="tel:01314884277" class="underline font-semibold text-white">01314884277</a></span>
   </div>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-[#EBE3DE] transition-all">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
-      <a href="/" onclick="navigateHome(event)" class="flex items-center gap-3 group">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#3A222C] to-[#6A4354] flex items-center justify-center text-white font-serif-brand text-2xl font-bold shadow-md group-hover:scale-105 transition">
-          T
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#EBE3DE] transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <a href="/" onclick="navigateHome(event)" id="brand-logo-link" class="flex items-center gap-3 group shrink-0">
+        <!-- Custom Uploaded Logo Image (Matches Dark Charcoal & Gold Theme) -->
+        <img id="navbar-brand-logo-img" src="./logo.jpg" alt="Tijaratul Khair Logo" onload="this.classList.remove('hidden'); document.getElementById('navbar-default-emblem').classList.add('hidden');" onerror="if(!this.dataset.custom){this.classList.add('hidden'); document.getElementById('navbar-default-emblem').classList.remove('hidden');}" class="hidden h-11 sm:h-12 w-auto max-w-[190px] sm:max-w-[230px] rounded-xl object-contain border border-amber-400/50 shadow-md group-hover:scale-105 transition bg-[#1A1818] px-2 py-1">
+
+        <!-- Default Gold & Charcoal Emblem (Shown when no custom logo is uploaded yet) -->
+        <div id="navbar-default-emblem" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-[#1C1917] via-[#2B211E] to-[#3A222C] flex items-center justify-center text-amber-300 shadow-md group-hover:scale-105 transition border border-amber-400/40 relative overflow-hidden">
+          <svg viewBox="0 0 40 40" class="w-8 h-8 fill-none stroke-current" stroke-width="1.5">
+            <circle cx="20" cy="20" r="16" stroke-dasharray="2 2" class="opacity-70"/>
+            <path d="M11 23 C11 15, 20 9, 20 9 C20 9, 29 15, 29 23" stroke-linecap="round"/>
+            <text x="20" y="25" text-anchor="middle" fill="#FCD34D" stroke="none" font-family="Playfair Display, serif" font-weight="bold" font-size="13">TK</text>
+          </svg>
         </div>
-        <div>
-          <h1 class="font-serif-brand text-xl sm:text-2xl font-bold text-[#3A222C] tracking-tight leading-none">Tijaratul Khair</h1>
-          <p class="text-[10px] text-[#8C7A82] tracking-[0.2em] uppercase font-semibold mt-0.5">Modest & Elegant Hijab</p>
+
+        <div id="navbar-brand-text-box">
+          <h1 class="font-serif-brand text-lg sm:text-2xl font-bold text-[#3A222C] tracking-tight leading-none">Tijaratul Khair</h1>
+          <p id="navbar-brand-tagline" class="text-[9px] sm:text-[10px] text-[#8C7A82] tracking-[0.2em] uppercase font-semibold mt-0.5">Trading & Commerce</p>
         </div>
       </a>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- AI Virtual Try-On Quick Launch Button -->
+        <button onclick="openVirtualTryOn()" class="flex items-center gap-1.5 bg-pink-50 hover:bg-pink-100 text-pink-800 px-3 sm:px-3.5 py-2 rounded-2xl text-xs font-bold transition border border-pink-200">
+          <i data-lucide="wand-2" class="w-3.5 h-3.5 text-pink-600"></i>
+          <span class="hidden lg:inline">Virtual Try-On</span>
+        </button>
+
+        <!-- Live Parcel Tracking Button -->
+        <button onclick="openTrackingView()" class="flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 px-3 sm:px-3.5 py-2 rounded-2xl text-xs font-bold transition border border-amber-200">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-700"></i>
+          <span class="hidden md:inline">Track Parcel</span>
+        </button>
+
         <!-- User Google Auth Button -->
         <div id="user-nav-area">
-          <button onclick="loginWithGoogle()" class="flex items-center gap-2 bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] px-4 py-2 rounded-2xl text-xs font-bold transition border border-[#E5DCD4]">
+          <button onclick="loginWithGoogle()" class="flex items-center gap-2 bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] px-3 sm:px-4 py-2 rounded-2xl text-xs font-bold transition border border-[#E5DCD4]">
             <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-4 h-4" alt="G">
-            <span>Google Login</span>
+            <span class="hidden sm:inline">Login</span>
           </button>
         </div>
 
@@ -59,7 +347,7 @@
   </header>
 
   <!-- Main View Container -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
     <!-- Loading Spinner -->
     <div id="loading-spinner" class="flex flex-col items-center justify-center py-32">
       <div class="w-12 h-12 border-4 border-[#3A222C] border-t-transparent rounded-full animate-spin"></div>
@@ -67,72 +355,213 @@
     </div>
 
     <!-- STOREFRONT HOME VIEW -->
-    <section id="view-store" class="hidden space-y-10">
-      <!-- Hero Banner -->
-      <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#2B1720] via-[#4A2D3A] to-[#6A4554] text-white p-8 sm:p-14 shadow-xl">
-        <div class="absolute -right-10 -bottom-10 w-80 h-80 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
-        <div class="max-w-xl space-y-5 relative z-10">
-          <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase text-amber-200 border border-white/10">
-            <i data-lucide="crown" class="w-3.5 h-3.5"></i> New Collection 2026
-          </span>
-          <h2 class="text-3xl sm:text-5xl font-bold font-serif-brand leading-tight">Elegance & Modesty in Every Fold</h2>
-          <p class="text-sm sm:text-base text-white/85 leading-relaxed font-light">Discover premium Dubai Cherry, soft Georgette, Cotton, and Khimar collections crafted for absolute comfort and grace.</p>
-          <div class="pt-2 flex flex-wrap gap-3.5">
-            <a href="#products-grid" class="bg-white text-[#3A222C] font-bold px-6 py-3 rounded-2xl text-xs uppercase tracking-wider hover:bg-[#F4EFEA] transition shadow-lg">Explore Collection</a>
-            <a href="https://wa.me/8801314884277" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-2xl text-xs uppercase tracking-wider transition shadow-lg flex items-center gap-2">
-              <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Order
-            </a>
+    <section id="view-store" class="hidden space-y-8 sm:space-y-10">
+      <!-- Hero Banner with YouTube Video Showcase Card -->
+      <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#26141C] via-[#452835] to-[#684151] text-white p-6 sm:p-12 shadow-xl">
+        <div class="absolute -right-10 -bottom-10 w-80 h-80 bg-amber-300/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+          <!-- Left Text & CTA -->
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase text-amber-200 border border-white/15">
+              <i data-lucide="crown" class="w-3.5 h-3.5"></i> New Collection 2026
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-bold font-serif-brand leading-tight">Elegance & Modesty in Every Fold</h2>
+            <p class="text-sm sm:text-base text-white/85 leading-relaxed font-light">Discover premium Dubai Cherry, soft Georgette, Cotton, and Khimar collections with AI Virtual Try-On & automated Steadfast delivery.</p>
+            <div class="pt-1 flex flex-wrap gap-3">
+              <a href="#products-grid" class="bg-white text-[#3A222C] font-bold px-6 py-3 rounded-2xl text-xs uppercase tracking-wider hover:bg-[#F4EFEA] transition shadow-lg">Explore Collection</a>
+              <button onclick="openVirtualTryOn()" class="bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white font-bold px-5 py-3 rounded-2xl text-xs uppercase tracking-wider transition shadow-lg flex items-center gap-2">
+                <i data-lucide="wand-2" class="w-4 h-4"></i> AI Virtual Try-On
+              </button>
+            </div>
+          </div>
+
+          <!-- Right YouTube Video Showcase Card (Configured from Admin Panel) -->
+          <div class="lg:col-span-5">
+            <div id="hero-yt-card" class="rounded-3xl overflow-hidden bg-black/40 border border-white/20 shadow-2xl backdrop-blur-md">
+              <div id="hero-yt-player-wrapper" class="relative aspect-video bg-[#1A1014] group cursor-pointer" onclick="playHeroYoutubeVideo()">
+                <img id="hero-yt-thumb" src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80" alt="Collection Video" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-between p-4">
+                  <span class="self-start inline-flex items-center gap-1.5 bg-rose-600 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow">
+                    <i data-lucide="play-circle" class="w-3 h-3"></i> Watch Lookbook
+                  </span>
+                  <div class="flex items-center justify-between gap-3">
+                    <p id="hero-yt-title" class="text-xs sm:text-sm font-bold text-white line-clamp-2">Tijaratul Khair — Premium Hijab & Modest Lookbook</p>
+                    <div class="w-11 h-11 rounded-full bg-white text-[#3A222C] flex items-center justify-center shrink-0 shadow-xl group-hover:scale-110 transition">
+                      <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust & Feature Badges Strip -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+        <div onclick="openVirtualTryOn()" class="cursor-pointer bg-white p-4 rounded-2xl border border-[#EBE3DE] hover:border-pink-400 flex items-center gap-3 shadow-sm transition">
+          <div class="w-9 h-9 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center shrink-0">
+            <i data-lucide="wand-2" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-[#1A1818]">AI Virtual Try-On</p>
+            <p class="text-[11px] text-gray-500">Try on your photo</p>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] flex items-center gap-3 shadow-sm">
+          <div class="w-9 h-9 rounded-xl bg-[#F4EFEA] text-[#3A222C] flex items-center justify-center shrink-0">
+            <i data-lucide="truck" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-[#1A1818]">Auto Steadfast</p>
+            <p class="text-[11px] text-gray-500">Live Parcel Tracking</p>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] flex items-center gap-3 shadow-sm">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+            <i data-lucide="banknote" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-[#1A1818]">COD & Online Pay</p>
+            <p class="text-[11px] text-gray-500">bKash, Nagad & Card</p>
+          </div>
+        </div>
+        <div onclick="toggleGeminiChat(true)" class="cursor-pointer bg-white p-4 rounded-2xl border border-[#EBE3DE] hover:border-[#3A222C] flex items-center gap-3 shadow-sm transition">
+          <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center shrink-0">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-[#1A1818]">Gemini AI Assistant</p>
+            <p class="text-[11px] text-gray-500">24/7 Hijab & Order Help</p>
           </div>
         </div>
       </div>
 
       <!-- Search & Category Filter Section -->
       <div id="products-grid" class="space-y-6">
-        <div class="flex flex-col md:flex-row gap-4 justify-between items-center bg-white p-4 rounded-3xl border border-[#EBE3DE] shadow-xs">
+        <div class="flex flex-col lg:flex-row gap-4 justify-between items-center bg-white p-4 rounded-3xl border border-[#EBE3DE] shadow-sm">
           <!-- Categories -->
-          <div id="category-pills" class="flex gap-2 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
-            <button onclick="filterCategory('All')" class="cat-btn active px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#3A222C] text-white transition shadow-sm">All Hijabs</button>
-            <button onclick="filterCategory('Georgette')" class="cat-btn px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Georgette</button>
-            <button onclick="filterCategory('Dubai Cherry')" class="cat-btn px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Dubai Cherry</button>
-            <button onclick="filterCategory('Cotton')" class="cat-btn px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Cotton</button>
-            <button onclick="filterCategory('Khimar & Niqab')" class="cat-btn px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Khimar & Niqab</button>
+          <div id="category-pills" class="flex gap-2 overflow-x-auto no-scrollbar w-full lg:w-auto pb-1 lg:pb-0">
+            <button onclick="filterCategory('All')" class="cat-btn active px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#3A222C] text-white transition shadow-sm whitespace-nowrap">All Hijabs</button>
+            <button onclick="filterCategory('Georgette')" class="cat-btn px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition whitespace-nowrap">Georgette</button>
+            <button onclick="filterCategory('Dubai Cherry')" class="cat-btn px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition whitespace-nowrap">Dubai Cherry</button>
+            <button onclick="filterCategory('Cotton')" class="cat-btn px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition whitespace-nowrap">Cotton</button>
+            <button onclick="filterCategory('Khimar & Niqab')" class="cat-btn px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition whitespace-nowrap">Khimar & Niqab</button>
+            <button onclick="filterCategory('Abaya & Dress')" class="cat-btn px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition whitespace-nowrap">Abaya & Dress</button>
           </div>
-          <!-- Search Bar with Secret Admin Trigger (Admin@26) -->
-          <div class="relative w-full md:w-80">
-            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-4 top-3.5"></i>
-            <input type="text" id="search-input" oninput="handleSearchInput(event)" placeholder="Search hijabs or type Admin@26..." class="w-full pl-11 pr-4 py-2.5 rounded-2xl border border-[#E5DCD4] bg-[#FAFAFA] text-xs font-medium focus:outline-none focus:border-[#3A222C] focus:bg-white transition">
+
+          <div class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+            <!-- Sort Selector -->
+            <select id="sort-select" onchange="renderProducts()" class="px-4 py-2.5 rounded-2xl border border-[#E5DCD4] bg-[#FAFAFA] text-xs font-semibold text-[#3A222C] focus:outline-none focus:border-[#3A222C]">
+              <option value="newest">Sort: Newest</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+
+            <!-- Search Bar (Secret Trigger: Typing "Acess@ADMIN" opens Admin Login Modal) -->
+            <div class="relative w-full sm:w-72">
+              <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-4 top-3"></i>
+              <input type="text" id="search-input" oninput="handleSearchInput(event)" placeholder="Search hijabs..." class="w-full pl-11 pr-4 py-2.5 rounded-2xl border border-[#E5DCD4] bg-[#FAFAFA] text-xs font-medium focus:outline-none focus:border-[#3A222C] focus:bg-white transition">
+            </div>
           </div>
         </div>
 
         <!-- Products Grid -->
-        <div id="product-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6"></div>
+        <div id="product-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
       </div>
     </section>
 
-    <!-- SINGLE PRODUCT VIEW -->
-    <section id="view-single-product" class="hidden space-y-6">
-      <button onclick="navigateHome(event)" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#3A222C] hover:underline bg-white px-4 py-2 rounded-xl border border-[#EBE3DE]">
-        <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Collection
-      </button>
+    <!-- REAL-TIME PARCEL TRACKING VIEW -->
+    <section id="view-tracking" class="hidden max-w-3xl mx-auto space-y-6">
+      <div class="flex items-center justify-between">
+        <button onclick="navigateHome(event)" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#3A222C] hover:underline bg-white px-4 py-2.5 rounded-2xl border border-[#EBE3DE] shadow-sm">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Store
+        </button>
+        <span class="text-xs font-bold text-[#8C7A82] uppercase tracking-wider">Real-Time Courier Tracking</span>
+      </div>
 
-      <div id="single-product-container" class="bg-white rounded-3xl border border-[#EBE3DE] p-6 sm:p-10 shadow-sm grid md:grid-cols-2 gap-10">
+      <div class="bg-white p-6 sm:p-8 rounded-3xl border border-[#EBE3DE] shadow-sm space-y-5">
+        <div class="text-center space-y-1.5">
+          <h2 class="text-2xl sm:text-3xl font-bold font-serif-brand text-[#3A222C]">Track Your Parcel</h2>
+          <p class="text-xs text-gray-500">Enter your Unique Parcel ID (e.g. <strong>TK-101</strong>) or Mobile Number to see live delivery progress.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 max-w-lg mx-auto">
+          <input type="text" id="track-input-id" onkeydown="if(event.key==='Enter') handleTrackSearch()" placeholder="Enter Parcel ID (e.g. TK-101) or Phone" class="flex-1 px-4 py-3 border border-[#E5DCD4] rounded-2xl text-xs font-bold bg-[#FAFAFA] focus:outline-none focus:border-[#3A222C]">
+          <button onclick="handleTrackSearch()" class="bg-[#3A222C] hover:bg-[#28171E] text-white px-6 py-3 rounded-2xl font-bold text-xs uppercase tracking-wider transition shadow-md">
+            Track Now
+          </button>
+        </div>
+      </div>
+
+      <div id="tracking-result-container" class="hidden bg-white p-6 sm:p-8 rounded-3xl border border-[#EBE3DE] shadow-sm space-y-6">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- SINGLE PRODUCT VIEW (With Multi-Image Gallery, Sizes, Virtual Try-On & Product Gemini Assistant) -->
+    <section id="view-single-product" class="hidden space-y-6">
+      <div class="flex items-center justify-between gap-3">
+        <button onclick="navigateHome(event)" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#3A222C] hover:underline bg-white px-4 py-2.5 rounded-2xl border border-[#EBE3DE] shadow-sm">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Collection
+        </button>
+        <button id="single-tryon-top-btn" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-pink-50 text-pink-800 border border-pink-200 px-4 py-2.5 rounded-2xl hover:bg-pink-100 transition">
+          <i data-lucide="wand-2" class="w-4 h-4 text-pink-600"></i> Virtual Try-On
+        </button>
+      </div>
+
+      <div id="single-product-container" class="bg-white rounded-3xl border border-[#EBE3DE] p-5 sm:p-10 shadow-sm grid md:grid-cols-2 gap-8 sm:gap-10">
         <!-- Loaded dynamically -->
+      </div>
+
+      <!-- Product-Specific Gemini AI Assistant Card -->
+      <div class="bg-white rounded-3xl border border-[#EBE3DE] p-5 sm:p-8 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#3A222C] to-purple-700 text-amber-300 flex items-center justify-center shadow-sm">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-bold font-serif-brand text-lg text-[#3A222C]">Ask Gemini AI About This Product</h3>
+              <p class="text-xs text-gray-500">Ask about fabric comfort, size fit, styling tips, or color matching.</p>
+            </div>
+          </div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider bg-purple-50 text-purple-800 border border-purple-200 px-3 py-1 rounded-full">Product AI Assistant</span>
+        </div>
+
+        <!-- Quick Questions for this Product -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="askProductGemini('এই ফেব্রিকটি গরমে পরার জন্য কেমন আরামদায়ক হবে?')" class="px-3 py-1.5 rounded-full bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] text-xs font-bold transition">গরমে কেমন আরামদায়ক?</button>
+          <button type="button" onclick="askProductGemini('এই প্রোডাক্টের সাইজ এবং কালার অপশনগুলো বিস্তারিত বলো।')" class="px-3 py-1.5 rounded-full bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] text-xs font-bold transition">সাইজ ও কালার ডিটেইলস</button>
+          <button type="button" onclick="askProductGemini('এটি কীভাবে স্টাইল করলে সবচেয়ে সুন্দর লাগবে?')" class="px-3 py-1.5 rounded-full bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] text-xs font-bold transition">স্টাইলিং টিপস দাও</button>
+        </div>
+
+        <div id="product-gemini-messages" class="space-y-2.5 max-h-64 overflow-y-auto bg-[#FAF8F6] p-4 rounded-2xl border border-[#EBE3DE] text-xs">
+          <p class="text-gray-500 italic">Assalamu Alaikum! এই প্রোডাক্টটি সম্পর্কে যেকোনো প্রশ্ন নিচে লিখুন...</p>
+        </div>
+
+        <div class="flex gap-2">
+          <input type="text" id="product-gemini-input" onkeydown="if(event.key==='Enter') handleSendProductGemini()" placeholder="Ask Gemini AI about fabric, size, or delivery..." class="flex-1 px-4 py-3 rounded-2xl border border-[#E5DCD4] bg-[#FAFAFA] text-xs font-medium focus:outline-none focus:border-[#3A222C] focus:bg-white">
+          <button id="product-gemini-btn" onclick="handleSendProductGemini()" class="bg-[#3A222C] hover:bg-[#28171E] text-white px-5 py-3 rounded-2xl font-bold text-xs uppercase tracking-wider transition shadow-sm flex items-center gap-1.5 shrink-0">
+            <i data-lucide="send" class="w-4 h-4"></i> Ask AI
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- USER PROFILE VIEW -->
     <section id="view-profile" class="hidden space-y-6">
-      <div class="flex items-center justify-between bg-white p-6 rounded-3xl border border-[#EBE3DE]">
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-[#EBE3DE] shadow-sm">
         <div>
           <h2 class="text-2xl font-bold font-serif-brand text-[#3A222C]">My Profile & Orders</h2>
-          <p class="text-xs text-[#8C7A82] mt-0.5">Manage your shipping info and check order history.</p>
+          <p class="text-xs text-[#8C7A82] mt-0.5">Manage your shipping info and track your parcels.</p>
         </div>
-        <button onclick="navigateHome(event)" class="text-xs font-bold uppercase tracking-wider bg-[#3A222C] text-white px-5 py-2.5 rounded-xl">Back to Home</button>
+        <button onclick="navigateHome(event)" class="text-xs font-bold uppercase tracking-wider bg-[#3A222C] text-white px-5 py-2.5 rounded-2xl">Back to Home</button>
       </div>
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white p-6 rounded-3xl border border-[#EBE3DE] space-y-4 shadow-xs h-fit">
+        <div class="bg-white p-6 rounded-3xl border border-[#EBE3DE] space-y-4 shadow-sm h-fit">
           <div class="flex items-center gap-3.5 pb-4 border-b border-gray-100">
-            <img id="prof-photo" src="" class="w-14 h-14 rounded-2xl border object-cover">
+            <img id="prof-photo" src="" class="w-14 h-14 rounded-2xl border object-cover" alt="User">
             <div>
               <h3 id="prof-name" class="font-bold text-sm text-[#3A222C]"></h3>
               <p id="prof-email" class="text-xs text-gray-500"></p>
@@ -141,77 +570,128 @@
           <div class="space-y-3.5 pt-1">
             <div>
               <label class="text-[11px] font-bold uppercase tracking-wider text-gray-600">Phone Number</label>
-              <input type="text" id="prof-phone" placeholder="01XXXXXXXXX" class="w-full mt-1 px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA] focus:bg-white">
+              <input type="tel" id="prof-phone" placeholder="01XXXXXXXXX" class="w-full mt-1 px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA] focus:bg-white">
             </div>
             <div>
               <label class="text-[11px] font-bold uppercase tracking-wider text-gray-600">Delivery Zone</label>
               <select id="prof-zone" class="w-full mt-1 px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA] focus:bg-white">
-                <option value="dhaka">Inside Dhaka (Charge ৳60)</option>
-                <option value="outside">Outside Dhaka (Charge ৳120)</option>
+                <option value="dhaka">Inside Dhaka</option>
+                <option value="outside">Outside Dhaka</option>
               </select>
             </div>
             <div>
               <label class="text-[11px] font-bold uppercase tracking-wider text-gray-600">Complete Address</label>
               <textarea id="prof-address" rows="2" placeholder="House, Road, Area, District" class="w-full mt-1 px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA] focus:bg-white"></textarea>
             </div>
-            <button onclick="saveUserProfile()" class="w-full bg-[#3A222C] text-white py-3 rounded-2xl text-xs font-bold uppercase tracking-wider hover:bg-[#28171E] transition">Save Info</button>
-            <button onclick="logoutUser()" class="w-full text-rose-600 text-xs font-bold py-1 hover:underline">Log Out</button>
+            <button onclick="saveUserProfile()" class="w-full bg-[#3A222C] text-white py-3 rounded-2xl text-xs font-bold uppercase tracking-wider hover:bg-[#28171E] transition">Save Shipping Info</button>
+            <button onclick="logoutUser()" class="w-full text-rose-600 text-xs font-bold py-1.5 hover:underline">Log Out</button>
           </div>
         </div>
-        <div class="md:col-span-2 bg-white p-6 sm:p-8 rounded-3xl border border-[#EBE3DE] space-y-4 shadow-xs">
-          <h3 class="font-bold text-lg font-serif-brand text-[#3A222C]">Order History</h3>
+        <div class="md:col-span-2 bg-white p-6 sm:p-8 rounded-3xl border border-[#EBE3DE] space-y-4 shadow-sm">
+          <h3 class="font-bold text-lg font-serif-brand text-[#3A222C]">My Parcel History</h3>
           <div id="user-orders-list" class="space-y-3 text-xs text-gray-500">Loading orders...</div>
         </div>
       </div>
     </section>
 
-    <!-- ADMIN PANEL VIEW (Unlocked via Admin@26 in search) -->
+    <!-- SECRET ADMIN PANEL VIEW (Unlocked ONLY via "Acess@ADMIN" + Credentials) -->
     <section id="view-admin" class="hidden space-y-6">
-      <div class="bg-white p-6 rounded-3xl border border-[#EBE3DE] flex flex-wrap items-center justify-between gap-4 shadow-xs">
+      <div class="bg-white p-5 sm:p-6 rounded-3xl border border-[#EBE3DE] flex flex-wrap items-center justify-between gap-4 shadow-sm">
         <div>
-          <h2 class="text-2xl font-bold font-serif-brand text-[#3A222C]">Tijaratul Khair Admin Panel</h2>
-          <p class="text-xs text-[#8C7A82]" id="admin-logged-email">Secured Dashboard</p>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <h2 class="text-xl sm:text-2xl font-bold font-serif-brand text-[#3A222C]">Tijaratul Khair Command Center</h2>
+          </div>
+          <p class="text-xs text-[#8C7A82] mt-0.5" id="admin-logged-email">Authenticated Admin Session</p>
         </div>
-        <div class="flex items-center gap-3">
-          <label class="flex items-center gap-2.5 bg-amber-50 border border-amber-200 px-4 py-2 rounded-2xl cursor-pointer">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <label class="flex items-center gap-2 bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-2xl cursor-pointer">
             <input type="checkbox" id="auto-steadfast-toggle" onchange="toggleAutoSteadfast()" class="accent-[#3A222C] w-4 h-4">
-            <span class="text-xs font-bold text-amber-900">Auto-Steadfast API Order</span>
+            <span class="text-xs font-bold text-amber-900">Auto-Send to Steadfast</span>
           </label>
-          <button onclick="navigateHome(event)" class="bg-gray-100 hover:bg-gray-200 text-[#3A222C] px-4 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider">Exit Admin</button>
+          <button onclick="navigateHome(event)" class="bg-gray-100 hover:bg-gray-200 text-[#3A222C] px-4 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider transition">Exit Admin</button>
+        </div>
+      </div>
+
+      <!-- Admin KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] shadow-sm">
+          <p class="text-[11px] font-bold uppercase text-gray-400">Total Orders</p>
+          <p id="stat-total-orders" class="text-2xl font-extrabold text-[#3A222C] mt-1">0</p>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] shadow-sm">
+          <p class="text-[11px] font-bold uppercase text-gray-400">Sent to Steadfast</p>
+          <p id="stat-steadfast-orders" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] shadow-sm">
+          <p class="text-[11px] font-bold uppercase text-gray-400">Gateway Advance Paid</p>
+          <p id="stat-prepaid-total" class="text-2xl font-extrabold text-pink-700 mt-1">৳0</p>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] shadow-sm">
+          <p class="text-[11px] font-bold uppercase text-gray-400">Total Revenue</p>
+          <p id="stat-total-revenue" class="text-2xl font-extrabold text-[#1A1818] mt-1">৳0</p>
         </div>
       </div>
 
       <!-- Admin Tabs -->
-      <div class="flex gap-3 border-b border-[#EBE3DE] pb-3">
-        <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="px-6 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#3A222C] text-white shadow-sm">Manage Orders</button>
-        <button onclick="switchAdminTab('products')" id="tab-btn-products" class="px-6 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-white text-[#3A222C] border border-[#EBE3DE]">Products & Ad Links</button>
+      <div class="flex flex-wrap gap-2.5 border-b border-[#EBE3DE] pb-3">
+        <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#3A222C] text-white shadow-sm transition">Orders & Steadfast</button>
+        <button onclick="switchAdminTab('products')" id="tab-btn-products" class="px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-white text-[#3A222C] border border-[#EBE3DE] transition">Products & Labels</button>
+        <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-white text-[#3A222C] border border-[#EBE3DE] transition">Banners, Countdown & API Setup</button>
       </div>
 
-      <!-- Tab 1: Orders -->
+      <!-- Tab 1: Orders & Steadfast -->
       <div id="admin-tab-orders" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-[#EBE3DE]">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterAdminOrders('all')" class="ord-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#3A222C] text-white">All</button>
+            <button onclick="filterAdminOrders('pending')" class="ord-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#F4EFEA] text-[#3A222C]">Pending / Packed</button>
+            <button onclick="filterAdminOrders('steadfast')" class="ord-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#F4EFEA] text-[#3A222C]">In Steadfast</button>
+            <button onclick="filterAdminOrders('paid')" class="ord-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#F4EFEA] text-[#3A222C]">Online Paid</button>
+          </div>
+          <button onclick="loadAdminOrders()" class="text-xs font-bold text-[#3A222C] hover:underline flex items-center gap-1">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
+          </button>
+        </div>
         <div id="admin-orders-list" class="grid gap-4"></div>
       </div>
 
-      <!-- Tab 2: Products -->
+      <!-- Tab 2: Products (With Multiple Images, Sizes, Stock Count, Limited Stock & Free Delivery) -->
       <div id="admin-tab-products" class="hidden grid md:grid-cols-3 gap-6">
-        <div class="bg-white p-6 rounded-3xl border border-[#EBE3DE] space-y-4 shadow-xs h-fit">
-          <h3 class="font-bold text-base font-serif-brand text-[#3A222C]">Add New Hijab</h3>
-          <input type="text" id="prod-title" placeholder="Hijab Title (e.g. Premium Dubai Cherry)" class="w-full px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+        <div class="bg-white p-6 rounded-3xl border border-[#EBE3DE] space-y-3.5 shadow-sm h-fit">
+          <h3 class="font-bold text-base font-serif-brand text-[#3A222C]">Add New Hijab / Dress</h3>
+          <input type="text" id="prod-title" placeholder="Product Name (e.g. Premium Dubai Cherry)" class="w-full px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
           <div class="grid grid-cols-2 gap-3">
             <input type="number" id="prod-price" placeholder="Price (৳)" class="w-full px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
             <input type="number" id="prod-old-price" placeholder="Old Price (Optional)" class="w-full px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
           </div>
-          <select id="prod-cat" class="w-full px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
-            <option value="Georgette">Georgette</option>
-            <option value="Dubai Cherry">Dubai Cherry</option>
-            <option value="Cotton">Cotton</option>
-            <option value="Khimar & Niqab">Khimar & Niqab</option>
-          </select>
+          <div class="grid grid-cols-2 gap-3">
+            <select id="prod-cat" class="w-full px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+              <option value="Georgette">Georgette</option>
+              <option value="Dubai Cherry">Dubai Cherry</option>
+              <option value="Cotton">Cotton</option>
+              <option value="Khimar & Niqab">Khimar & Niqab</option>
+              <option value="Abaya & Dress">Abaya & Dress</option>
+            </select>
+            <input type="number" id="prod-stock-count" placeholder="Only * Left (e.g. 5)" class="w-full px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+          </div>
           <input type="text" id="prod-colors" placeholder="Colors (comma separated: Black, Maroon, Nude)" class="w-full px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+          <input type="text" id="prod-sizes" placeholder="Sizes (comma separated: 52, 54, 56, Free Size)" class="w-full px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+
+          <div class="flex flex-wrap gap-2.5">
+            <label class="flex items-center gap-2 text-xs font-bold text-amber-800 bg-amber-50 px-3 py-2 rounded-xl border border-amber-200 cursor-pointer">
+              <input type="checkbox" id="prod-limited-stock" class="accent-amber-700"> Limited Stock Label
+            </label>
+            <label class="flex items-center gap-2 text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200 cursor-pointer">
+              <input type="checkbox" id="prod-free-delivery" class="accent-emerald-700"> Free Delivery Label
+            </label>
+          </div>
+
           <textarea id="prod-desc" rows="2" placeholder="Fabric & Size details..." class="w-full px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]"></textarea>
           <div>
-            <label class="text-[11px] font-bold uppercase tracking-wider text-gray-600 block mb-1.5">Hijab Image (Cloudinary)</label>
-            <input type="file" id="prod-image-file" accept="image/*" class="w-full text-xs border rounded-2xl p-2.5 bg-[#FAFAFA]">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-gray-600 block mb-1">Upload Multiple Images (Cloudinary)</label>
+            <input type="file" id="prod-image-file" accept="image/*" multiple class="w-full text-xs border rounded-2xl p-2.5 bg-[#FAFAFA]">
+            <p class="text-[10px] text-gray-400 mt-1">Select 1 or more photos together for gallery view.</p>
           </div>
           <button id="add-prod-btn" onclick="addNewProduct()" class="w-full bg-[#3A222C] text-white py-3 rounded-2xl font-bold text-xs uppercase tracking-wider hover:bg-[#28171E] transition">
             Publish Product
@@ -219,83 +699,463 @@
         </div>
 
         <div class="md:col-span-2 space-y-4">
-          <h3 class="font-bold text-base font-serif-brand text-[#3A222C]">All Products & Direct Ad Links</h3>
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-base font-serif-brand text-[#3A222C]">All Products & Direct Ad Links</h3>
+            <span class="text-xs text-gray-500 font-medium" id="admin-prod-count">0 items</span>
+          </div>
           <div id="admin-products-list" class="grid sm:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Banners, Countdown, Steadfast Courier API & Payment Gateway Settings -->
+      <div id="admin-tab-settings" class="hidden grid lg:grid-cols-2 gap-6">
+        <!-- Card 1: Brand Logo, Hero YouTube Banner, Offer Countdown & Steadfast API -->
+        <div class="space-y-6">
+          <!-- Brand Logo & Top Header Identity -->
+          <div class="bg-white p-6 rounded-3xl border border-[#EBE3DE] space-y-4 shadow-sm">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 border border-amber-200">
+                <i data-lucide="image" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg font-serif-brand text-[#3A222C]">Brand Logo & Identity (Top Navbar)</h3>
+                <p class="text-[11px] text-gray-500">Upload your logo image or paste a URL to display at the top</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center gap-3.5 bg-[#FAF8F6] p-3 rounded-2xl border border-[#EBE3DE]">
+                <img id="admin-logo-preview" src="https://placehold.co/80x80/1C1917/FCD34D?text=TK" class="w-14 h-14 rounded-2xl object-cover border border-amber-400/40 bg-[#1C1917] shrink-0" alt="Logo Preview">
+                <div class="flex-1 space-y-1.5">
+                  <label class="text-[11px] font-bold uppercase text-gray-600 block">Upload Logo Image</label>
+                  <input type="file" id="cfg-logo-file" accept="image/*" onchange="uploadBrandLogoFile(event)" class="w-full text-xs border rounded-xl p-1.5 bg-white">
+                </div>
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold uppercase text-gray-600">Or Logo Image URL</label>
+                <div class="flex gap-2 mt-1">
+                  <input type="text" id="cfg-brand-logo-url" oninput="renderBrandLogo()" placeholder="https://... or ./logo.jpg" class="flex-1 px-4 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-mono bg-[#FAFAFA]">
+                  <button type="button" onclick="clearBrandLogo()" class="px-3 py-2 rounded-2xl bg-rose-50 text-rose-600 text-xs font-bold hover:bg-rose-100 transition">Reset</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-bold uppercase text-gray-600">Logo Display Style</label>
+                  <select id="cfg-brand-logo-style" onchange="renderBrandLogo()" class="w-full mt-1 px-3.5 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-bold bg-[#FAFAFA]">
+                    <option value="full">Full Wide Logo Banner</option>
+                    <option value="emblem">Square Logo + Brand Title</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold uppercase text-gray-600">Brand Tagline</label>
+                  <input type="text" id="cfg-brand-tagline" oninput="renderBrandLogo()" placeholder="Trading & Commerce" class="w-full mt-1 px-3.5 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Media Links Manager (Instagram, TikTok, YouTube, Facebook, WhatsApp) -->
+          <div class="bg-white p-6 rounded-3xl border border-[#EBE3DE] space-y-4 shadow-sm">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center shrink-0 border border-pink-200">
+                <i data-lucide="share-2" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg font-serif-brand text-[#3A222C]">Social Media & Contact Links</h3>
+                <p class="text-[11px] text-gray-500">Edit Instagram, TikTok, YouTube, Facebook & WhatsApp URLs</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-bold uppercase text-pink-700">Instagram Link</label>
+                  <input type="url" id="cfg-social-insta" placeholder="https://instagram.com/yourpage" class="w-full mt-1 px-3.5 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold uppercase text-gray-800">TikTok Link</label>
+                  <input type="url" id="cfg-social-tiktok" placeholder="https://tiktok.com/@yourpage" class="w-full mt-1 px-3.5 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-bold uppercase text-rose-700">YouTube Channel Link</label>
+                  <input type="url" id="cfg-social-yt" placeholder="https://youtube.com/@yourchannel" class="w-full mt-1 px-3.5 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold uppercase text-blue-700">Facebook Page Link</label>
+                  <input type="url" id="cfg-social-fb" placeholder="https://facebook.com/yourpage" class="w-full mt-1 px-3.5 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+                </div>
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold uppercase text-emerald-700">WhatsApp Number (With 880)</label>
+                <input type="text" id="cfg-social-whatsapp" placeholder="8801314884277" class="w-full mt-1 px-3.5 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero YouTube Banner & Offer Countdown Controls -->
+          <div class="bg-white p-6 rounded-3xl border border-[#EBE3DE] space-y-4 shadow-sm">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                <i data-lucide="youtube" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg font-serif-brand text-[#3A222C]">Hero YouTube Banner & Offer Countdown</h3>
+                <p class="text-[11px] text-gray-500">Control storefront top offer countdown & hero video card</p>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label class="text-[11px] font-bold uppercase text-gray-600">Hero YouTube Video URL</label>
+                <input type="text" id="cfg-hero-yt-url" placeholder="https://www.youtube.com/watch?v=..." class="w-full mt-1 px-4 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+              </div>
+              <div>
+                <label class="text-[11px] font-bold uppercase text-gray-600">Hero Video Card Title</label>
+                <input type="text" id="cfg-hero-yt-title" placeholder="Tijaratul Khair — Premium Hijab Lookbook" class="w-full mt-1 px-4 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+              </div>
+
+              <div class="border-t border-gray-100 pt-3 space-y-3">
+                <label class="flex items-center gap-2 text-xs font-bold text-rose-800 bg-rose-50 px-3.5 py-2.5 rounded-2xl border border-rose-200 cursor-pointer">
+                  <input type="checkbox" id="cfg-offer-active" class="accent-rose-700 w-4 h-4"> Show Top Offer Banner & Countdown Timer
+                </label>
+                <div>
+                  <label class="text-[11px] font-bold uppercase text-gray-600">Offer Banner Text</label>
+                  <input type="text" id="cfg-offer-text" placeholder="Eid Flash Sale! Up to 30% Off + Free Delivery!" class="w-full mt-1 px-4 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-medium bg-[#FAFAFA]">
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold uppercase text-gray-600">Offer Countdown End Date & Time</label>
+                  <input type="datetime-local" id="cfg-offer-end" class="w-full mt-1 px-4 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-bold bg-[#FAFAFA]">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Steadfast Courier API Credentials -->
+          <div class="bg-white p-6 rounded-3xl border border-[#EBE3DE] space-y-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="truck" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-lg font-serif-brand text-[#3A222C]">Steadfast Courier API</h3>
+                  <p class="text-[11px] text-gray-500">Works immediately from here + Vercel Env</p>
+                </div>
+              </div>
+              <button type="button" onclick="copySteadfastApiCode()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-wider transition shrink-0">
+                Copy api/steadfast.js
+              </button>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label class="text-[11px] font-bold uppercase text-gray-600">Steadfast API Key (Api-Key)</label>
+                <input type="text" id="cfg-sf-api-key" placeholder="Paste Steadfast Api-Key..." class="w-full mt-1 px-4 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-mono bg-[#FAFAFA]">
+              </div>
+              <div>
+                <label class="text-[11px] font-bold uppercase text-gray-600">Steadfast Secret Key (Secret-Key)</label>
+                <div class="relative mt-1">
+                  <input type="password" id="cfg-sf-secret-key" placeholder="Paste Steadfast Secret-Key..." class="w-full px-4 py-2.5 pr-10 border border-[#E5DCD4] rounded-2xl text-xs font-mono bg-[#FAFAFA]">
+                  <button type="button" onclick="toggleSecretVisibility()" class="absolute right-3 top-2.5 text-gray-400 hover:text-gray-700">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Payment Gateway, Gemini AI Key & Delivery Charges -->
+        <div class="bg-white p-6 rounded-3xl border border-[#EBE3DE] space-y-4 shadow-sm h-fit">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-lg font-serif-brand text-[#3A222C]">Payment Gateway & Gemini AI</h3>
+            <button type="button" onclick="copyPaymentApiCode()" class="bg-[#3A222C] hover:bg-[#28171E] text-white px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-wider transition shrink-0">
+              Copy api/payment.js
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-bold uppercase text-gray-600">Inside Dhaka Charge (৳)</label>
+              <input type="number" id="cfg-dhaka-charge" value="60" class="w-full mt-1 px-4 py-2.5 border rounded-2xl text-xs font-bold bg-[#FAFAFA]">
+            </div>
+            <div>
+              <label class="text-[11px] font-bold uppercase text-gray-600">Outside Dhaka Charge (৳)</label>
+              <input type="number" id="cfg-outside-charge" value="120" class="w-full mt-1 px-4 py-2.5 border rounded-2xl text-xs font-bold bg-[#FAFAFA]">
+            </div>
+          </div>
+
+          <div class="space-y-3 border-t border-gray-100 pt-3">
+            <div>
+              <label class="text-[11px] font-bold uppercase text-[#3A222C]">Online Payment Gateway Provider</label>
+              <select id="cfg-gateway-provider" class="w-full mt-1 px-4 py-2.5 border rounded-2xl text-xs font-bold bg-[#FAFAFA]">
+                <option value="bkash">bKash Official PGW (Direct to bKash Merchant)</option>
+                <option value="sslcommerz">SSLCommerz (bKash + Nagad + Visa/Mastercard)</option>
+                <option value="uddoktapay">UddoktaPay (bKash + Nagad + Rocket + Card)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="text-[11px] font-bold uppercase text-gray-600">Gateway Environment</label>
+              <select id="cfg-gateway-mode" class="w-full mt-1 px-4 py-2.5 border rounded-2xl text-xs font-bold bg-[#FAFAFA]">
+                <option value="live">Live (Production)</option>
+                <option value="sandbox">Sandbox (Test Mode)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-[11px] font-bold uppercase text-gray-600">Gateway App Key / Store ID</label>
+                <input type="text" id="cfg-gw-key1" placeholder="Optional if set in Vercel Env" class="w-full mt-1 px-3 py-2.5 border rounded-2xl text-xs font-mono bg-[#FAFAFA]">
+              </div>
+              <div>
+                <label class="text-[11px] font-bold uppercase text-gray-600">Gateway Secret / Pass</label>
+                <input type="password" id="cfg-gw-key2" placeholder="Optional if set in Vercel Env" class="w-full mt-1 px-3 py-2.5 border rounded-2xl text-xs font-mono bg-[#FAFAFA]">
+              </div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-3">
+              <label class="text-[11px] font-bold uppercase text-purple-800 flex items-center justify-between">
+                <span>Google Gemini AI API Key (Chatbot + Try-On)</span>
+                <a href="https://aistudio.google.com/apikey" target="_blank" class="text-[10px] underline text-blue-600 normal-case">Get Free Key ↗</a>
+              </label>
+              <input type="password" id="cfg-gemini-api-key" placeholder="AIzaSy... (Paste Gemini API Key)" class="w-full mt-1 px-4 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-mono bg-[#FAFAFA]">
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2">
+            <button onclick="saveStoreSettings()" class="w-full bg-[#3A222C] hover:bg-[#28171E] text-white py-3.5 rounded-2xl font-bold text-xs uppercase tracking-wider transition shadow-md">
+              Save All Store, Banner & API Settings
+            </button>
+            <button type="button" onclick="copyVercelJsonCode()" class="w-full bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] border border-[#E5DCD4] py-2.5 rounded-2xl font-bold text-[11px] uppercase tracking-wider transition">
+              Copy vercel.json (Routing Config)
+            </button>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Cart & Checkout Modal -->
-  <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-end">
-    <div class="bg-white w-full max-w-md h-full flex flex-col justify-between p-6 overflow-y-auto shadow-2xl">
-      <div class="space-y-5">
-        <div class="flex items-center justify-between border-b border-gray-100 pb-4">
-          <h3 class="font-bold text-lg font-serif-brand text-[#3A222C]">Shopping Bag</h3>
+  <!-- Cart & Checkout Drawer Modal -->
+  <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col justify-between p-5 sm:p-6 overflow-y-auto shadow-2xl">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-3.5">
+          <div class="flex items-center gap-2">
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-[#3A222C]"></i>
+            <h3 class="font-bold text-lg font-serif-brand text-[#3A222C]">Shopping Bag</h3>
+          </div>
           <button onclick="toggleCartModal(false)" class="p-2 rounded-full hover:bg-gray-100"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <div id="cart-items-container" class="space-y-3"></div>
       </div>
 
       <!-- Checkout Form -->
-      <div id="checkout-form-box" class="border-t border-gray-100 pt-5 mt-4 space-y-4">
-        <div class="space-y-2 bg-[#FAFAFA] p-4 rounded-2xl border border-gray-100">
-          <div class="flex justify-between text-xs font-medium">
+      <div id="checkout-form-box" class="border-t border-gray-100 pt-4 mt-4 space-y-4">
+        <!-- Customer Shipping Info -->
+        <div class="space-y-2.5">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#3A222C]">1. Delivery Information</p>
+          <input type="text" id="chk-name" placeholder="Your Full Name *" class="w-full px-4 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-medium bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-[#3A222C]">
+          <input type="tel" id="chk-phone" placeholder="Mobile Number (01XXXXXXXXX) *" class="w-full px-4 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-medium bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-[#3A222C]">
+          <select id="chk-zone" onchange="updateCartTotals()" class="w-full px-4 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-medium bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-[#3A222C]">
+            <option value="dhaka">Inside Dhaka (৳60)</option>
+            <option value="outside">Outside Dhaka (৳120)</option>
+          </select>
+          <textarea id="chk-address" rows="2" placeholder="Complete Delivery Address (House, Road, Area, Thana) *" class="w-full px-4 py-2.5 border border-[#E5DCD4] rounded-2xl text-xs font-medium bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-[#3A222C]"></textarea>
+        </div>
+
+        <!-- Payment Method Selector (COD vs Automated Online Gateway) -->
+        <div class="space-y-2.5">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#3A222C]">2. Select Payment Option</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="selectPaymentMethod('COD')" id="pay-btn-COD" class="pay-method-btn flex flex-col items-start gap-1 p-3 rounded-2xl border-2 border-[#3A222C] bg-[#F4EFEA] text-left transition">
+              <div class="flex items-center gap-1.5 text-xs font-extrabold text-[#3A222C]">
+                <i data-lucide="truck" class="w-4 h-4"></i> Cash on Delivery
+              </div>
+              <span class="text-[10px] text-gray-600">Pay cash when parcel arrives</span>
+            </button>
+
+            <button type="button" onclick="selectPaymentMethod('ONLINE')" id="pay-btn-ONLINE" class="pay-method-btn flex flex-col items-start gap-1 p-3 rounded-2xl border border-gray-200 bg-white hover:border-pink-400 text-left transition">
+              <div class="flex items-center gap-1.5 text-xs font-extrabold text-pink-700">
+                <i data-lucide="credit-card" class="w-4 h-4"></i> Online Pay
+              </div>
+              <span class="text-[10px] text-gray-600">bKash, Nagad, Rocket & Card</span>
+            </button>
+          </div>
+
+          <!-- Automated Payment Gateway Panel -->
+          <div id="prepayment-box" class="hidden bg-pink-50/70 border border-pink-200 rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-pink-900">Instant Gateway Checkout</span>
+              <span class="text-[10px] font-bold bg-white text-pink-700 px-2 py-0.5 rounded-full border border-pink-200">Auto-Verified</span>
+            </div>
+
+            <div>
+              <label class="text-[10px] font-bold uppercase text-gray-600 block mb-1">Choose Payment Amount:</label>
+              <select id="prepay-plan" onchange="updateCartTotals()" class="w-full px-3 py-2 border border-pink-200 rounded-xl text-xs font-bold bg-white text-[#1A1818]">
+                <option value="full">Pay Full Amount Online (৳0 COD Due)</option>
+                <option value="delivery_only">Pay Delivery Charge Only (Rest on COD)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              <span class="text-[10px] font-extrabold bg-[#E2136E] text-white px-2.5 py-0.5 rounded-md">bKash</span>
+              <span class="text-[10px] font-extrabold bg-[#F6921E] text-white px-2.5 py-0.5 rounded-md">Nagad</span>
+              <span class="text-[10px] font-extrabold bg-[#8C3494] text-white px-2.5 py-0.5 rounded-md">Rocket</span>
+              <span class="text-[10px] font-extrabold bg-slate-800 text-white px-2.5 py-0.5 rounded-md">Visa / Mastercard</span>
+            </div>
+            <p class="text-[11px] text-gray-600 leading-relaxed">
+              You will be redirected to the official secure payment page to authorize with PIN/OTP. Funds settle directly into our merchant account.
+            </p>
+          </div>
+        </div>
+
+        <!-- Order Financial Summary -->
+        <div class="space-y-1.5 bg-[#FAF8F6] p-4 rounded-2xl border border-[#EBE3DE]">
+          <div class="flex justify-between text-xs font-medium text-gray-600">
             <span>Subtotal:</span>
-            <span id="cart-subtotal" class="font-bold">৳0</span>
+            <span id="cart-subtotal" class="font-bold text-[#1A1818]">৳0</span>
           </div>
-          <div class="flex justify-between text-xs font-medium">
+          <div class="flex justify-between text-xs font-medium text-gray-600">
             <span>Delivery Charge:</span>
-            <span id="cart-delivery" class="font-bold">৳60</span>
+            <span id="cart-delivery" class="font-bold text-[#1A1818]">৳60</span>
           </div>
-          <div class="flex justify-between text-sm font-bold text-[#3A222C] border-t border-gray-200 pt-2">
-            <span>Total (Cash on Delivery):</span>
+          <div id="row-advance-paid" class="hidden flex justify-between text-xs font-bold text-emerald-700">
+            <span>Pay Online Now:</span>
+            <span id="cart-advance-paid">৳0</span>
+          </div>
+          <div class="flex justify-between text-sm font-extrabold text-[#3A222C] border-t border-gray-200 pt-2 mt-1">
+            <span id="cart-due-label">Total Payable (COD):</span>
             <span id="cart-total">৳0</span>
           </div>
         </div>
 
-        <div class="space-y-3">
-          <input type="text" id="chk-name" placeholder="Your Full Name *" class="w-full px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
-          <input type="tel" id="chk-phone" placeholder="Mobile Number (01XXXXXXXXX) *" class="w-full px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
-          <select id="chk-zone" onchange="updateCartTotals()" class="w-full px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]">
-            <option value="dhaka">Inside Dhaka (৳60)</option>
-            <option value="outside">Outside Dhaka (৳120)</option>
-          </select>
-          <textarea id="chk-address" rows="2" placeholder="Complete Delivery Address (House, Road, Area) *" class="w-full px-4 py-2.5 border rounded-2xl text-xs font-medium bg-[#FAFAFA]"></textarea>
-        </div>
-
-        <button id="place-order-btn" onclick="submitOrder()" class="w-full bg-[#3A222C] hover:bg-[#28171E] text-white py-3.5 rounded-2xl font-bold text-xs uppercase tracking-wider shadow-lg transition">
-          Confirm Order (COD)
+        <button id="place-order-btn" onclick="submitOrder()" class="w-full bg-[#3A222C] hover:bg-[#28171E] text-white py-3.5 rounded-2xl font-bold text-xs uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2">
+          <span>Confirm Order (COD)</span>
         </button>
       </div>
     </div>
   </div>
 
+  <!-- FLOATING GEMINI AI SHOPPING & PARCEL TRACKING ASSISTANT -->
+  <div class="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-40">
+    <!-- Chat Window -->
+    <div id="gemini-chat-window" class="hidden mb-3 w-[90vw] sm:w-96 bg-white rounded-3xl shadow-2xl border border-[#EBE3DE] overflow-hidden flex flex-col animate-slide-up">
+      <div class="bg-gradient-to-r from-[#2B1720] to-[#4A2D3A] text-white p-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl bg-white/15 flex items-center justify-center text-amber-300">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm leading-tight">Tijaratul Khair AI</h4>
+            <p class="text-[10px] text-emerald-300 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online • Products & Parcel Tracking
+            </p>
+          </div>
+        </div>
+        <button onclick="toggleGeminiChat(false)" class="p-1.5 rounded-full hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Messages List -->
+      <div id="gemini-chat-messages" class="p-4 h-72 overflow-y-auto space-y-3 bg-[#FAF8F6] text-xs">
+        <div class="flex gap-2 items-start">
+          <div class="w-7 h-7 rounded-xl bg-[#3A222C] text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+          </div>
+          <div class="bg-white p-3 rounded-2xl rounded-tl-none border border-[#EBE3DE] text-gray-700 leading-relaxed shadow-sm">
+            Assalamu Alaikum! 👋 আমি <strong>Tijaratul Khair AI Assistant</strong>।<br><br>
+            আপনি আমাদের যেকোনো হিজাবের দাম ও কালার জানতে পারেন অথবা আপনার পার্সেল আইডি (যেমন: <strong>TK-101</strong>) লিখে লাইভ ডেলিভারি স্ট্যাটাস চেক করতে পারেন!
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Suggestions -->
+      <div class="px-3 py-2 bg-white border-t border-gray-100 flex gap-1.5 overflow-x-auto no-scrollbar">
+        <button onclick="sendQuickChat('Dubai Cherry হিজাবের দাম কত?')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] text-[10px] font-bold">Dubai Cherry দাম?</button>
+        <button onclick="sendQuickChat('ডেলিভারি চার্জ কত এবং কতদিন লাগে?')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] text-[10px] font-bold">ডেলিভারি চার্জ?</button>
+        <button onclick="sendQuickChat('আমার পার্সেল ট্র্যাক করতে চাই')" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] text-[10px] font-bold">পার্সেল ট্র্যাক</button>
+      </div>
+
+      <!-- Chat Input -->
+      <div class="p-3 bg-white border-t border-[#EBE3DE] flex items-center gap-2">
+        <input type="text" id="gemini-chat-input" onkeydown="if(event.key==='Enter') handleSendChat()" placeholder="Ask about hijabs or type TK-101..." class="flex-1 px-3.5 py-2.5 rounded-2xl border border-[#E5DCD4] bg-[#FAFAFA] text-xs focus:outline-none focus:border-[#3A222C]">
+        <button id="gemini-send-btn" onclick="handleSendChat()" class="p-2.5 rounded-2xl bg-[#3A222C] hover:bg-[#28171E] text-white transition shadow-sm">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Toggle Button -->
+    <button onclick="toggleGeminiChat()" class="ml-auto flex items-center gap-2 bg-gradient-to-r from-[#2B1720] to-[#4A2D3A] hover:from-[#1E1016] hover:to-[#3A222C] text-white px-4 py-3 rounded-full shadow-xl border border-amber-400/30 transition transform hover:scale-105">
+      <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+      <span class="text-xs font-bold tracking-wide">Ask AI</span>
+    </button>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION BAR (App-Like Experience on Phones) -->
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EBE3DE] px-1 py-1.5 flex items-center justify-around shadow-lg">
+    <button onclick="navigateHome(event)" class="flex flex-col items-center justify-center py-1 px-2.5 text-[#3A222C] active:scale-95 transition">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold mt-0.5">Shop</span>
+    </button>
+    <button onclick="openVirtualTryOn()" class="flex flex-col items-center justify-center py-1 px-2.5 text-pink-700 active:scale-95 transition">
+      <i data-lucide="wand-2" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold mt-0.5">Try-On</span>
+    </button>
+    <button onclick="openTrackingView()" class="flex flex-col items-center justify-center py-1 px-2.5 text-[#3A222C] active:scale-95 transition">
+      <i data-lucide="map-pin" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold mt-0.5">Track</span>
+    </button>
+    <button onclick="toggleCartModal(true)" class="relative flex flex-col items-center justify-center py-1 px-2.5 text-[#3A222C] active:scale-95 transition">
+      <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold mt-0.5">Bag</span>
+      <span id="mobile-cart-badge" class="hidden absolute top-0.5 right-1.5 bg-rose-600 text-white text-[9px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+    </button>
+    <button onclick="currentUser ? openProfileView() : loginWithGoogle()" class="flex flex-col items-center justify-center py-1 px-2.5 text-[#3A222C] active:scale-95 transition">
+      <i data-lucide="user" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold mt-0.5">Account</span>
+    </button>
+  </nav>
+
   <!-- Print Shipping Label Area -->
   <div id="print-area" class="hidden"></div>
 
-  <!-- Footer -->
+  <!-- Footer (Completely Clean - Zero Admin Buttons) -->
   <footer class="bg-white border-t border-[#EBE3DE] mt-16 py-10 px-6 text-xs text-[#8C7A82]">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
-      <div class="text-center sm:text-left space-y-1">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="text-center md:text-left space-y-1">
         <p class="font-serif-brand font-bold text-lg text-[#3A222C]">Tijaratul Khair</p>
         <p>Premium Hijabs & Modest Fashion Collections with Trust.</p>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-6 font-medium">
-        <a href="https://facebook.com" target="_blank" class="hover:text-[#3A222C]">Facebook</a>
-        <a href="https://instagram.com" target="_blank" class="hover:text-[#3A222C]">Instagram</a>
-        <a href="https://wa.me/8801314884277" target="_blank" class="hover:text-[#3A222C]">WhatsApp: 01314884277</a>
-        <span onclick="openAdminView()" class="cursor-pointer text-gray-400 hover:text-[#3A222C] underline">Admin Panel</span>
+
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <div class="flex items-center gap-4 font-bold text-[#3A222C]">
+          <button onclick="openVirtualTryOn()" class="hover:underline transition">AI Virtual Try-On</button>
+          <span>•</span>
+          <button onclick="openTrackingView()" class="hover:underline transition">Track Parcel</button>
+        </div>
+
+        <!-- Dynamic Social Media Links (Instagram, TikTok, YouTube, Facebook, WhatsApp) -->
+        <div id="footer-social-links" class="flex flex-wrap items-center justify-center gap-2"></div>
       </div>
     </div>
   </footer>
 
-  <!-- Firebase & App Script -->
+  <!-- Firebase & Application Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, query, orderBy, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, query, orderBy, where, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    // Firebase Configuration
     const firebaseConfig = {
       apiKey: "AIzaSyAzDHexdNt9uW7HFPlvDqKaXsHVPclUEmo",
       authDomain: "tijaratul-khair.firebaseapp.com",
@@ -314,689 +1174,312 @@
     const db = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
 
+    // Global State
     let allProducts = [];
+    let allAdminOrders = [];
     let cart = JSON.parse(localStorage.getItem('tk_cart') || '[]');
     let currentUser = null;
     let selectedCategory = 'All';
-    let autoSteadfastEnabled = false;
+    let selectedPaymentMethod = 'COD';
+    let currentOrderFilter = 'all';
+    let chatHistory = [];
+    let activeSingleProduct = null;
+    let tryOnUserBase64 = null;
+    let countdownInterval = null;
 
-    async function init() {
-      lucide.createIcons();
-      updateCartUI();
-      await loadSettings();
-      await loadProducts();
-
-      const params = new URLSearchParams(window.location.search);
-      const productId = params.get('p');
-      const isAdmin = params.get('admin');
-
-      document.getElementById('loading-spinner').classList.add('hidden');
-
-      if (isAdmin === 'true') {
-        openAdminView();
-      } else if (productId) {
-        openSingleProduct(productId);
-      } else {
-        document.getElementById('view-store').classList.remove('hidden');
-      }
-    }
-
-    onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
-      const navArea = document.getElementById('user-nav-area');
-
-      if (user) {
-        const userRef = doc(db, "users", user.uid);
-        const userSnap = await getDoc(userRef);
-
-        if (!userSnap.exists()) {
-          await setDoc(userRef, {
-            name: user.displayName || '',
-            email: user.email,
-            photoURL: user.photoURL || '',
-            phone: '',
-            zone: 'dhaka',
-            address: '',
-            createdAt: serverTimestamp()
-          });
-        } else {
-          const data = userSnap.data();
-          if (data.name) document.getElementById('chk-name').value = data.name;
-          if (data.phone) document.getElementById('chk-phone').value = data.phone;
-          if (data.zone) document.getElementById('chk-zone').value = data.zone;
-          if (data.address) document.getElementById('chk-address').value = data.address;
-          updateCartTotals();
-        }
-
-        navArea.innerHTML = `
-          <button onclick="openProfileView()" class="flex items-center gap-2 bg-[#F4EFEA] hover:bg-[#EBE2DA] px-3.5 py-2 rounded-2xl border border-[#E5DCD4]">
-            <img src="${user.photoURL || 'https://ui-avatars.com/api/?name=' + user.email}" class="w-5 h-5 rounded-full object-cover">
-            <span class="text-xs font-bold text-[#3A222C] hidden sm:inline">${user.displayName ? user.displayName.split(' ')[0] : 'Profile'}</span>
-          </button>
-        `;
-      } else {
-        navArea.innerHTML = `
-          <button onclick="loginWithGoogle()" class="flex items-center gap-2 bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] px-4 py-2 rounded-2xl text-xs font-bold transition border border-[#E5DCD4]">
-            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-4 h-4" alt="G">
-            <span>Google Login</span>
-          </button>
-        `;
-      }
-    });
-
-    window.loginWithGoogle = async () => {
-      try {
-        await signInWithPopup(auth, googleProvider);
-      } catch (err) {
-        alert("Login Error: " + err.message + "\n\nNote: Please make sure your Vercel domain is added in Firebase Console > Authentication > Settings > Authorized domains.");
-      }
+    // Store Configuration (Synced with Firestore settings/store_config)
+    let storeConfig = {
+      autoSteadfast: true,
+      brandLogoUrl: '',
+      brandLogoStyle: 'full',
+      brandTagline: 'Trading & Commerce',
+      socialInstagram: 'https://instagram.com',
+      socialTiktok: 'https://tiktok.com',
+      socialYoutube: 'https://youtube.com',
+      socialFacebook: 'https://facebook.com',
+      socialWhatsapp: '8801314884277',
+      steadfastApiKey: '',
+      steadfastSecretKey: '',
+      geminiApiKey: '',
+      dhakaCharge: 60,
+      outsideCharge: 120,
+      gatewayProvider: 'bkash',
+      gatewayMode: 'live',
+      gatewayKey1: '',
+      gatewayKey2: '',
+      heroYoutubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+      heroYoutubeTitle: 'Tijaratul Khair — Premium Hijab & Modest Lookbook',
+      offerBannerActive: false,
+      offerBannerText: 'Special Offer! Order Today & Get Exclusive Discount!',
+      offerEndTime: ''
     };
+// ... existing code ... -->
+    function syncSettingsUI() {
+      const toggle = document.getElementById('auto-steadfast-toggle');
+      if (toggle) toggle.checked = !!storeConfig.autoSteadfast;
 
-    window.logoutUser = async () => {
-      await signOut(auth);
-      window.location.href = "/";
-    };
-
-    async function loadSettings() {
-      try {
-        const snap = await getDoc(doc(db, "settings", "store_config"));
-        if (snap.exists()) {
-          autoSteadfastEnabled = snap.data().autoSteadfast || false;
-          const toggle = document.getElementById('auto-steadfast-toggle');
-          if (toggle) toggle.checked = autoSteadfastEnabled;
-        }
-      } catch (e) { console.log(e); }
-    }
-
-    window.toggleAutoSteadfast = async () => {
-      const val = document.getElementById('auto-steadfast-toggle').checked;
-      await setDoc(doc(db, "settings", "store_config"), { autoSteadfast: val }, { merge: true });
-      autoSteadfastEnabled = val;
-      alert(val ? "Auto-Steadfast Enabled! New orders will be sent directly to Steadfast." : "Auto-Steadfast Disabled.");
-    };
-
-    async function loadProducts() {
-      const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
-      const snapshot = await getDocs(q);
-      allProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderProducts();
-    }
-
-    // Secret Admin Trigger via Search Input (Admin@26)
-    window.handleSearchInput = (e) => {
-      const val = e.target.value.trim();
-      if (val === "Admin@26") {
-        e.target.value = "";
-        openAdminView();
-        return;
-      }
-      renderProducts();
-    };
-
-    window.filterCategory = (cat) => {
-      selectedCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        if (btn.innerText.toLowerCase().includes(cat.toLowerCase()) || (cat === 'All' && btn.innerText.includes('All'))) {
-          btn.className = "cat-btn active px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#3A222C] text-white transition shadow-sm";
-        } else {
-          btn.className = "cat-btn px-5 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition";
-        }
-      });
-      renderProducts();
-    };
-
-    window.renderProducts = () => {
-      const search = document.getElementById('search-input').value.toLowerCase();
-      const container = document.getElementById('product-list');
-
-      const filtered = allProducts.filter(p => {
-        const matchCat = selectedCategory === 'All' || p.category === selectedCategory;
-        const matchSearch = p.title.toLowerCase().includes(search);
-        return matchCat && matchSearch;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="col-span-full text-center py-16 text-gray-400 text-xs font-semibold uppercase tracking-wider">No hijabs found.</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(p => `
-        <div class="bg-white rounded-3xl border border-[#EBE3DE] overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
-          <div onclick="openSingleProduct('${p.id}')" class="cursor-pointer relative aspect-[4/5] bg-gray-100 overflow-hidden">
-            <img src="${p.imageUrl}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-[#3A222C] text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-xs">${p.category}</span>
-          </div>
-          <div class="p-4 space-y-3">
-            <h3 onclick="openSingleProduct('${p.id}')" class="cursor-pointer font-bold text-sm line-clamp-1 hover:text-[#3A222C]">${p.title}</h3>
-            <div class="flex items-center gap-2.5">
-              <span class="font-bold text-[#3A222C] text-base">৳${p.price}</span>
-              ${p.oldPrice ? `<span class="text-xs text-gray-400 line-through">৳${p.oldPrice}</span>` : ''}
-            </div>
-            <button onclick="openSingleProduct('${p.id}')" class="w-full bg-[#3A222C] hover:bg-[#28171E] text-white py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition shadow-sm">
-              View & Order
-            </button>
-          </div>
-        </div>
-      `).join('');
-    };
-
-    window.openSingleProduct = (id) => {
-      const p = allProducts.find(item => item.id === id);
-      if (!p) {
-        alert("Product not found!");
-        window.location.href = "/";
-        return;
-      }
-
-      window.history.pushState({}, '', `?p=${p.id}`);
-
-      document.getElementById('view-store').classList.add('hidden');
-      document.getElementById('view-profile').classList.add('hidden');
-      document.getElementById('view-admin').classList.add('hidden');
-      document.getElementById('view-single-product').classList.remove('hidden');
-
-      const colors = p.colors && p.colors.length ? p.colors : ['Standard'];
-
-      document.getElementById('single-product-container').innerHTML = `
-        <div class="rounded-3xl overflow-hidden bg-gray-100 aspect-[4/5] shadow-inner">
-          <img src="${p.imageUrl}" class="w-full h-full object-cover" alt="${p.title}">
-        </div>
-        <div class="space-y-6 flex flex-col justify-center">
-          <div>
-            <span class="bg-[#F4EFEA] text-[#3A222C] text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full">${p.category}</span>
-            <h1 class="text-2xl sm:text-4xl font-bold font-serif-brand mt-3 text-[#1A1818]">${p.title}</h1>
-            <div class="flex items-center gap-3.5 mt-3">
-              <span class="text-3xl font-bold text-[#3A222C]">৳${p.price}</span>
-              ${p.oldPrice ? `<span class="text-base text-gray-400 line-through">৳${p.oldPrice}</span>` : ''}
-            </div>
-          </div>
-
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed font-light">${p.description || 'Premium quality soft and breathable fabric.'}</p>
-
-          <div>
-            <label class="text-[11px] font-bold uppercase tracking-wider text-gray-500 block mb-2">Select Color:</label>
-            <div class="flex flex-wrap gap-2.5" id="single-color-options">
-              ${colors.map((c, idx) => `
-                <button type="button" onclick="selectSingleColor(this, '${c}')" class="color-choice px-4 py-2 rounded-2xl border text-xs font-bold transition ${idx === 0 ? 'bg-[#3A222C] text-white border-[#3A222C]' : 'bg-[#FAFAFA] text-gray-700 border-gray-200'}">
-                  ${c}
-                </button>
-              `).join('')}
-            </div>
-            <input type="hidden" id="selected-single-color" value="${colors[0]}">
-          </div>
-
-          <div class="flex items-center gap-3">
-            <label class="text-xs font-bold text-gray-500 uppercase tracking-wider">Quantity:</label>
-            <input type="number" id="single-qty" value="1" min="1" max="20" class="w-20 px-3 py-2 border rounded-2xl text-center font-bold text-xs bg-[#FAFAFA]">
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-3 pt-2">
-            <button onclick="addToCart('${p.id}', true)" class="bg-[#3A222C] hover:bg-[#28171E] text-white py-3.5 rounded-2xl font-bold text-xs uppercase tracking-wider shadow-lg transition">
-              Order Now (COD)
-            </button>
-            <button onclick="addToCart('${p.id}', false)" class="border-2 border-[#3A222C] text-[#3A222C] hover:bg-[#F4EFEA] py-3.5 rounded-2xl font-bold text-xs uppercase tracking-wider transition">
-              Add to Bag
-            </button>
-          </div>
-
-          <a href="https://wa.me/8801314884277?text=${encodeURIComponent('Hello, I want to order this hijab: ' + p.title + ' - ' + window.location.href)}" target="_blank" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 rounded-2xl font-bold text-xs uppercase tracking-wider transition shadow-md">
-            <i data-lucide="message-circle" class="w-4 h-4"></i> Order via WhatsApp
-          </a>
-        </div>
-      `;
-      lucide.createIcons();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    window.selectSingleColor = (btn, color) => {
-      document.querySelectorAll('.color-choice').forEach(b => {
-        b.className = "color-choice px-4 py-2 rounded-2xl border text-xs font-bold transition bg-[#FAFAFA] text-gray-700 border-gray-200";
-      });
-      btn.className = "color-choice px-4 py-2 rounded-2xl border text-xs font-bold transition bg-[#3A222C] text-white border-[#3A222C]";
-      document.getElementById('selected-single-color').value = color;
-    };
-
-    window.navigateHome = (e) => {
-      if (e) e.preventDefault();
-      window.history.pushState({}, '', '/');
-      document.getElementById('view-single-product').classList.add('hidden');
-      document.getElementById('view-profile').classList.add('hidden');
-      document.getElementById('view-admin').classList.add('hidden');
-      document.getElementById('view-store').classList.remove('hidden');
-    };
-
-    window.addToCart = (id, openCheckoutNow) => {
-      const p = allProducts.find(item => item.id === id);
-      const color = document.getElementById('selected-single-color')?.value || (p.colors?.[0] || 'Standard');
-      const qty = parseInt(document.getElementById('single-qty')?.value || '1');
-
-      const existing = cart.find(item => item.id === id && item.color === color);
-      if (existing) {
-        existing.qty += qty;
-      } else {
-        cart.push({ id: p.id, title: p.title, price: Number(p.price), imageUrl: p.imageUrl, color, qty });
-      }
-      saveCart();
-      if (openCheckoutNow) {
-        toggleCartModal(true);
-      } else {
-        alert("Added to shopping bag successfully!");
-      }
-    };
-
-    function saveCart() {
-      localStorage.setItem('tk_cart', JSON.stringify(cart));
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const badge = document.getElementById('cart-badge');
-      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
-      if (totalItems > 0) {
-        badge.innerText = totalItems;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-
-      const container = document.getElementById('cart-items-container');
-      if (cart.length === 0) {
-        container.innerHTML = `<p class="text-xs text-gray-400 text-center py-8 font-semibold uppercase tracking-wider">Your bag is empty.</p>`;
-        document.getElementById('checkout-form-box').classList.add('hidden');
-        return;
-      }
-
-      document.getElementById('checkout-form-box').classList.remove('hidden');
-      container.innerHTML = cart.map((item, idx) => `
-        <div class="flex items-center justify-between gap-3 bg-[#FAFAFA] p-3 rounded-2xl border border-gray-100">
-          <img src="${item.imageUrl}" class="w-12 h-14 object-cover rounded-xl shadow-xs">
-          <div class="flex-1">
-            <h4 class="text-xs font-bold line-clamp-1">${item.title}</h4>
-            <p class="text-[11px] text-gray-500 mt-0.5">Color: ${item.color} | ৳${item.price} x ${item.qty}</p>
-          </div>
-          <button onclick="removeCartItem(${idx})" class="text-rose-600 text-xs font-bold p-1 hover:bg-rose-50 rounded-lg">Remove</button>
-        </div>
-      `).join('');
-
-      updateCartTotals();
-    }
-
-    window.removeCartItem = (idx) => {
-      cart.splice(idx, 1);
-      saveCart();
-    };
-
-    window.updateCartTotals = () => {
-      const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
-      const zone = document.getElementById('chk-zone').value;
-      const delivery = zone === 'dhaka' ? 60 : 120;
-      document.getElementById('cart-subtotal').innerText = `৳${subtotal}`;
-      document.getElementById('cart-delivery').innerText = `৳${delivery}`;
-      document.getElementById('cart-total').innerText = `৳${subtotal + delivery}`;
-    };
-
-    window.toggleCartModal = (show) => {
-      document.getElementById('cart-modal').classList.toggle('hidden', !show);
-    };
-
-    window.submitOrder = async () => {
-      const name = document.getElementById('chk-name').value.trim();
-      const phone = document.getElementById('chk-phone').value.trim();
-      const zone = document.getElementById('chk-zone').value;
-      const address = document.getElementById('chk-address').value.trim();
-
-      if (!name || !phone || !address) {
-        alert("Please provide your name, phone number, and address.");
-        return;
-      }
-
-      const btn = document.getElementById('place-order-btn');
-      btn.disabled = true;
-      btn.innerText = "Processing Order...";
-
-      const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
-      const delivery = zone === 'dhaka' ? 60 : 120;
-      const totalAmount = subtotal + delivery;
-      const invoiceId = "TK-" + Math.floor(100000 + Math.random() * 900000);
-
-      const orderData = {
-        invoice: invoiceId,
-        customerName: name,
-        customerPhone: phone,
-        zone,
-        address,
-        items: cart,
-        subtotal,
-        deliveryCharge: delivery,
-        totalAmount,
-        userId: currentUser ? currentUser.uid : null,
-        userEmail: currentUser ? currentUser.email : null,
-        status: 'Pending',
-        steadfastCid: null,
-        createdAt: serverTimestamp()
+      const fields = {
+        'cfg-brand-logo-url': storeConfig.brandLogoUrl || '',
+        'cfg-brand-logo-style': storeConfig.brandLogoStyle || 'full',
+        'cfg-brand-tagline': storeConfig.brandTagline || 'Trading & Commerce',
+        'cfg-social-insta': storeConfig.socialInstagram || '',
+        'cfg-social-tiktok': storeConfig.socialTiktok || '',
+        'cfg-social-yt': storeConfig.socialYoutube || '',
+        'cfg-social-fb': storeConfig.socialFacebook || '',
+        'cfg-social-whatsapp': storeConfig.socialWhatsapp || '8801314884277',
+        'cfg-sf-api-key': storeConfig.steadfastApiKey || '',
+        'cfg-sf-secret-key': storeConfig.steadfastSecretKey || '',
+        'cfg-gemini-api-key': storeConfig.geminiApiKey || '',
+        'cfg-dhaka-charge': storeConfig.dhakaCharge,
+        'cfg-outside-charge': storeConfig.outsideCharge,
+        'cfg-gateway-provider': storeConfig.gatewayProvider,
+        'cfg-gateway-mode': storeConfig.gatewayMode,
+        'cfg-gw-key1': storeConfig.gatewayKey1 || '',
+        'cfg-gw-key2': storeConfig.gatewayKey2 || '',
+        'cfg-hero-yt-url': storeConfig.heroYoutubeUrl || '',
+        'cfg-hero-yt-title': storeConfig.heroYoutubeTitle || '',
+        'cfg-offer-text': storeConfig.offerBannerText || '',
+        'cfg-offer-end': storeConfig.offerEndTime || ''
       };
 
-      try {
-        if (currentUser) {
-          await setDoc(doc(db, "users", currentUser.uid), {
-            name, phone, zone, address
-          }, { merge: true });
-        }
-
-        const docRef = await addDoc(collection(db, "orders"), orderData);
-
-        if (autoSteadfastEnabled) {
-          const itemSummary = cart.map(i => `${i.title} (${i.color}) x${i.qty}`).join(', ');
-          const sfRes = await sendParcelToSteadfast({
-            invoice: invoiceId,
-            recipient_name: name,
-            recipient_phone: phone,
-            recipient_address: address,
-            cod_amount: totalAmount,
-            note: itemSummary
-          });
-
-          if (sfRes && sfRes.status === 200 && sfRes.consignment) {
-            await updateDoc(doc(db, "orders", docRef.id), {
-              status: 'Sent to Steadfast',
-              steadfastCid: sfRes.consignment.consignment_id
-            });
-          }
-        }
-
-        cart = [];
-        saveCart();
-        toggleCartModal(false);
-        alert(`Order Placed Successfully!\nInvoice ID: ${invoiceId}\nWe will call you soon to confirm.`);
-      } catch (err) {
-        alert("Order submission error: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "Confirm Order (COD)";
+      for (const [id, val] of Object.entries(fields)) {
+        const el = document.getElementById(id);
+        if (el && val !== undefined) el.value = val;
       }
-    };
 
-    async function sendParcelToSteadfast(payload) {
-      try {
-        const res = await fetch('/api/steadfast', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'create_order', payload })
-        });
-        return await res.json();
-      } catch (err) {
-        console.error("Steadfast API Error:", err);
-        return null;
-      }
+      const offerCheck = document.getElementById('cfg-offer-active');
+      if (offerCheck) offerCheck.checked = !!storeConfig.offerBannerActive;
+
+      renderBrandLogo();
+      renderSocialLinks();
+      renderHeroYoutubeBanner();
+      initOfferCountdownBanner();
     }
 
-    window.openProfileView = async () => {
-      if (!currentUser) return loginWithGoogle();
-      document.getElementById('view-store').classList.add('hidden');
-      document.getElementById('view-single-product').classList.add('hidden');
-      document.getElementById('view-admin').classList.add('hidden');
-      document.getElementById('view-profile').classList.remove('hidden');
+    // =========================================================================
+    // BRAND LOGO & SOCIAL MEDIA LINKS RENDERING
+    // =========================================================================
+    window.renderBrandLogo = () => {
+      const adminOpen = !document.getElementById('view-admin').classList.contains('hidden');
+      const urlInput = document.getElementById('cfg-brand-logo-url');
+      const styleInput = document.getElementById('cfg-brand-logo-style');
+      const taglineInput = document.getElementById('cfg-brand-tagline');
 
-      document.getElementById('prof-photo').src = currentUser.photoURL || 'https://ui-avatars.com/api/?name=' + currentUser.email;
-      document.getElementById('prof-name').innerText = currentUser.displayName || 'Customer';
-      document.getElementById('prof-email').innerText = currentUser.email;
+      const logoUrl = (urlInput && adminOpen) ? urlInput.value.trim() : (storeConfig.brandLogoUrl || '').trim();
+      const logoStyle = (styleInput && adminOpen) ? styleInput.value : (storeConfig.brandLogoStyle || 'full');
+      const tagline = (taglineInput && adminOpen) ? taglineInput.value.trim() : (storeConfig.brandTagline || 'Trading & Commerce');
 
-      const userSnap = await getDoc(doc(db, "users", currentUser.uid));
-      if (userSnap.exists()) {
-        const d = userSnap.data();
-        document.getElementById('prof-phone').value = d.phone || '';
-        document.getElementById('prof-zone').value = d.zone || 'dhaka';
-        document.getElementById('prof-address').value = d.address || '';
-      }
+      const navImg = document.getElementById('navbar-brand-logo-img');
+      const defaultEmblem = document.getElementById('navbar-default-emblem');
+      const textBox = document.getElementById('navbar-brand-text-box');
+      const taglineEl = document.getElementById('navbar-brand-tagline');
+      const adminPreview = document.getElementById('admin-logo-preview');
 
-      const q = query(collection(db, "orders"), where("userId", "==", currentUser.uid));
-      const snap = await getDocs(q);
-      const list = document.getElementById('user-orders-list');
-      if (snap.empty) {
-        list.innerHTML = `<p class="text-xs text-gray-400 font-semibold uppercase">You have not placed any orders yet.</p>`;
+      if (taglineEl) taglineEl.innerText = tagline || 'Trading & Commerce';
+
+      if (logoUrl) {
+        navImg.dataset.custom = "true";
+        navImg.src = logoUrl;
+        navImg.classList.remove('hidden');
+        defaultEmblem.classList.add('hidden');
+        if (adminPreview) adminPreview.src = logoUrl;
+
+        if (logoStyle === 'full') {
+          navImg.className = "h-11 sm:h-12 w-auto max-w-[190px] sm:max-w-[230px] rounded-xl object-contain border border-amber-400/50 shadow-md group-hover:scale-105 transition bg-[#1A1818] px-2 py-1";
+          textBox.classList.add('hidden');
+        } else {
+          navImg.className = "w-11 h-11 sm:w-12 sm:h-12 rounded-2xl object-cover border border-amber-400/50 shadow-md group-hover:scale-105 transition bg-[#1A1818]";
+          textBox.classList.remove('hidden');
+        }
       } else {
-        list.innerHTML = snap.docs.map(d => {
-          const o = d.data();
-          return `
-            <div class="border border-gray-100 bg-[#FAFAFA] rounded-2xl p-4 flex flex-wrap justify-between items-center gap-3">
-              <div>
-                <p class="font-bold text-[#1A1818] text-sm">Order #${o.invoice} — ৳${o.totalAmount}</p>
-                <p class="text-xs text-gray-500 mt-0.5">${o.items.map(i => i.title + ' x' + i.qty).join(', ')}</p>
-                ${o.steadfastCid ? `<p class="text-xs text-emerald-700 font-bold mt-1">Steadfast CID: ${o.steadfastCid}</p>` : ''}
-              </div>
-              <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800">${o.status}</span>
-            </div>
-          `;
-        }).join('');
+        delete navImg.dataset.custom;
+        textBox.classList.remove('hidden');
+        if (adminPreview) adminPreview.src = "https://placehold.co/80x80/1C1917/FCD34D?text=TK";
       }
     };
 
-    window.saveUserProfile = async () => {
-      if (!currentUser) return;
-      await setDoc(doc(db, "users", currentUser.uid), {
-        phone: document.getElementById('prof-phone').value.trim(),
-        zone: document.getElementById('prof-zone').value,
-        address: document.getElementById('prof-address').value.trim()
-      }, { merge: true });
-      alert("Profile info saved successfully!");
+    window.renderSocialLinks = () => {
+      const container = document.getElementById('footer-social-links');
+      if (!container) return;
+
+      const links = [
+        {
+          name: 'Instagram',
+          url: (storeConfig.socialInstagram || '').trim(),
+          bg: 'bg-pink-50 text-pink-700 border-pink-200 hover:bg-pink-100',
+          icon: `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`
+        },
+        {
+          name: 'TikTok',
+          url: (storeConfig.socialTiktok || '').trim(),
+          bg: 'bg-neutral-900 text-white border-neutral-800 hover:bg-neutral-800',
+          icon: `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`
+        },
+        {
+          name: 'YouTube',
+          url: (storeConfig.socialYoutube || '').trim(),
+          bg: 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100',
+          icon: `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`
+        },
+        {
+          name: 'Facebook',
+          url: (storeConfig.socialFacebook || '').trim(),
+          bg: 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100',
+          icon: `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>`
+        },
+        {
+          name: 'WhatsApp',
+          url: storeConfig.socialWhatsapp ? `https://wa.me/${storeConfig.socialWhatsapp.replace(/\D/g, '')}` : '',
+          bg: 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100',
+          icon: `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>`
+        }
+      ];
+
+      container.innerHTML = links
+        .filter(item => item.url)
+        .map(item => `
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[11px] font-bold transition shadow-xs ${item.bg}">
+            ${item.icon}
+            <span>${item.name}</span>
+          </a>
+        `).join('');
     };
 
-    // ADMIN VIEW (Unlocked directly via search box)
-    window.openAdminView = () => {
-      document.getElementById('view-store').classList.add('hidden');
-      document.getElementById('view-single-product').classList.add('hidden');
-      document.getElementById('view-profile').classList.add('hidden');
-      document.getElementById('view-admin').classList.remove('hidden');
-
-      document.getElementById('admin-logged-email').innerText = currentUser ? "Logged in as: " + currentUser.email : "Admin Dashboard (Secured)";
-      loadAdminOrders();
-      renderAdminProducts();
-    };
-
-    window.switchAdminTab = (tab) => {
-      document.getElementById('admin-tab-orders').classList.toggle('hidden', tab !== 'orders');
-      document.getElementById('admin-tab-products').classList.toggle('hidden', tab !== 'products');
-      document.getElementById('tab-btn-orders').className = tab === 'orders' ? "px-6 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#3A222C] text-white shadow-sm" : "px-6 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-white text-[#3A222C] border border-[#EBE3DE]";
-      document.getElementById('tab-btn-products').className = tab === 'products' ? "px-6 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-[#3A222C] text-white shadow-sm" : "px-6 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider bg-white text-[#3A222C] border border-[#EBE3DE]";
-    };
-
-    window.addNewProduct = async () => {
-      const title = document.getElementById('prod-title').value.trim();
-      const price = document.getElementById('prod-price').value;
-      const oldPrice = document.getElementById('prod-old-price').value;
-      const category = document.getElementById('prod-cat').value;
-      const colorsRaw = document.getElementById('prod-colors').value.trim();
-      const description = document.getElementById('prod-desc').value.trim();
-      const fileInput = document.getElementById('prod-image-file');
-
-      if (!title || !price || !fileInput.files[0]) {
-        alert("Please provide title, price, and product image!");
-        return;
+      for (const [id, val] of Object.entries(fields)) {
+        const el = document.getElementById(id);
+        if (el && val !== undefined) el.value = val;
       }
 
-      const btn = document.getElementById('add-prod-btn');
-      btn.disabled = true;
-      btn.innerText = "Uploading Image to Cloudinary...";
+      const offerCheck = document.getElementById('cfg-offer-active');
+      if (offerCheck) offerCheck.checked = !!storeConfig.offerBannerActive;
 
+      renderBrandLogo();
+      renderHeroYoutubeBanner();
+      initOfferCountdownBanner();
+    }
+
+    // =========================================================================
+    // BRAND LOGO RENDERING & CLOUDINARY UPLOAD
+    // =========================================================================
+    window.renderBrandLogo = () => {
+      const urlInput = document.getElementById('cfg-brand-logo-url');
+      const styleInput = document.getElementById('cfg-brand-logo-style');
+      const taglineInput = document.getElementById('cfg-brand-tagline');
+
+      const logoUrl = (urlInput && !document.getElementById('view-admin').classList.contains('hidden'))
+        ? urlInput.value.trim()
+        : (storeConfig.brandLogoUrl || '').trim();
+      const logoStyle = (styleInput && !document.getElementById('view-admin').classList.contains('hidden'))
+        ? styleInput.value
+        : (storeConfig.brandLogoStyle || 'emblem');
+      const tagline = (taglineInput && !document.getElementById('view-admin').classList.contains('hidden'))
+        ? taglineInput.value.trim()
+        : (storeConfig.brandTagline || 'Trading & Commerce');
+
+      const navImg = document.getElementById('navbar-brand-logo-img');
+      const defaultEmblem = document.getElementById('navbar-default-emblem');
+      const textBox = document.getElementById('navbar-brand-text-box');
+      const taglineEl = document.getElementById('navbar-brand-tagline');
+      const adminPreview = document.getElementById('admin-logo-preview');
+
+      if (taglineEl) taglineEl.innerText = tagline || 'Trading & Commerce';
+
+      if (logoUrl) {
+        navImg.dataset.custom = "true";
+        navImg.src = logoUrl;
+        navImg.classList.remove('hidden');
+        defaultEmblem.classList.add('hidden');
+        if (adminPreview) adminPreview.src = logoUrl;
+
+        if (logoStyle === 'full') {
+          navImg.className = "h-11 sm:h-12 w-auto max-w-[200px] sm:max-w-[240px] rounded-xl object-contain shadow-sm group-hover:scale-105 transition bg-[#1C1917] px-2 py-1";
+          textBox.classList.add('hidden');
+        } else {
+          navImg.className = "w-11 h-11 sm:w-12 sm:h-12 rounded-2xl object-cover border border-amber-400/50 shadow-md group-hover:scale-105 transition bg-[#1C1917]";
+          textBox.classList.remove('hidden');
+        }
+      } else {
+        delete navImg.dataset.custom;
+        textBox.classList.remove('hidden');
+        if (adminPreview) adminPreview.src = "https://placehold.co/80x80/1C1917/FCD34D?text=TK";
+      }
+    };
+
+    window.uploadBrandLogoFile = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      showToast("Uploading logo image...", "info");
       try {
         const formData = new FormData();
-        formData.append('file', fileInput.files[0]);
+        formData.append('file', file);
         formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
 
-        const cloudRes = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+        const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
           method: 'POST',
           body: formData
         });
-        const cloudData = await cloudRes.json();
+        const data = await res.json();
+        if (!data.secure_url) throw new Error("Logo upload failed!");
 
-        if (!cloudData.secure_url) {
-          throw new Error("Cloudinary upload failed!");
-        }
-
-        const colors = colorsRaw ? colorsRaw.split(',').map(c => c.trim()).filter(Boolean) : ['Standard'];
-
-        await addDoc(collection(db, "products"), {
-          title,
-          price: Number(price),
-          oldPrice: oldPrice ? Number(oldPrice) : null,
-          category,
-          colors,
-          description,
-          imageUrl: cloudData.secure_url,
-          createdAt: serverTimestamp()
-        });
-
-        alert("Hijab published successfully!");
-        document.getElementById('prod-title').value = '';
-        document.getElementById('prod-price').value = '';
-        document.getElementById('prod-old-price').value = '';
-        document.getElementById('prod-colors').value = '';
-        document.getElementById('prod-desc').value = '';
-        fileInput.value = '';
-
-        await loadProducts();
-        renderAdminProducts();
+        document.getElementById('cfg-brand-logo-url').value = data.secure_url;
+        storeConfig.brandLogoUrl = data.secure_url;
+        renderBrandLogo();
+        await setDoc(doc(db, "settings", "store_config"), { brandLogoUrl: data.secure_url }, { merge: true });
+        showToast("Brand Logo updated and saved!", "success");
       } catch (err) {
-        alert("Error: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "Publish Product";
+        showToast("Logo upload error: " + err.message, "error");
       }
     };
 
-    function renderAdminProducts() {
-      const container = document.getElementById('admin-products-list');
-      container.innerHTML = allProducts.map(p => {
-        const directLink = `${window.location.origin}/?p=${p.id}`;
-        return `
-          <div class="bg-white p-4 rounded-3xl border border-[#EBE3DE] flex gap-4 items-center shadow-xs">
-            <img src="${p.imageUrl}" class="w-16 h-20 object-cover rounded-2xl shadow-xs">
-            <div class="flex-1 space-y-1">
-              <h4 class="font-bold text-xs line-clamp-1">${p.title}</h4>
-              <p class="text-xs font-bold text-[#3A222C]">৳${p.price} • ${p.category}</p>
-              <div class="flex flex-wrap gap-2 pt-1.5">
-                <button onclick="copyAdLink('${directLink}')" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-wider">
-                  Copy Ad Link
-                </button>
-                <button onclick="deleteProduct('${p.id}')" class="bg-rose-50 text-rose-600 px-3 py-1.5 rounded-xl text-[10px] font-bold uppercase tracking-wider">
-                  Delete
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    window.copyAdLink = (link) => {
-      navigator.clipboard.writeText(link);
-      alert("Direct Ad Link copied to clipboard:\n" + link);
+    window.clearBrandLogo = () => {
+      document.getElementById('cfg-brand-logo-url').value = '';
+      document.getElementById('cfg-logo-file').value = '';
+      storeConfig.brandLogoUrl = '';
+      const navImg = document.getElementById('navbar-brand-logo-img');
+      const defaultEmblem = document.getElementById('navbar-default-emblem');
+      navImg.classList.add('hidden');
+      defaultEmblem.classList.remove('hidden');
+      renderBrandLogo();
+      showToast("Logo reset. Click Save Settings to apply.", "info");
     };
+// ... existing code ... -->
+    window.saveStoreSettings = async () => {
+      const updated = {
+        brandLogoUrl: document.getElementById('cfg-brand-logo-url').value.trim(),
+        brandLogoStyle: document.getElementById('cfg-brand-logo-style').value || 'full',
+        brandTagline: document.getElementById('cfg-brand-tagline').value.trim() || 'Trading & Commerce',
+        socialInstagram: document.getElementById('cfg-social-insta').value.trim(),
+        socialTiktok: document.getElementById('cfg-social-tiktok').value.trim(),
+        socialYoutube: document.getElementById('cfg-social-yt').value.trim(),
+        socialFacebook: document.getElementById('cfg-social-fb').value.trim(),
+        socialWhatsapp: document.getElementById('cfg-social-whatsapp').value.trim(),
+        steadfastApiKey: document.getElementById('cfg-sf-api-key').value.trim(),
+        steadfastSecretKey: document.getElementById('cfg-sf-secret-key').value.trim(),
+        geminiApiKey: document.getElementById('cfg-gemini-api-key').value.trim(),
+        dhakaCharge: Number(document.getElementById('cfg-dhaka-charge').value) || 60,
+        outsideCharge: Number(document.getElementById('cfg-outside-charge').value) || 120,
+        gatewayProvider: document.getElementById('cfg-gateway-provider').value,
+        gatewayMode: document.getElementById('cfg-gateway-mode').value,
+        gatewayKey1: document.getElementById('cfg-gw-key1').value.trim(),
+        gatewayKey2: document.getElementById('cfg-gw-key2').value.trim(),
+        heroYoutubeUrl: document.getElementById('cfg-hero-yt-url').value.trim(),
+        heroYoutubeTitle: document.getElementById('cfg-hero-yt-title').value.trim(),
+        offerBannerActive: document.getElementById('cfg-offer-active').checked,
+        offerBannerText: document.getElementById('cfg-offer-text').value.trim(),
+        offerEndTime: document.getElementById('cfg-offer-end').value
+      };
 
-    window.deleteProduct = async (id) => {
-      if (!confirm("Are you sure you want to delete this product?")) return;
-      await deleteDoc(doc(db, "products", id));
-      await loadProducts();
-      renderAdminProducts();
-    };
-
-    async function loadAdminOrders() {
-      const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
-      const snap = await getDocs(q);
-      const container = document.getElementById('admin-orders-list');
-
-      if (snap.empty) {
-        container.innerHTML = `<p class="text-xs text-gray-400 font-semibold uppercase tracking-wider">No orders received yet.</p>`;
-        return;
-      }
-
-      container.innerHTML = snap.docs.map(d => {
-        const o = d.data();
-        const itemsText = o.items.map(i => `${i.title} (${i.color}) x${i.qty}`).join(', ');
-        return `
-          <div class="bg-white p-5 rounded-3xl border border-[#EBE3DE] flex flex-col md:flex-row justify-between gap-4 shadow-xs">
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-2.5">
-                <span class="font-bold text-[#3A222C] text-sm">#${o.invoice}</span>
-                <span class="text-[10px] px-3 py-0.5 rounded-full font-bold uppercase tracking-wider ${o.steadfastCid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-                  ${o.status}
-                </span>
-                ${o.steadfastCid ? `<span class="text-[10px] font-mono bg-gray-100 px-2 py-0.5 rounded font-bold">CID: ${o.steadfastCid}</span>` : ''}
-              </div>
-              <p class="text-xs font-bold text-gray-800">${o.customerName} — <a href="tel:${o.customerPhone}" class="underline text-blue-600">${o.customerPhone}</a></p>
-              <p class="text-xs text-gray-600 font-light">Address: ${o.address} (${o.zone.toUpperCase()})</p>
-              <p class="text-xs text-gray-700 font-medium">Items: ${itemsText}</p>
-              <p class="text-sm font-bold text-[#3A222C]">Total COD: ৳${o.totalAmount}</p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2.5 self-start">
-              ${!o.steadfastCid ? `
-                <button onclick="manualSendSteadfast('${d.id}')" class="bg-[#3A222C] hover:bg-[#28171E] text-white px-4 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider shadow-sm transition">
-                  Send to Steadfast
-                </button>
-              ` : ''}
-              <button onclick="printShippingLabel('${d.id}')" class="bg-gray-100 hover:bg-gray-200 text-[#1A1818] px-4 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider transition">
-                Print Label
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    window.manualSendSteadfast = async (orderDocId) => {
-      const snap = await getDoc(doc(db, "orders", orderDocId));
-      if (!snap.exists()) return;
-      const o = snap.data();
-
-      const itemsText = o.items.map(i => `${i.title} (${i.color}) x${i.qty}`).join(', ');
-      const res = await sendParcelToSteadfast({
-        invoice: o.invoice,
-        recipient_name: o.customerName,
-        recipient_phone: o.customerPhone,
-        recipient_address: o.address,
-        cod_amount: o.totalAmount,
-        note: itemsText
-      });
-
-      if (res && res.status === 200 && res.consignment) {
-        await updateDoc(doc(db, "orders", orderDocId), {
-          status: 'Sent to Steadfast',
-          steadfastCid: res.consignment.consignment_id
-        });
-        alert("Sent to Steadfast successfully! Parcel ID: " + res.consignment.consignment_id);
-        loadAdminOrders();
-      } else {
-        alert("Steadfast API Error: " + (res?.message || "Check Vercel Environment Variables"));
+      try {
+        await setDoc(doc(db, "settings", "store_config"), updated, { merge: true });
+        storeConfig = { ...storeConfig, ...updated };
+        renderBrandLogo();
+        renderSocialLinks();
+        renderHeroYoutubeBanner();
+        initOfferCountdownBanner();
+        updateCartTotals();
+        showToast("Logo, Social Links & All Settings Saved!", "success");
+      } catch (err) {
+        showToast("Save Error: " + err.message, "error");
       }
     };
-
-    window.printShippingLabel = async (orderDocId) => {
-      const snap = await getDoc(doc(db, "orders", orderDocId));
-      if (!snap.exists()) return;
-      const o = snap.data();
-
-      const printArea = document.getElementById('print-area');
-      printArea.classList.remove('hidden');
-      printArea.innerHTML = `
-        <div style="border: 2px solid #000; padding: 16px; max-width: 380px; font-family: sans-serif;">
-          <h2 style="margin:0; font-size: 18px;">TIJARATUL KHAIR</h2>
-          <p style="margin:2px 0 10px; font-size: 12px;">Helpline: 01314884277</p>
-          <hr/>
-          <p style="margin:8px 0; font-size: 14px;"><strong>Steadfast Parcel ID:</strong> ${o.steadfastCid || 'Not Sent Yet'}</p>
-          <p style="margin:4px 0; font-size: 13px;"><strong>Invoice:</strong> #${o.invoice}</p>
-          <p style="margin:4px 0; font-size: 13px;"><strong>Customer:</strong> ${o.customerName}</p>
-          <p style="margin:4px 0; font-size: 13px;"><strong>Phone:</strong> ${o.customerPhone}</p>
-          <p style="margin:4px 0; font-size: 13px;"><strong>Address:</strong> ${o.address}</p>
-          <hr/>
-          <p style="margin:8px 0; font-size: 16px;"><strong>COD Amount: ৳${o.totalAmount}</strong></p>
-        </div>
-      `;
-      window.print();
-      printArea.classList.add('hidden');
-    };
-
-    init();
-  </script>
-</body>
-</html>
