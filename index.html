@@ -4,10 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="theme-color" content="#2B1720" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Tijaratul Khair — Premium Hijab & Modest Fashion</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
   <style>
     html, body {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -49,7 +60,7 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-3 flex items-center justify-between gap-2">
       <!-- Brand Logo & Name -->
       <a href="/" onclick="navigateHome(event)" class="flex items-center gap-2 sm:gap-3 min-w-0">
-        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-[#1F1B1A] border border-amber-500/40 overflow-hidden flex items-center justify-center shrink-0 shadow-xs">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-[#1F1B1A] border border-amber-500/40 overflow-hidden flex items-center justify-center shrink-0 shadow-2xs">
           <img id="brand-logo-img" src="" class="hidden w-full h-full object-cover" alt="TK">
           <span id="brand-logo-fallback" class="font-serif-brand text-amber-300 font-bold text-base sm:text-xl">TK</span>
         </div>
@@ -61,23 +72,23 @@
 
       <!-- Right Actions (Compact on Mobile) -->
       <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <button onclick="focusMobileSearch()" class="p-2 rounded-xl bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition" title="Search">
+        <button type="button" onclick="focusMobileSearch()" class="p-2 rounded-xl bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition" title="Search">
           <i data-lucide="search" class="w-4 h-4"></i>
         </button>
 
-        <button onclick="openTrackView()" class="hidden md:flex items-center gap-1.5 bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] px-3.5 py-2 rounded-xl text-xs font-bold transition">
+        <button type="button" onclick="openTrackView()" class="hidden md:flex items-center gap-1.5 bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] px-3.5 py-2 rounded-xl text-xs font-bold transition">
           <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-700"></i>
           <span>Track Parcel</span>
         </button>
 
         <div id="user-nav-area" class="hidden sm:block">
-          <button onclick="loginWithGoogle()" class="flex items-center gap-1.5 bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] px-3 py-2 rounded-xl text-xs font-bold transition border border-[#E5DCD4]">
+          <button type="button" onclick="loginWithGoogle()" class="flex items-center gap-1.5 bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] px-3 py-2 rounded-xl text-xs font-bold transition border border-[#E5DCD4]">
             <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-3.5 h-3.5" alt="G">
             <span>Login</span>
           </button>
         </div>
 
-        <button onclick="toggleCartModal(true)" class="relative p-2 sm:px-3.5 sm:py-2 rounded-xl bg-[#3A222C] text-white hover:bg-[#28171E] transition shadow-xs flex items-center gap-1.5">
+        <button type="button" onclick="toggleCartModal(true)" class="relative p-2 sm:px-3.5 sm:py-2 rounded-xl bg-[#3A222C] text-white hover:bg-[#28171E] transition shadow-2xs flex items-center gap-1.5">
           <i data-lucide="shopping-bag" class="w-4 h-4"></i>
           <span class="text-xs font-bold hidden sm:inline">Bag</span>
           <span id="cart-badge" class="hidden -top-1.5 -right-1.5 absolute bg-rose-600 text-white text-[10px] font-extrabold w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center shadow">0</span>
@@ -129,17 +140,17 @@
           <div class="relative">
             <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
             <input type="text" id="search-input" oninput="handleSearchInput(event)" placeholder="Search hijabs, khimar, colors..." class="w-full pl-10 pr-9 py-2 rounded-xl border border-[#E5DCD4] bg-[#FAFAFA] text-xs font-medium focus:outline-none focus:border-[#3A222C] focus:bg-white transition">
-            <button id="clear-search-btn" onclick="clearSearchInput()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700">
+            <button type="button" id="clear-search-btn" onclick="clearSearchInput()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700">
               <i data-lucide="x" class="w-3.5 h-3.5"></i>
             </button>
           </div>
 
           <div id="category-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar">
-            <button onclick="filterCategory('All')" class="cat-btn active shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#3A222C] text-white transition">All</button>
-            <button onclick="filterCategory('Georgette')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Georgette</button>
-            <button onclick="filterCategory('Dubai Cherry')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Dubai Cherry</button>
-            <button onclick="filterCategory('Cotton')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Cotton</button>
-            <button onclick="filterCategory('Khimar & Niqab')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Khimar & Niqab</button>
+            <button type="button" data-cat="All" onclick="filterCategory('All')" class="cat-btn active shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#3A222C] text-white transition">All</button>
+            <button type="button" data-cat="Georgette" onclick="filterCategory('Georgette')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Georgette</button>
+            <button type="button" data-cat="Dubai Cherry" onclick="filterCategory('Dubai Cherry')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Dubai Cherry</button>
+            <button type="button" data-cat="Cotton" onclick="filterCategory('Cotton')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Cotton</button>
+            <button type="button" data-cat="Khimar & Niqab" onclick="filterCategory('Khimar & Niqab')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Khimar & Niqab</button>
           </div>
         </div>
 
@@ -149,14 +160,14 @@
 
       <!-- Compact Horizontal Trust Strip -->
       <div class="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
-        <button onclick="openVirtualTryOn()" class="shrink-0 flex items-center gap-2 bg-white border border-[#EBE3DE] px-3 py-2 rounded-xl text-left shadow-2xs">
+        <button type="button" onclick="openVirtualTryOn()" class="shrink-0 flex items-center gap-2 bg-white border border-[#EBE3DE] px-3 py-2 rounded-xl text-left shadow-2xs">
           <span class="w-7 h-7 rounded-lg bg-pink-50 text-pink-600 flex items-center justify-center"><i data-lucide="wand-2" class="w-3.5 h-3.5"></i></span>
           <div>
             <p class="text-[11px] font-bold text-[#1A1818] leading-tight">AI Virtual Try-On</p>
             <p class="text-[9px] text-gray-500">Try on your photo</p>
           </div>
         </button>
-        <button onclick="openTrackView()" class="shrink-0 flex items-center gap-2 bg-white border border-[#EBE3DE] px-3 py-2 rounded-xl text-left shadow-2xs">
+        <button type="button" onclick="openTrackView()" class="shrink-0 flex items-center gap-2 bg-white border border-[#EBE3DE] px-3 py-2 rounded-xl text-left shadow-2xs">
           <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center"><i data-lucide="truck" class="w-3.5 h-3.5"></i></span>
           <div>
             <p class="text-[11px] font-bold text-[#1A1818] leading-tight">Auto Steadfast</p>
@@ -170,7 +181,7 @@
             <p class="text-[9px] text-gray-500">bKash, Nagad & Card</p>
           </div>
         </div>
-        <button onclick="toggleChatbot(true)" class="shrink-0 flex items-center gap-2 bg-white border border-[#EBE3DE] px-3 py-2 rounded-xl text-left shadow-2xs">
+        <button type="button" onclick="toggleChatbot(true)" class="shrink-0 flex items-center gap-2 bg-white border border-[#EBE3DE] px-3 py-2 rounded-xl text-left shadow-2xs">
           <span class="w-7 h-7 rounded-lg bg-purple-50 text-purple-700 flex items-center justify-center"><i data-lucide="bot" class="w-3.5 h-3.5"></i></span>
           <div>
             <p class="text-[11px] font-bold text-[#1A1818] leading-tight">Gemini AI Help</p>
@@ -184,14 +195,14 @@
     <section id="view-single-product" class="hidden space-y-3 sm:space-y-5">
       <!-- Top Action Bar -->
       <div class="flex items-center justify-between gap-2">
-        <button onclick="navigateHome(event)" class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#3A222C] bg-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl border border-[#EBE3DE] shadow-2xs whitespace-nowrap active:scale-95 transition">
+        <button type="button" onclick="navigateHome(event)" class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#3A222C] bg-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl border border-[#EBE3DE] shadow-2xs whitespace-nowrap active:scale-95 transition">
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back
         </button>
         <div class="flex items-center gap-1.5">
-          <button id="single-share-top-btn" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-white text-[#3A222C] border border-[#EBE3DE] px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl whitespace-nowrap active:scale-95 transition">
+          <button type="button" id="single-share-top-btn" class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-white text-[#3A222C] border border-[#EBE3DE] px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl whitespace-nowrap active:scale-95 transition">
             <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Share
           </button>
-          <button id="single-tryon-top-btn" class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-pink-50 text-pink-800 border border-pink-200 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl hover:bg-pink-100 whitespace-nowrap active:scale-95 transition">
+          <button type="button" id="single-tryon-top-btn" class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-pink-50 text-pink-800 border border-pink-200 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl hover:bg-pink-100 whitespace-nowrap active:scale-95 transition">
             <i data-lucide="wand-2" class="w-3.5 h-3.5 text-pink-600"></i> Try-On
           </button>
         </div>
@@ -218,7 +229,7 @@
           <button type="button" onclick="quickAskProductAI('ঢাকা ও ঢাকার বাইরে ডেলিভারি চার্জ ও সময় কত?')" class="shrink-0 bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] text-[10px] sm:text-xs font-semibold px-2.5 py-1 rounded-lg">ডেলিভারি তথ্য</button>
         </div>
 
-        <div id="product-ai-reply" class="hidden bg-[#F8F6F4] border border-[#EBE3DE] rounded-xl p-3 text-xs text-gray-700 leading-relaxed"></div>
+        <div id="product-ai-reply" class="hidden bg-[#F8F6F4] border border-[#EBE3DE] rounded-xl p-3 text-xs text-gray-700 leading-relaxed whitespace-pre-line"></div>
 
         <form onsubmit="askProductGemini(event)" class="flex gap-2">
           <input type="text" id="product-ai-input" placeholder="Type your question here..." class="flex-1 min-w-0 px-3.5 py-2 rounded-xl border border-[#E5DCD4] bg-[#FAFAFA] text-xs focus:outline-none focus:border-[#3A222C]">
@@ -238,7 +249,7 @@
           </h2>
           <p class="text-[11px] sm:text-xs text-gray-500 mt-0.5">Upload your photo & try any hijab/dress color instantly.</p>
         </div>
-        <button onclick="navigateHome(event)" class="shrink-0 text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] px-3 py-2 rounded-xl">Back</button>
+        <button type="button" onclick="navigateHome(event)" class="shrink-0 text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] px-3 py-2 rounded-xl">Back</button>
       </div>
 
       <div class="grid md:grid-cols-2 gap-3.5 sm:gap-6">
@@ -273,7 +284,7 @@
             </div>
           </div>
 
-          <button id="generate-tryon-btn" onclick="runVirtualTryOn()" class="w-full bg-gradient-to-r from-[#3A222C] to-rose-700 text-white py-3 rounded-xl font-bold text-xs uppercase tracking-wider shadow-md flex items-center justify-center gap-2 active:scale-98 transition">
+          <button type="button" id="generate-tryon-btn" onclick="runVirtualTryOn()" class="w-full bg-gradient-to-r from-[#3A222C] to-rose-700 text-white py-3 rounded-xl font-bold text-xs uppercase tracking-wider shadow-md flex items-center justify-center gap-2 active:scale-98 transition">
             <i data-lucide="sparkles" class="w-4 h-4"></i> Generate Virtual Try-On
           </button>
         </div>
@@ -290,7 +301,7 @@
             <p class="text-xs font-semibold text-gray-500">Your virtual try-on preview will appear here</p>
           </div>
 
-          <button id="tryon-order-btn" onclick="orderFromTryOn()" class="hidden w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold text-xs uppercase tracking-wider shadow-sm">
+          <button type="button" id="tryon-order-btn" onclick="orderFromTryOn()" class="hidden w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold text-xs uppercase tracking-wider shadow-sm">
             Love It! Order This Color Now
           </button>
         </div>
@@ -305,7 +316,7 @@
             <h2 class="text-lg sm:text-2xl font-bold font-serif-brand text-[#3A222C]">Live Parcel Tracking</h2>
             <p class="text-[11px] sm:text-xs text-gray-500">Enter Parcel ID (e.g. TK-101) or Phone Number</p>
           </div>
-          <button onclick="navigateHome(event)" class="text-[11px] font-bold uppercase bg-[#F4EFEA] text-[#3A222C] px-3 py-1.5 rounded-xl">Back</button>
+          <button type="button" onclick="navigateHome(event)" class="text-[11px] font-bold uppercase bg-[#F4EFEA] text-[#3A222C] px-3 py-1.5 rounded-xl">Back</button>
         </div>
 
         <form onsubmit="handleTrackSearch(event)" class="flex gap-2">
@@ -324,7 +335,7 @@
           <h2 class="text-lg sm:text-2xl font-bold font-serif-brand text-[#3A222C]">My Account</h2>
           <p class="text-[11px] text-gray-500">Saved delivery details & orders</p>
         </div>
-        <button onclick="navigateHome(event)" class="text-[11px] font-bold uppercase bg-[#3A222C] text-white px-4 py-2 rounded-xl">Shop</button>
+        <button type="button" onclick="navigateHome(event)" class="text-[11px] font-bold uppercase bg-[#3A222C] text-white px-4 py-2 rounded-xl">Shop</button>
       </div>
 
       <div class="grid md:grid-cols-3 gap-4">
@@ -352,8 +363,8 @@
               <label class="text-[10px] font-bold uppercase text-gray-500">Full Address</label>
               <textarea id="prof-address" rows="2" placeholder="House, Road, Area, District" class="w-full mt-0.5 px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]"></textarea>
             </div>
-            <button onclick="saveUserProfile()" class="w-full bg-[#3A222C] text-white py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">Save Info</button>
-            <button onclick="logoutUser()" class="w-full text-rose-600 text-xs font-bold py-1">Log Out</button>
+            <button type="button" onclick="saveUserProfile()" class="w-full bg-[#3A222C] text-white py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">Save Info</button>
+            <button type="button" onclick="logoutUser()" class="w-full text-rose-600 text-xs font-bold py-1">Log Out</button>
           </div>
         </div>
 
@@ -376,27 +387,27 @@
             <input type="checkbox" id="auto-steadfast-toggle" onchange="toggleAutoSteadfast()" class="accent-[#3A222C] w-4 h-4">
             <span class="text-[11px] font-bold text-amber-900">Auto-Steadfast</span>
           </label>
-          <button onclick="exitAdminMode()" class="bg-gray-100 hover:bg-gray-200 text-[#3A222C] px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Exit</button>
+          <button type="button" onclick="exitAdminMode()" class="bg-gray-100 hover:bg-gray-200 text-[#3A222C] px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Exit</button>
         </div>
       </div>
 
       <!-- Scrollable Admin Tabs -->
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-[#3A222C] text-white">1. Orders & Steadfast</button>
-        <button onclick="switchAdminTab('products')" id="tab-btn-products" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]">2. Products & Multi-Photos</button>
-        <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]">3. Slideshow, Logo & APIs</button>
+        <button type="button" onclick="switchAdminTab('orders')" id="tab-btn-orders" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-[#3A222C] text-white">1. Orders & Steadfast</button>
+        <button type="button" onclick="switchAdminTab('products')" id="tab-btn-products" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]">2. Products & Multi-Photos</button>
+        <button type="button" onclick="switchAdminTab('settings')" id="tab-btn-settings" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]">3. Slideshow, Logo & APIs</button>
       </div>
 
       <!-- ADMIN TAB 1: ORDERS -->
       <div id="admin-tab-orders" class="space-y-3">
         <div class="flex flex-col sm:flex-row gap-2 justify-between">
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-            <button onclick="filterAdminOrders('All')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#3A222C] text-white">All Orders</button>
-            <button onclick="filterAdminOrders('Order Placed')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border">Order Placed</button>
-            <button onclick="filterAdminOrders('Packed')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border">Packed</button>
-            <button onclick="filterAdminOrders('Shipped')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border">Shipped</button>
-            <button onclick="filterAdminOrders('Delivered')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border">Delivered</button>
-            <button onclick="filterAdminOrders('Cancelled')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border">Cancelled</button>
+            <button type="button" onclick="filterAdminOrders('All')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#3A222C] text-white">All Orders</button>
+            <button type="button" onclick="filterAdminOrders('Order Placed')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border">Order Placed</button>
+            <button type="button" onclick="filterAdminOrders('Packed')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border">Packed</button>
+            <button type="button" onclick="filterAdminOrders('Shipped')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border">Shipped</button>
+            <button type="button" onclick="filterAdminOrders('Delivered')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border">Delivered</button>
+            <button type="button" onclick="filterAdminOrders('Cancelled')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border">Cancelled</button>
           </div>
           <input type="text" id="admin-order-search" oninput="applyAdminOrderFilters()" placeholder="Search TK-101, phone, name..." class="px-3 py-1.5 border border-[#E5DCD4] rounded-xl text-xs bg-white sm:w-64">
         </div>
@@ -408,7 +419,7 @@
         <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] space-y-3 h-fit">
           <div class="flex items-center justify-between">
             <h3 id="prod-form-heading" class="font-bold text-sm font-serif-brand text-[#3A222C]">Add New Product</h3>
-            <button id="cancel-edit-prod-btn" onclick="resetProductForm()" class="hidden text-[11px] text-rose-600 font-bold underline">Cancel Edit</button>
+            <button type="button" id="cancel-edit-prod-btn" onclick="resetProductForm()" class="hidden text-[11px] text-rose-600 font-bold underline">Cancel Edit</button>
           </div>
           <input type="hidden" id="edit-prod-id" value="">
           <input type="text" id="prod-title" placeholder="Product Name *" class="w-full px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]">
@@ -451,7 +462,7 @@
             <input type="text" id="prod-image-urls" oninput="renderAdminImagePreviews()" placeholder="Or paste image URLs (comma separated)" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white">
           </div>
 
-          <button id="save-prod-btn" onclick="saveProductForm()" class="w-full bg-[#3A222C] text-white py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider">
+          <button type="button" id="save-prod-btn" onclick="saveProductForm()" class="w-full bg-[#3A222C] text-white py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider">
             Publish Product
           </button>
         </div>
@@ -564,11 +575,11 @@
               <input type="text" id="set-whatsapp" placeholder="8801314884277" class="w-full px-3 py-1.5 border rounded-lg text-xs">
             </div>
 
-            <button onclick="saveAllStoreSettings()" class="w-full bg-[#3A222C] text-white py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider">Save Store & Banner Settings</button>
+            <button type="button" onclick="saveAllStoreSettings()" class="w-full bg-[#3A222C] text-white py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider">Save Store & Banner Settings</button>
           </div>
         </div>
 
-        <!-- Steadfast, Gemini AI & Payment Gateway APIs -->
+        <!-- Steadfast, Gemini AI & Payment APIs -->
         <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] space-y-3 h-fit">
           <h3 class="font-bold text-sm font-serif-brand text-[#3A222C]">Steadfast, Gemini AI & Payment APIs</h3>
 
@@ -606,15 +617,15 @@
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="text-[10px] font-bold uppercase text-gray-500">Inside Dhaka Charge (৳)</label>
-              <input type="number" id="set-dhaka-charge" value="60" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+              <input type="number" id="set-dhaka-charge" min="0" value="60" class="w-full px-3 py-1.5 border rounded-lg text-xs">
             </div>
             <div>
               <label class="text-[10px] font-bold uppercase text-gray-500">Outside Dhaka Charge (৳)</label>
-              <input type="number" id="set-outside-charge" value="120" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+              <input type="number" id="set-outside-charge" min="0" value="120" class="w-full px-3 py-1.5 border rounded-lg text-xs">
             </div>
           </div>
 
-          <button onclick="saveAllStoreSettings()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider">Save All API Keys</button>
+          <button type="button" onclick="saveAllStoreSettings()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider">Save All API Keys</button>
         </div>
       </div>
     </section>
@@ -666,24 +677,24 @@
 
   <!-- Compact Mobile Bottom App Navigation Bar -->
   <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EBE3DE] px-2 pt-1.5 pb-safe flex items-center justify-around shadow-lg">
-    <button onclick="navigateHome(event)" data-nav-target="view-store" class="mob-nav-btn flex flex-col items-center gap-0.5 text-[#3A222C] px-2 py-1">
+    <button type="button" onclick="navigateHome(event)" data-nav-target="view-store" class="mob-nav-btn flex flex-col items-center gap-0.5 text-[#3A222C] px-2 py-1">
       <i data-lucide="home" class="w-4 h-4"></i>
       <span class="text-[10px] font-bold">Shop</span>
     </button>
-    <button onclick="openVirtualTryOn()" data-nav-target="view-tryon" class="mob-nav-btn flex flex-col items-center gap-0.5 text-pink-700 px-2 py-1">
+    <button type="button" onclick="openVirtualTryOn()" data-nav-target="view-tryon" class="mob-nav-btn flex flex-col items-center gap-0.5 text-pink-700 px-2 py-1">
       <i data-lucide="wand-2" class="w-4 h-4"></i>
       <span class="text-[10px] font-bold">Try-On</span>
     </button>
-    <button onclick="openTrackView()" data-nav-target="view-track" class="mob-nav-btn flex flex-col items-center gap-0.5 text-[#3A222C] px-2 py-1">
+    <button type="button" onclick="openTrackView()" data-nav-target="view-track" class="mob-nav-btn flex flex-col items-center gap-0.5 text-[#3A222C] px-2 py-1">
       <i data-lucide="map-pin" class="w-4 h-4"></i>
       <span class="text-[10px] font-bold">Track</span>
     </button>
-    <button onclick="toggleCartModal(true)" class="relative flex flex-col items-center gap-0.5 text-[#3A222C] px-2 py-1">
+    <button type="button" onclick="toggleCartModal(true)" class="relative flex flex-col items-center gap-0.5 text-[#3A222C] px-2 py-1">
       <i data-lucide="shopping-bag" class="w-4 h-4"></i>
       <span class="text-[10px] font-bold">Bag</span>
       <span id="mobile-cart-badge" class="hidden absolute top-0 right-1 bg-rose-600 text-white text-[9px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span>
     </button>
-    <button onclick="handleMobileAccountClick()" data-nav-target="view-profile" class="mob-nav-btn flex flex-col items-center gap-0.5 text-[#3A222C] px-2 py-1">
+    <button type="button" onclick="handleMobileAccountClick()" data-nav-target="view-profile" class="mob-nav-btn flex flex-col items-center gap-0.5 text-[#3A222C] px-2 py-1">
       <i data-lucide="user" class="w-4 h-4"></i>
       <span id="mobile-account-label" class="text-[10px] font-bold">Account</span>
     </button>
@@ -691,7 +702,7 @@
 
   <!-- Floating Compact Gemini AI Chatbot -->
   <div class="fixed bottom-16 right-3 sm:bottom-6 sm:right-6 z-40">
-    <button onclick="toggleChatbot()" class="bg-[#2B1720] hover:bg-[#3A222C] text-white px-3 py-2 sm:px-4 sm:py-2.5 rounded-full shadow-lg border border-amber-400/30 flex items-center gap-1.5 text-[11px] sm:text-xs font-bold transition active:scale-95">
+    <button type="button" onclick="toggleChatbot()" class="bg-[#2B1720] hover:bg-[#3A222C] text-white px-3 py-2 sm:px-4 sm:py-2.5 rounded-full shadow-lg border border-amber-400/30 flex items-center gap-1.5 text-[11px] sm:text-xs font-bold transition active:scale-95">
       <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
       <span>Ask AI</span>
     </button>
@@ -707,7 +718,7 @@
           <p class="text-[10px] text-white/70 mt-0.5">Live Product & Parcel Assistant</p>
         </div>
       </div>
-      <button onclick="toggleChatbot(false)" class="p-1 hover:bg-white/10 rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button type="button" onclick="toggleChatbot(false)" class="p-1 hover:bg-white/10 rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
     <div id="chat-messages" class="flex-1 p-3 overflow-y-auto space-y-2.5 text-xs bg-[#F8F6F4]">
       <div class="bg-white border border-[#EBE3DE] p-2.5 rounded-xl text-gray-700">
@@ -721,12 +732,12 @@
   </div>
 
   <!-- Shopping Bag & Checkout Modal -->
-  <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-2xs flex items-end sm:items-center justify-end">
+  <div id="cart-modal" onclick="if(event.target === this) toggleCartModal(false)" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-2xs flex items-end sm:items-center justify-end">
     <div class="bg-white w-full sm:max-w-md max-h-[92vh] sm:h-full rounded-t-3xl sm:rounded-none flex flex-col justify-between p-4 sm:p-6 overflow-y-auto shadow-2xl">
       <div class="space-y-3">
         <div class="flex items-center justify-between border-b border-gray-100 pb-3">
           <h3 class="font-bold text-base sm:text-lg font-serif-brand text-[#3A222C]">Shopping Bag & Checkout</h3>
-          <button onclick="toggleCartModal(false)" class="p-1.5 rounded-full hover:bg-gray-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <button type="button" onclick="toggleCartModal(false)" class="p-1.5 rounded-full hover:bg-gray-100"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <div id="cart-items-container" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
       </div>
@@ -779,7 +790,7 @@
           </div>
         </div>
 
-        <button id="place-order-btn" onclick="submitOrder()" class="w-full bg-[#3A222C] hover:bg-[#28171E] text-white py-3 rounded-xl font-bold text-xs uppercase tracking-wider shadow-md transition">
+        <button type="button" id="place-order-btn" onclick="submitOrder()" class="w-full bg-[#3A222C] hover:bg-[#28171E] text-white py-3 rounded-xl font-bold text-xs uppercase tracking-wider shadow-md transition">
           Confirm Order
         </button>
       </div>
@@ -787,11 +798,11 @@
   </div>
 
   <!-- Secret Admin Login Modal -->
-  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="admin-login-modal" onclick="if(event.target === this) this.classList.add('hidden')" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-xs rounded-2xl p-5 space-y-3.5 shadow-2xl border border-[#EBE3DE]">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-base font-serif-brand text-[#3A222C]">Restricted Admin Access</h3>
-        <button onclick="document.getElementById('admin-login-modal').classList.add('hidden')" class="p-1 text-gray-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button type="button" onclick="document.getElementById('admin-login-modal').classList.add('hidden')" class="p-1 text-gray-400"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <form onsubmit="verifySecretAdmin(event)" class="space-y-3">
         <input type="text" id="admin-un-input" placeholder="Admin Username" required class="w-full px-3.5 py-2.5 border rounded-xl text-xs bg-[#FAFAFA]">
@@ -802,7 +813,7 @@
   </div>
 
   <!-- Order Confirmation Receipt Modal -->
-  <div id="order-receipt-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="order-receipt-modal" onclick="if(event.target === this) this.classList.add('hidden')" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 space-y-4 text-center shadow-2xl border border-[#EBE3DE]">
       <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
         <i data-lucide="check-circle-2" class="w-7 h-7"></i>
@@ -813,10 +824,10 @@
       </div>
       <div id="receipt-details-box" class="bg-[#F8F6F4] p-3 rounded-xl text-left text-xs space-y-1 border border-[#EBE3DE]"></div>
       <div class="grid grid-cols-2 gap-2">
-        <button id="receipt-copy-link-btn" class="bg-[#F4EFEA] text-[#3A222C] py-2.5 rounded-xl text-xs font-bold">Copy Track Link</button>
-        <button id="receipt-track-now-btn" class="bg-[#3A222C] text-white py-2.5 rounded-xl text-xs font-bold">Track Live</button>
+        <button type="button" id="receipt-copy-link-btn" class="bg-[#F4EFEA] text-[#3A222C] py-2.5 rounded-xl text-xs font-bold">Copy Track Link</button>
+        <button type="button" id="receipt-track-now-btn" class="bg-[#3A222C] text-white py-2.5 rounded-xl text-xs font-bold">Track Live</button>
       </div>
-      <button onclick="document.getElementById('order-receipt-modal').classList.add('hidden')" class="text-xs text-gray-400 font-semibold">Close</button>
+      <button type="button" onclick="document.getElementById('order-receipt-modal').classList.add('hidden')" class="text-xs text-gray-400 font-semibold">Close</button>
     </div>
   </div>
 
@@ -831,11 +842,11 @@
         <p class="text-[11px]">Premium Hijab & Modest Fashion • Cash on Delivery & Online Pay</p>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4 font-bold text-[11px]">
-        <a id="footer-insta-link" href="https://instagram.com" target="_blank" class="hover:text-[#3A222C]">Instagram</a>
-        <a id="footer-tiktok-link" href="https://tiktok.com" target="_blank" class="hover:text-[#3A222C]">TikTok</a>
-        <a id="footer-yt-link" href="https://youtube.com" target="_blank" class="hover:text-[#3A222C]">YouTube</a>
-        <a id="footer-fb-link" href="https://facebook.com" target="_blank" class="hover:text-[#3A222C]">Facebook</a>
-        <a id="footer-wa-link" href="https://wa.me/8801314884277" target="_blank" class="text-emerald-700 hover:underline">WhatsApp</a>
+        <a id="footer-insta-link" href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-[#3A222C]">Instagram</a>
+        <a id="footer-tiktok-link" href="https://tiktok.com" target="_blank" rel="noopener" class="hover:text-[#3A222C]">TikTok</a>
+        <a id="footer-yt-link" href="https://youtube.com" target="_blank" rel="noopener" class="hover:text-[#3A222C]">YouTube</a>
+        <a id="footer-fb-link" href="https://facebook.com" target="_blank" rel="noopener" class="hover:text-[#3A222C]">Facebook</a>
+        <a id="footer-wa-link" href="https://wa.me/8801314884277" target="_blank" rel="noopener" class="text-emerald-700 hover:underline">WhatsApp</a>
       </div>
     </div>
   </footer>
@@ -869,7 +880,13 @@
     let allProducts = [];
     let allAdminOrders = [];
     let currentAdminOrderFilter = 'All';
-    let cart = JSON.parse(localStorage.getItem('tk_cart') || '[]');
+    let cart = [];
+    try {
+      const savedCart = JSON.parse(localStorage.getItem('tk_cart') || '[]');
+      cart = Array.isArray(savedCart) ? savedCart : [];
+    } catch (e) {
+      cart = [];
+    }
     let currentUser = null;
     let selectedCategory = 'All';
     let currentSingleProduct = null;
@@ -926,7 +943,7 @@
       outsideCharge: 120
     };
 
-    // Safe HTML & Attribute Escaping
+    // Safe HTML, Attribute & Array Normalization Helpers
     function escapeHTML(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -938,6 +955,20 @@
 
     function escapeAttr(str) {
       return escapeHTML(str);
+    }
+
+    function toArrayField(val, fallback = []) {
+      if (Array.isArray(val) && val.length > 0) return val.map(v => String(v).trim()).filter(Boolean);
+      if (typeof val === 'string' && val.trim()) return val.split(',').map(s => s.trim()).filter(Boolean);
+      return fallback;
+    }
+
+    function getProductImages(p) {
+      if (!p) return [FALLBACK_IMG_SVG];
+      const arr = toArrayField(p.images, []);
+      if (arr.length > 0) return arr;
+      if (p.imageUrl && String(p.imageUrl).trim()) return [String(p.imageUrl).trim()];
+      return [FALLBACK_IMG_SVG];
     }
 
     window.handleBrokenImg = (imgEl) => {
@@ -960,6 +991,7 @@
 
     window.showToast = (msg, type = 'info') => {
       const box = document.getElementById('toast-box');
+      if (!box) return;
       const colors = type === 'error' ? 'bg-rose-700 text-white' : type === 'success' ? 'bg-emerald-700 text-white' : 'bg-[#2B1720] text-white';
       const el = document.createElement('div');
       el.className = `${colors} px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold flex items-center justify-between gap-2 pointer-events-auto transition-all`;
@@ -1066,7 +1098,7 @@
         const avatar = escapeAttr(user.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.email || 'U'));
         const firstName = escapeHTML(user.displayName ? user.displayName.split(' ')[0] : 'Profile');
         navArea.innerHTML = `
-          <button onclick="openProfileView()" class="flex items-center gap-1.5 bg-[#F4EFEA] hover:bg-[#EBE2DA] px-3 py-1.5 rounded-xl border border-[#E5DCD4]">
+          <button type="button" onclick="openProfileView()" class="flex items-center gap-1.5 bg-[#F4EFEA] hover:bg-[#EBE2DA] px-3 py-1.5 rounded-xl border border-[#E5DCD4]">
             <img src="${avatar}" class="w-5 h-5 rounded-full object-cover">
             <span class="text-xs font-bold text-[#3A222C]">${firstName}</span>
           </button>
@@ -1096,7 +1128,7 @@
       } else {
         if (mobLabel) mobLabel.innerText = 'Login';
         navArea.innerHTML = `
-          <button onclick="loginWithGoogle()" class="flex items-center gap-1.5 bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] px-3 py-2 rounded-xl text-xs font-bold transition border border-[#E5DCD4]">
+          <button type="button" onclick="loginWithGoogle()" class="flex items-center gap-1.5 bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] px-3 py-2 rounded-xl text-xs font-bold transition border border-[#E5DCD4]">
             <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-3.5 h-3.5" alt="G">
             <span>Login</span>
           </button>
@@ -1168,7 +1200,6 @@
       }
       startOfferCountdown(storeSettings.countdownEnd);
 
-      // Update Zone Dropdown Option Labels Dynamically with Admin Delivery Charges
       const dCharge = Number(storeSettings.dhakaCharge ?? 60);
       const oCharge = Number(storeSettings.outsideCharge ?? 120);
       ['chk-zone', 'prof-zone'].forEach(selId => {
@@ -1293,7 +1324,7 @@
               <h3 class="font-serif-brand text-base sm:text-3xl font-bold leading-tight">${escapeHTML(slide.title || 'Special Collection')}</h3>
               ${slide.subtitle ? `<p class="text-[11px] sm:text-sm text-white/85 line-clamp-1">${escapeHTML(slide.subtitle)}</p>` : ''}
               <div class="pt-1">
-                <span class="inline-flex items-center gap-1 bg-white text-[#2B1720] text-[10px] sm:text-xs font-extrabold uppercase px-3.5 py-1.5 rounded-xl shadow-xs">${destLabel}</span>
+                <span class="inline-flex items-center gap-1 bg-white text-[#2B1720] text-[10px] sm:text-xs font-extrabold uppercase px-3.5 py-1.5 rounded-xl shadow-2xs">${destLabel}</span>
               </div>
             </div>
           </div>
@@ -1589,7 +1620,7 @@
         const livePrice = Number(live.price);
         const liveFree = !!live.freeDelivery;
         const maxStock = Number(live.stockCount) > 0 ? Number(live.stockCount) : 20;
-        const cappedQty = Math.min(item.qty, maxStock);
+        const cappedQty = Math.min(Math.max(1, Number(item.qty) || 1), maxStock);
         if (livePrice !== item.price || liveFree !== !!item.freeDelivery || cappedQty !== item.qty) {
           changed = true;
         }
@@ -1628,6 +1659,7 @@
         e.target.value = '';
         document.getElementById('clear-search-btn').classList.add('hidden');
         document.getElementById('admin-login-modal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('admin-un-input')?.focus(), 100);
         return;
       }
       renderProducts();
@@ -1651,7 +1683,7 @@
     window.filterCategory = (cat) => {
       selectedCategory = cat;
       document.querySelectorAll('.cat-btn').forEach(btn => {
-        const isMatch = btn.innerText.trim().toLowerCase() === cat.toLowerCase();
+        const isMatch = (btn.dataset.cat || btn.innerText.trim()).toLowerCase() === cat.toLowerCase();
         btn.className = isMatch
           ? "cat-btn active shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#3A222C] text-white transition"
           : "cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition";
@@ -1665,7 +1697,8 @@
 
       const filtered = allProducts.filter(p => {
         const matchCat = selectedCategory === 'All' || p.category === selectedCategory;
-        const matchSearch = (p.title || '').toLowerCase().includes(search) || (p.colors || []).join(' ').toLowerCase().includes(search);
+        const colorsText = toArrayField(p.colors, []).join(' ').toLowerCase();
+        const matchSearch = (p.title || '').toLowerCase().includes(search) || colorsText.includes(search);
         return matchCat && matchSearch;
       });
 
@@ -1675,8 +1708,8 @@
       }
 
       container.innerHTML = filtered.map(p => {
-        const imgs = (p.images && p.images.length) ? p.images : [p.imageUrl];
-        const img = escapeAttr(imgs[0] || FALLBACK_IMG_SVG);
+        const imgs = getProductImages(p);
+        const img = escapeAttr(imgs[0]);
         const safeTitle = escapeHTML(p.title);
         const safeId = escapeAttr(p.id);
         const isOut = !!p.outOfStock;
@@ -1703,7 +1736,7 @@
                 <span class="font-extrabold text-[#3A222C] text-sm sm:text-base">৳${p.price}</span>
                 ${hasDiscount ? `<span class="text-[11px] text-gray-400 line-through">৳${p.oldPrice}</span>` : ''}
               </div>
-              <button onclick="openSingleProduct('${safeId}')" class="w-full bg-[#3A222C] hover:bg-[#28171E] text-white py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider transition">
+              <button type="button" onclick="openSingleProduct('${safeId}')" class="w-full bg-[#3A222C] hover:bg-[#28171E] text-white py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider transition">
                 View & Order
               </button>
             </div>
@@ -1726,12 +1759,11 @@
       showView('view-single-product');
       document.getElementById('product-ai-reply').classList.add('hidden');
 
-      const images = ((p.images && p.images.length) ? p.images : [p.imageUrl]).filter(Boolean);
-      currentGalleryImages = images.length ? images : [FALLBACK_IMG_SVG];
+      currentGalleryImages = getProductImages(p);
       currentGalleryIndex = 0;
 
-      const colors = (p.colors && p.colors.length) ? p.colors : ['Standard'];
-      const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['Free Size'];
+      const colors = toArrayField(p.colors, ['Standard']);
+      const sizes = toArrayField(p.sizes, ['Free Size']);
       const isOut = !!p.outOfStock;
       const stockCount = Number(p.stockCount || 0);
       const maxOrderQty = stockCount > 0 ? stockCount : 20;
@@ -1858,10 +1890,10 @@
             </div>
           ` : `
             <div class="grid grid-cols-2 gap-2">
-              <button onclick="addToCart('${safeId}', true)" class="bg-[#3A222C] hover:bg-[#28171E] text-white py-2.5 sm:py-3 rounded-xl font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-sm transition">
+              <button type="button" onclick="addToCart('${safeId}', true)" class="bg-[#3A222C] hover:bg-[#28171E] text-white py-2.5 sm:py-3 rounded-xl font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-sm transition">
                 Order Now
               </button>
-              <button onclick="addToCart('${safeId}', false)" class="border-2 border-[#3A222C] text-[#3A222C] hover:bg-[#F4EFEA] py-2.5 sm:py-3 rounded-xl font-bold text-[11px] sm:text-xs uppercase tracking-wider transition">
+              <button type="button" onclick="addToCart('${safeId}', false)" class="border-2 border-[#3A222C] text-[#3A222C] hover:bg-[#F4EFEA] py-2.5 sm:py-3 rounded-xl font-bold text-[11px] sm:text-xs uppercase tracking-wider transition">
                 Add to Bag
               </button>
             </div>
@@ -1871,7 +1903,7 @@
             <button type="button" onclick="openVirtualTryOn('${safeId}')" class="flex items-center justify-center gap-1.5 bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 py-2.5 rounded-xl font-bold text-[11px] uppercase tracking-wider">
               <i data-lucide="wand-2" class="w-3.5 h-3.5 text-pink-600"></i> Try On Photo
             </button>
-            <a href="https://wa.me/${waNum}?text=${encodeURIComponent('Assalamu Alaikum, I want to order: ' + p.title + ' - ' + shareUrl)}" target="_blank" class="flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-bold text-[11px] uppercase tracking-wider">
+            <a href="https://wa.me/${waNum}?text=${encodeURIComponent('Assalamu Alaikum, I want to order: ' + p.title + ' - ' + shareUrl)}" target="_blank" rel="noopener" class="flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-bold text-[11px] uppercase tracking-wider">
               <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
             </a>
           </div>
@@ -2117,7 +2149,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    // Gemini AI Helper Function
+    // Gemini AI Helper Function (Uses gemini-3.5-flash-lite with automatic model fallback)
     async function callGeminiAPI(promptText, imageBase64 = null, mimeType = 'image/jpeg') {
       const key = storeSettings.geminiKey;
       if (!key) {
@@ -2127,13 +2159,24 @@
       if (imageBase64) {
         parts.push({ inlineData: { mimeType, data: imageBase64 } });
       }
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts }] })
-      });
-      const data = await res.json();
-      return data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.error?.message || "Could not get AI response.";
+      const textModels = ['gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+      let lastError = "Could not get AI response.";
+      for (const model of textModels) {
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts }] })
+          });
+          const data = await res.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (reply) return reply;
+          if (data?.error?.message) lastError = data.error.message;
+        } catch (err) {
+          lastError = err.message;
+        }
+      }
+      return lastError;
     }
 
     window.quickAskProductAI = (question) => {
@@ -2154,7 +2197,9 @@
       btn.disabled = true;
 
       const p = currentSingleProduct;
-      const context = `You are the helpful fashion advisor for Tijaratul Khair (Bangladesh modest fashion store). Customer is viewing "${p.title}" (Category: ${p.category}, Price: ৳${p.price}, Colors: ${(p.colors||[]).join(', ')}, Sizes: ${(p.sizes||[]).join(', ')}, Description: ${p.description || 'Premium modest wear'}, Free Delivery: ${p.freeDelivery ? 'Yes' : 'No'}). Delivery charge is ৳${storeSettings.dhakaCharge} inside Dhaka, ৳${storeSettings.outsideCharge} outside Dhaka. Answer concisely in the same language (Bangla/Banglish/English) the customer used. Question: ${q}`;
+      const colorsStr = toArrayField(p.colors, ['Standard']).join(', ');
+      const sizesStr = toArrayField(p.sizes, ['Free Size']).join(', ');
+      const context = `You are the helpful fashion advisor for Tijaratul Khair (Bangladesh modest fashion store). Customer is viewing "${p.title}" (Category: ${p.category}, Price: ৳${p.price}, Colors: ${colorsStr}, Sizes: ${sizesStr}, Description: ${p.description || 'Premium modest wear'}, Free Delivery: ${p.freeDelivery ? 'Yes' : 'No'}). Delivery charge is ৳${storeSettings.dhakaCharge ?? 60} inside Dhaka, ৳${storeSettings.outsideCharge ?? 120} outside Dhaka. Answer concisely in the same language (Bangla/Banglish/English) the customer used. Question: ${q}`;
 
       try {
         const answer = await callGeminiAPI(context);
@@ -2212,7 +2257,7 @@
         return;
       }
       select.innerHTML = allProducts.map(p => `<option value="${escapeAttr(p.id)}">${escapeHTML(p.title)} (৳${p.price})</option>`).join('');
-      if (productId) select.value = productId;
+      if (productId && allProducts.some(p => p.id === productId)) select.value = productId;
       onTryonProductChange();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -2222,7 +2267,7 @@
       const p = allProducts.find(item => item.id === id);
       const pillBox = document.getElementById('tryon-color-pills');
       if (!p) return;
-      const colors = (p.colors && p.colors.length) ? p.colors : ['Black', 'Maroon', 'Nude'];
+      const colors = toArrayField(p.colors, ['Black', 'Maroon', 'Nude']);
       document.getElementById('tryon-selected-color').value = colors[0];
       pillBox.innerHTML = colors.map((c, idx) => `
         <button type="button" data-value="${escapeAttr(c)}" onclick="selectTryonColor(this)" class="tryon-col-btn px-3 py-1 rounded-lg border text-xs font-bold ${idx === 0 ? 'bg-[#3A222C] text-white border-[#3A222C]' : 'bg-[#FAFAFA] text-gray-700'}">
@@ -2268,7 +2313,7 @@
       try {
         let generatedImgUrl = null;
         if (storeSettings.geminiKey) {
-          const imageModels = ['gemini-2.5-flash-image', 'gemini-2.0-flash-exp-image-generation'];
+          const imageModels = ['gemini-3.1-flash-image-preview', 'gemini-2.5-flash-image', 'gemini-3-pro-image-preview', 'gemini-2.0-flash-exp-image-generation'];
           for (const modelName of imageModels) {
             if (generatedImgUrl) break;
             try {
@@ -2300,7 +2345,7 @@
           tryonUserPhotoMime
         );
 
-        const prodImg = escapeAttr((p.images && p.images[0]) || p.imageUrl || FALLBACK_IMG_SVG);
+        const prodImg = escapeAttr(getProductImages(p)[0]);
         const userImgSrc = document.getElementById('tryon-user-preview-img').src;
 
         if (generatedImgUrl) {
@@ -2340,8 +2385,8 @@
       const p = allProducts.find(item => item.id === prodId);
       if (!p) return;
       if (p.outOfStock) return showToast("This item is currently out of stock", "error");
-      const img = (p.images && p.images[0]) || p.imageUrl || FALLBACK_IMG_SVG;
-      const size = p.sizes?.[0] || 'Free Size';
+      const img = getProductImages(p)[0];
+      const size = toArrayField(p.sizes, ['Free Size'])[0];
       const existing = cart.find(i => i.id === p.id && i.color === color && i.size === size);
       if (existing) existing.qty += 1;
       else cart.push({ id: p.id, title: p.title, price: Number(p.price), imageUrl: img, color, size, qty: 1, freeDelivery: !!p.freeDelivery });
@@ -2355,10 +2400,10 @@
       if (!p) return;
       if (p.outOfStock) return showToast("Sorry, this product is out of stock", "error");
 
-      const color = document.getElementById('selected-single-color')?.value || (p.colors?.[0] || 'Standard');
-      const size = document.getElementById('selected-single-size')?.value || (p.sizes?.[0] || 'Free Size');
-      const qty = parseInt(document.getElementById('single-qty')?.value || '1');
-      const img = (p.images && p.images[0]) || p.imageUrl || FALLBACK_IMG_SVG;
+      const color = document.getElementById('selected-single-color')?.value || toArrayField(p.colors, ['Standard'])[0];
+      const size = document.getElementById('selected-single-size')?.value || toArrayField(p.sizes, ['Free Size'])[0];
+      const qty = Math.max(1, parseInt(document.getElementById('single-qty')?.value || '1'));
+      const img = getProductImages(p)[0];
       const maxStock = Number(p.stockCount) > 0 ? Number(p.stockCount) : 20;
 
       const existing = cart.find(i => i.id === id && i.color === color && i.size === size);
@@ -2382,7 +2427,7 @@
     }
 
     function updateCartUI() {
-      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalItems = cart.reduce((sum, i) => sum + (Number(i.qty) || 1), 0);
       ['cart-badge', 'mobile-cart-badge'].forEach(id => {
         const b = document.getElementById(id);
         if (!b) return;
@@ -2409,12 +2454,12 @@
             <h4 class="text-xs font-bold truncate">${escapeHTML(item.title)}</h4>
             <p class="text-[10px] text-gray-500">${escapeHTML(item.color)} • ${escapeHTML(item.size)} • ৳${item.price}</p>
             <div class="flex items-center gap-2 mt-1">
-              <button onclick="changeCartQty(${idx}, -1)" class="w-5 h-5 rounded bg-white border text-xs font-bold">-</button>
+              <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-5 h-5 rounded bg-white border text-xs font-bold">-</button>
               <span class="text-xs font-bold">${item.qty}</span>
-              <button onclick="changeCartQty(${idx}, 1)" class="w-5 h-5 rounded bg-white border text-xs font-bold">+</button>
+              <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-5 h-5 rounded bg-white border text-xs font-bold">+</button>
             </div>
           </div>
-          <button onclick="removeCartItem(${idx})" class="text-rose-600 text-[11px] font-bold p-1">✕</button>
+          <button type="button" onclick="removeCartItem(${idx})" class="text-rose-600 text-[11px] font-bold p-1">✕</button>
         </div>
       `).join('');
 
@@ -2442,15 +2487,14 @@
     };
 
     window.updateCartTotals = () => {
-      const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const subtotal = cart.reduce((sum, i) => sum + (Number(i.price) * Number(i.qty)), 0);
       const hasFreeDelivery = cart.some(i => i.freeDelivery);
       const zone = document.getElementById('chk-zone')?.value || 'dhaka';
       const delivery = hasFreeDelivery ? 0 : (zone === 'dhaka' ? Number(storeSettings.dhakaCharge ?? 60) : Number(storeSettings.outsideCharge ?? 120));
       document.getElementById('cart-subtotal').innerText = `৳${subtotal}`;
-      document.getElementById('cart-delivery').innerText = hasFreeDelivery ? 'FREE (৳0)' : `৳${delivery}`;
+      document.getElementById('cart-delivery').innerText = delivery === 0 ? 'FREE (৳0)' : `৳${delivery}`;
       document.getElementById('cart-total').innerText = `৳${subtotal + delivery}`;
 
-      // If delivery is already FREE, disable "Delivery Charge Only" radio and default to Full Amount
       const delOnlyLabel = document.getElementById('delivery-only-radio-label');
       if (delOnlyLabel) {
         delOnlyLabel.classList.toggle('hidden', delivery === 0);
@@ -2473,7 +2517,7 @@
     };
 
     function normalizeBDPhone(raw) {
-      let digits = raw.replace(/\D/g, '');
+      let digits = String(raw || '').replace(/\D/g, '');
       if (digits.startsWith('880')) digits = '0' + digits.slice(3);
       return digits;
     }
@@ -2560,7 +2604,7 @@
       const cartSnapshot = cart.map(item => ({ ...item }));
 
       try {
-        const subtotal = cartSnapshot.reduce((sum, i) => sum + (i.price * i.qty), 0);
+        const subtotal = cartSnapshot.reduce((sum, i) => sum + (Number(i.price) * Number(i.qty)), 0);
         const hasFreeDelivery = cartSnapshot.some(i => i.freeDelivery);
         const deliveryCharge = hasFreeDelivery ? 0 : (zone === 'dhaka' ? Number(storeSettings.dhakaCharge ?? 60) : Number(storeSettings.outsideCharge ?? 120));
         const totalAmount = subtotal + deliveryCharge;
@@ -2675,12 +2719,15 @@
 
     async function handlePaymentReturn(status, orderDocId, trx) {
       safePushURL('/');
+      if (!orderDocId) {
+        showView('view-store');
+        return;
+      }
       if (status === 'success') {
         try {
           const snap = await getDoc(doc(db, "orders", orderDocId));
           if (snap.exists()) {
             const o = snap.data();
-            // Idempotency guard: prevent double processing on page reload
             if (o.paymentStatus && (o.paymentStatus.startsWith('Paid') || o.paymentStatus.startsWith('Advance Paid'))) {
               openTrackView(o.invoice);
               return;
@@ -2822,7 +2869,7 @@
                 <span class="text-xs font-extrabold text-[#3A222C] bg-[#F4EFEA] px-2.5 py-1 rounded-lg">${escapeHTML(o.invoice)}</span>
                 <p class="text-xs font-bold text-gray-800 mt-1">${escapeHTML(o.customerName)} • ${escapeHTML(o.customerPhone)}</p>
               </div>
-              <button onclick="navigator.clipboard.writeText('${escapeAttr(shareLink)}'); showToast('Tracking URL copied!', 'success')" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl text-[11px] font-bold">
+              <button type="button" onclick="navigator.clipboard.writeText('${escapeAttr(shareLink)}'); showToast('Tracking URL copied!', 'success')" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl text-[11px] font-bold">
                 Copy Share Link
               </button>
             </div>
@@ -2921,7 +2968,7 @@
               <p class="font-bold text-[#1A1818]">#${escapeHTML(o.invoice)} — ৳${o.totalAmount}</p>
               <p class="text-[11px] text-gray-500">${escapeHTML((o.items || []).map(i => i.title + ' x' + i.qty).join(', '))}</p>
             </div>
-            <button onclick="openTrackView('${escapeAttr(o.invoice)}')" class="bg-[#3A222C] text-white px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase">Track</button>
+            <button type="button" onclick="openTrackView('${escapeAttr(o.invoice)}')" class="bg-[#3A222C] text-white px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase">Track</button>
           </div>
         `).join('');
       }
@@ -3037,8 +3084,8 @@
           pgwMode: document.getElementById('set-pgw-mode').value,
           pgwKey1: document.getElementById('set-pgw-key1').value.trim(),
           pgwKey2: document.getElementById('set-pgw-key2').value.trim(),
-          dhakaCharge: Number(document.getElementById('set-dhaka-charge').value ?? 60),
-          outsideCharge: Number(document.getElementById('set-outside-charge').value ?? 120)
+          dhakaCharge: Math.max(0, Number(document.getElementById('set-dhaka-charge').value ?? 60)),
+          outsideCharge: Math.max(0, Number(document.getElementById('set-outside-charge').value ?? 120))
         };
 
         await setDoc(doc(db, "settings", "store_config"), updated, { merge: true });
@@ -3189,14 +3236,14 @@
       document.getElementById('prod-price').value = p.price || '';
       document.getElementById('prod-old-price').value = p.oldPrice || '';
       document.getElementById('prod-cat').value = p.category || 'Georgette';
-      document.getElementById('prod-colors').value = (p.colors || []).join(', ');
-      document.getElementById('prod-sizes').value = (p.sizes || []).join(', ');
+      document.getElementById('prod-colors').value = toArrayField(p.colors, []).join(', ');
+      document.getElementById('prod-sizes').value = toArrayField(p.sizes, []).join(', ');
       document.getElementById('prod-desc').value = p.description || '';
       document.getElementById('prod-limited-stock').checked = !!p.limitedStock;
       document.getElementById('prod-free-delivery').checked = !!p.freeDelivery;
       document.getElementById('prod-out-of-stock').checked = !!p.outOfStock;
       document.getElementById('prod-stock-count').value = p.stockCount || '';
-      document.getElementById('prod-image-urls').value = (p.images || [p.imageUrl]).filter(Boolean).join(', ');
+      document.getElementById('prod-image-urls').value = getProductImages(p).filter(u => u !== FALLBACK_IMG_SVG).join(', ');
       renderAdminImagePreviews();
       document.getElementById('prod-form-heading').scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
@@ -3221,8 +3268,8 @@
     function renderAdminProducts() {
       const container = document.getElementById('admin-products-list');
       container.innerHTML = allProducts.map(p => {
-        const imgs = (p.images && p.images.length) ? p.images : [p.imageUrl];
-        const img = escapeAttr(imgs[0] || FALLBACK_IMG_SVG);
+        const imgs = getProductImages(p);
+        const img = escapeAttr(imgs[0]);
         const adLink = `${getSafeBaseUrl()}/?p=${encodeURIComponent(p.id)}`;
         const safeId = escapeAttr(p.id);
         const isArmed = deleteConfirmArmedId === p.id;
@@ -3236,9 +3283,9 @@
               <h4 class="font-bold text-xs truncate">${escapeHTML(p.title)}</h4>
               <p class="text-xs font-extrabold text-[#3A222C]">৳${p.price} <span class="font-normal text-gray-500">• ${escapeHTML(p.category)}</span></p>
               <div class="flex flex-wrap gap-1.5 pt-1">
-                <button onclick="navigator.clipboard.writeText('${escapeAttr(adLink)}'); showToast('Ad Link Copied!', 'success')" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-1 rounded-lg text-[10px] font-bold">Ad Link</button>
-                <button onclick="editAdminProduct('${safeId}')" class="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-1 rounded-lg text-[10px] font-bold">Edit</button>
-                <button onclick="deleteAdminProduct('${safeId}')" class="${isArmed ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-600'} px-2 py-1 rounded-lg text-[10px] font-bold transition">
+                <button type="button" onclick="navigator.clipboard.writeText('${escapeAttr(adLink)}'); showToast('Ad Link Copied!', 'success')" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-1 rounded-lg text-[10px] font-bold">Ad Link</button>
+                <button type="button" onclick="editAdminProduct('${safeId}')" class="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-1 rounded-lg text-[10px] font-bold">Edit</button>
+                <button type="button" onclick="deleteAdminProduct('${safeId}')" class="${isArmed ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-600'} px-2 py-1 rounded-lg text-[10px] font-bold transition">
                   ${isArmed ? 'Sure?' : 'Delete'}
                 </button>
               </div>
@@ -3337,12 +3384,12 @@
 
             <div class="flex flex-wrap gap-2 pt-1">
               ${!o.steadfastCid ? `
-                <button onclick="manualSendSteadfast('${safeOrderId}')" class="bg-[#3A222C] text-white px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Send Steadfast</button>
+                <button type="button" onclick="manualSendSteadfast('${safeOrderId}')" class="bg-[#3A222C] text-white px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Send Steadfast</button>
               ` : `
-                <button onclick="syncSteadfastStatus('${safeOrderId}', '${safeCid}')" class="bg-blue-600 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Sync Live Status</button>
+                <button type="button" onclick="syncSteadfastStatus('${safeOrderId}', '${safeCid}')" class="bg-blue-600 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Sync Live Status</button>
               `}
-              <button onclick="printShippingLabel('${safeOrderId}')" class="bg-gray-100 text-gray-800 px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Print Label</button>
-              <button onclick="navigator.clipboard.writeText('${escapeAttr(copySummary)}'); showToast('Order info copied!', 'success')" class="bg-[#F4EFEA] text-[#3A222C] px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Copy Info</button>
+              <button type="button" onclick="printShippingLabel('${safeOrderId}')" class="bg-gray-100 text-gray-800 px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Print Label</button>
+              <button type="button" onclick="navigator.clipboard.writeText('${escapeAttr(copySummary)}'); showToast('Order info copied!', 'success')" class="bg-[#F4EFEA] text-[#3A222C] px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Copy Info</button>
             </div>
           </div>
         `;
