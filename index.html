@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2B1720" />
   <title>Tijaratul Khair — Premium Hijab & Modest Fashion</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -20,6 +21,7 @@
     .font-serif-brand { font-family: 'Playfair Display', serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
     @media (max-width: 640px) {
       input, select, textarea { font-size: 16px !important; }
     }
@@ -48,8 +50,8 @@
       <!-- Brand Logo & Name -->
       <a href="/" onclick="navigateHome(event)" class="flex items-center gap-2 sm:gap-3 min-w-0">
         <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-[#1F1B1A] border border-amber-500/40 overflow-hidden flex items-center justify-center shrink-0 shadow-xs">
-          <img id="brand-logo-img" src="logo.jpg" onerror="this.style.display='none'; document.getElementById('brand-logo-fallback').classList.remove('hidden');" class="w-full h-full object-cover" alt="TK">
-          <span id="brand-logo-fallback" class="hidden font-serif-brand text-amber-300 font-bold text-base sm:text-xl">TK</span>
+          <img id="brand-logo-img" src="" class="hidden w-full h-full object-cover" alt="TK">
+          <span id="brand-logo-fallback" class="font-serif-brand text-amber-300 font-bold text-base sm:text-xl">TK</span>
         </div>
         <div class="min-w-0">
           <h1 id="brand-title-text" class="font-serif-brand text-base sm:text-2xl font-bold text-[#2B1720] leading-none truncate">Tijaratul Khair</h1>
@@ -94,39 +96,55 @@
     </div>
 
     <!-- ==================== 1. STOREFRONT HOME VIEW ==================== -->
-    <section id="view-store" class="hidden space-y-3.5 sm:space-y-6">
+    <section id="view-store" class="hidden space-y-3 sm:space-y-5">
 
-      <!-- Compact Mobile-First Hero Banner + YouTube Lookbook Card -->
-      <div class="rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-[#2B1720] via-[#452835] to-[#5E3A49] text-white p-4 sm:p-8 shadow-md grid md:grid-cols-12 gap-4 sm:gap-6 items-center">
-        <div class="md:col-span-7 space-y-2.5 sm:space-y-4">
-          <div class="inline-flex items-center gap-1.5 bg-white/10 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-200 border border-white/10">
-            <i data-lucide="crown" class="w-3 h-3"></i>
-            <span id="hero-badge-text">New Modest Collection 2026</span>
-          </div>
-          <h2 id="hero-heading-text" class="text-xl sm:text-4xl font-bold font-serif-brand leading-tight">Elegance & Modesty in Every Fold</h2>
-          <p id="hero-subtext" class="text-xs sm:text-sm text-white/80 leading-relaxed line-clamp-2 sm:line-clamp-none">Premium Dubai Cherry, Georgette, Cotton & Khimar with AI Virtual Try-On & automated Steadfast delivery.</p>
-          <div class="flex items-center gap-2 pt-0.5">
-            <a href="#products-section" class="flex-1 sm:flex-none text-center bg-white text-[#2B1720] font-extrabold px-4 py-2.5 rounded-xl text-[11px] sm:text-xs uppercase tracking-wider hover:bg-[#F4EFEA] transition shadow-xs">
-              Explore Shop
-            </a>
-            <button onclick="openVirtualTryOn()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-4 py-2.5 rounded-xl text-[11px] sm:text-xs uppercase tracking-wider transition shadow-xs">
-              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> AI Try-On
+      <!-- 1A. Top Brand Story Card (Cleanly Separated from Slideshow) -->
+      <div class="rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#FDFBF9] via-[#F7F0E9] to-[#F2E7DD] border border-[#E4D8CE] p-4 sm:p-6 shadow-2xs space-y-1.5">
+        <div class="inline-flex items-center gap-1.5 bg-[#3A222C] text-amber-200 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider">
+          <i data-lucide="crown" class="w-3 h-3 text-amber-400"></i>
+          <span id="hero-badge-text">New Modest Collection 2026</span>
+        </div>
+        <h2 id="hero-heading-text" class="text-lg sm:text-3xl font-bold font-serif-brand text-[#2B1720] leading-tight">Elegance & Modesty in Every Fold</h2>
+        <p id="hero-subtext" class="text-[11px] sm:text-sm text-[#5C4951] leading-relaxed">Premium Dubai Cherry, Georgette, Cotton & Khimar with AI Virtual Try-On & automated Steadfast delivery.</p>
+      </div>
+
+      <!-- 1B. Separate Admin-Controlled Clickable Promotional Banner Slideshow -->
+      <div class="space-y-1.5">
+        <div id="promo-slideshow-wrapper"
+             onmouseenter="pauseBannerAutoplay()"
+             onmouseleave="resumeBannerAutoplay()"
+             ontouchstart="handleBannerTouchStart(event)"
+             ontouchend="handleBannerTouchEnd(event)"
+             class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E4D8CE] bg-[#2B1720] shadow-sm select-none">
+          <div id="promo-slideshow-track" class="flex transition-transform duration-500 ease-out w-full"></div>
+        </div>
+
+        <!-- Clean Slide Indicators Placed Outside Banner (No Overlap) -->
+        <div id="promo-slideshow-dots" class="flex items-center justify-center gap-1.5 py-0.5"></div>
+      </div>
+
+      <!-- Search, Category Filter Bar & Product Grid -->
+      <div id="products-section" class="space-y-3">
+        <div class="bg-white p-2.5 sm:p-3.5 rounded-2xl border border-[#EBE3DE] shadow-2xs space-y-2.5">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="search-input" oninput="handleSearchInput(event)" placeholder="Search hijabs, khimar, colors..." class="w-full pl-10 pr-9 py-2 rounded-xl border border-[#E5DCD4] bg-[#FAFAFA] text-xs font-medium focus:outline-none focus:border-[#3A222C] focus:bg-white transition">
+            <button id="clear-search-btn" onclick="clearSearchInput()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
             </button>
           </div>
-        </div>
 
-        <!-- Compact YouTube Video Lookbook Card -->
-        <div class="md:col-span-5">
-          <div id="hero-yt-card" class="rounded-xl sm:rounded-2xl overflow-hidden bg-black/50 border border-white/15 shadow-inner">
-            <div id="hero-yt-player-wrap" class="relative w-full aspect-video max-h-44 sm:max-h-56 bg-black flex items-center justify-center"></div>
-            <div class="px-3 py-1.5 bg-black/40 flex items-center justify-between gap-2 text-[10px] sm:text-xs">
-              <span id="hero-yt-caption" class="truncate text-white/90 font-medium">Lookbook & Fabric Showcase</span>
-              <a id="hero-yt-external" href="https://www.youtube.com" target="_blank" rel="noopener" class="shrink-0 text-amber-300 font-bold hover:underline flex items-center gap-1">
-                <span>YouTube</span> <i data-lucide="external-link" class="w-3 h-3"></i>
-              </a>
-            </div>
+          <div id="category-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button onclick="filterCategory('All')" class="cat-btn active shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#3A222C] text-white transition">All</button>
+            <button onclick="filterCategory('Georgette')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Georgette</button>
+            <button onclick="filterCategory('Dubai Cherry')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Dubai Cherry</button>
+            <button onclick="filterCategory('Cotton')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Cotton</button>
+            <button onclick="filterCategory('Khimar & Niqab')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Khimar & Niqab</button>
           </div>
         </div>
+
+        <!-- Product Cards Grid -->
+        <div id="product-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-5"></div>
       </div>
 
       <!-- Compact Horizontal Trust Strip -->
@@ -160,33 +178,9 @@
           </div>
         </button>
       </div>
-
-      <!-- Search & Category Filter Bar -->
-      <div id="products-section" class="space-y-3">
-        <div class="bg-white p-2.5 sm:p-3.5 rounded-2xl border border-[#EBE3DE] shadow-2xs space-y-2.5">
-          <div class="relative">
-            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input type="text" id="search-input" oninput="handleSearchInput(event)" placeholder="Search hijabs, khimar, colors..." class="w-full pl-10 pr-9 py-2 rounded-xl border border-[#E5DCD4] bg-[#FAFAFA] text-xs font-medium focus:outline-none focus:border-[#3A222C] focus:bg-white transition">
-            <button id="clear-search-btn" onclick="clearSearchInput()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700">
-              <i data-lucide="x" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-
-          <div id="category-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar">
-            <button onclick="filterCategory('All')" class="cat-btn active shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#3A222C] text-white transition">All</button>
-            <button onclick="filterCategory('Georgette')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Georgette</button>
-            <button onclick="filterCategory('Dubai Cherry')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Dubai Cherry</button>
-            <button onclick="filterCategory('Cotton')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Cotton</button>
-            <button onclick="filterCategory('Khimar & Niqab')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Khimar & Niqab</button>
-          </div>
-        </div>
-
-        <!-- Product Cards Grid -->
-        <div id="product-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-5"></div>
-      </div>
     </section>
 
-    <!-- ==================== 2. SINGLE PRODUCT VIEW (FULL-SIZE IMAGE + FULLSCREEN LIGHTBOX) ==================== -->
+    <!-- ==================== 2. SINGLE PRODUCT VIEW (SWIPEABLE SLIDER + CLICK-TO-ZOOM) ==================== -->
     <section id="view-single-product" class="hidden space-y-3 sm:space-y-5">
       <!-- Top Action Bar -->
       <div class="flex items-center justify-between gap-2">
@@ -266,7 +260,7 @@
             <label class="flex flex-col items-center justify-center border-2 border-dashed border-[#D8C9C0] rounded-2xl p-4 bg-[#FAFAFA] hover:bg-[#F4EFEA] cursor-pointer transition text-center">
               <i data-lucide="camera" class="w-6 h-6 text-[#3A222C] mb-1"></i>
               <span class="text-xs font-bold text-[#3A222C]">Tap to Choose or Take Photo</span>
-              <span class="text-[10px] text-gray-400 mt-0.5">JPG, PNG supported (Privacy safe)</span>
+              <span class="text-[10px] text-gray-400 mt-0.5">JPG, PNG supported (Auto-compressed for fast AI)</span>
               <input type="file" id="tryon-user-photo" accept="image/*" onchange="previewTryonUserPhoto(event)" class="hidden">
             </label>
           </div>
@@ -390,17 +384,21 @@
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
         <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-[#3A222C] text-white">1. Orders & Steadfast</button>
         <button onclick="switchAdminTab('products')" id="tab-btn-products" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]">2. Products & Multi-Photos</button>
-        <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]">3. Logo, Socials & APIs</button>
+        <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]">3. Slideshow, Logo & APIs</button>
       </div>
 
       <!-- ADMIN TAB 1: ORDERS -->
       <div id="admin-tab-orders" class="space-y-3">
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-          <button onclick="filterAdminOrders('All')" class="ord-filter-btn shrink-0 px-3 py-1 rounded-lg text-[11px] font-bold bg-[#3A222C] text-white">All Orders</button>
-          <button onclick="filterAdminOrders('Order Placed')" class="ord-filter-btn shrink-0 px-3 py-1 rounded-lg text-[11px] font-bold bg-white border">Order Placed</button>
-          <button onclick="filterAdminOrders('Packed')" class="ord-filter-btn shrink-0 px-3 py-1 rounded-lg text-[11px] font-bold bg-white border">Packed</button>
-          <button onclick="filterAdminOrders('Shipped')" class="ord-filter-btn shrink-0 px-3 py-1 rounded-lg text-[11px] font-bold bg-white border">Shipped</button>
-          <button onclick="filterAdminOrders('Delivered')" class="ord-filter-btn shrink-0 px-3 py-1 rounded-lg text-[11px] font-bold bg-white border">Delivered</button>
+        <div class="flex flex-col sm:flex-row gap-2 justify-between">
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button onclick="filterAdminOrders('All')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#3A222C] text-white">All Orders</button>
+            <button onclick="filterAdminOrders('Order Placed')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border">Order Placed</button>
+            <button onclick="filterAdminOrders('Packed')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border">Packed</button>
+            <button onclick="filterAdminOrders('Shipped')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border">Shipped</button>
+            <button onclick="filterAdminOrders('Delivered')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border">Delivered</button>
+            <button onclick="filterAdminOrders('Cancelled')" class="ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border">Cancelled</button>
+          </div>
+          <input type="text" id="admin-order-search" oninput="applyAdminOrderFilters()" placeholder="Search TK-101, phone, name..." class="px-3 py-1.5 border border-[#E5DCD4] rounded-xl text-xs bg-white sm:w-64">
         </div>
         <div id="admin-orders-list" class="grid gap-3"></div>
       </div>
@@ -415,8 +413,8 @@
           <input type="hidden" id="edit-prod-id" value="">
           <input type="text" id="prod-title" placeholder="Product Name *" class="w-full px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]">
           <div class="grid grid-cols-2 gap-2">
-            <input type="number" id="prod-price" placeholder="Price (৳) *" class="w-full px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]">
-            <input type="number" id="prod-old-price" placeholder="Old Price (৳)" class="w-full px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]">
+            <input type="number" id="prod-price" min="1" placeholder="Price (৳) *" class="w-full px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]">
+            <input type="number" id="prod-old-price" min="1" placeholder="Old Price (৳)" class="w-full px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]">
           </div>
           <select id="prod-cat" class="w-full px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]">
             <option value="Georgette">Georgette</option>
@@ -435,7 +433,7 @@
               <label class="flex items-center gap-1.5 font-semibold"><input type="checkbox" id="prod-limited-stock" class="accent-[#3A222C]"> Limited Stock</label>
               <label class="flex items-center gap-1.5 font-semibold"><input type="checkbox" id="prod-free-delivery" class="accent-[#3A222C]"> Free Delivery</label>
               <label class="flex items-center gap-1.5 font-semibold text-rose-700"><input type="checkbox" id="prod-out-of-stock" class="accent-rose-600"> Out of Stock</label>
-              <input type="number" id="prod-stock-count" placeholder="Only * left (e.g. 5)" class="px-2 py-1 border rounded-lg text-xs bg-white">
+              <input type="number" id="prod-stock-count" min="0" placeholder="Only * left (e.g. 5)" class="px-2 py-1 border rounded-lg text-xs bg-white">
             </div>
           </div>
 
@@ -464,62 +462,121 @@
         </div>
       </div>
 
-      <!-- ADMIN TAB 3: SETTINGS (LOGO, SOCIALS, BANNERS, APIs) -->
+      <!-- ADMIN TAB 3: SLIDESHOW BANNERS, LOGO, SOCIALS & APIs -->
       <div id="admin-tab-settings" class="hidden grid md:grid-cols-2 gap-4">
-        <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] space-y-3">
-          <h3 class="font-bold text-sm font-serif-brand text-[#3A222C]">Brand Logo, Socials & Banners</h3>
-          
-          <div class="bg-[#F8F6F4] p-3 rounded-xl space-y-2">
-            <label class="text-[10px] font-bold uppercase text-gray-600 block">Upload Brand Logo</label>
-            <input type="file" id="set-logo-file" accept="image/*" class="w-full text-xs border rounded-lg p-1.5 bg-white">
-            <input type="text" id="set-logo-url" placeholder="Or paste Logo URL" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white">
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="text-[10px] font-bold uppercase text-gray-500">Instagram URL</label>
-              <input type="url" id="set-insta" placeholder="https://instagram.com/..." class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
+        <div class="space-y-4">
+          <!-- Promotional Banner Slideshow Control Card -->
+          <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-bold text-sm font-serif-brand text-[#3A222C]">Promotional Banner Slideshow</h3>
+                <p class="text-[10px] text-gray-500">Add slides & link each banner to a Category or Specific Product</p>
+              </div>
+              <span id="admin-slide-count-badge" class="bg-[#F4EFEA] text-[#3A222C] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">0 Slides</span>
             </div>
-            <div>
-              <label class="text-[10px] font-bold uppercase text-gray-500">TikTok URL</label>
-              <input type="url" id="set-tiktok" placeholder="https://tiktok.com/@..." class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
+
+            <div class="bg-[#F8F6F4] p-3 rounded-xl border border-[#EBE3DE] space-y-2.5">
+              <div>
+                <label class="text-[10px] font-bold uppercase text-gray-600 block mb-1">1. Upload Banner Image (Recommended 16:7 or 2:1)</label>
+                <input type="file" id="slide-image-file" accept="image/*" class="w-full text-xs border rounded-lg p-1.5 bg-white">
+                <input type="url" id="slide-image-url" placeholder="Or paste Banner Image URL" class="w-full mt-1.5 px-3 py-1.5 border rounded-lg text-xs bg-white">
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[10px] font-bold uppercase text-gray-500">2. Banner Tag (Optional)</label>
+                  <input type="text" id="slide-tag" placeholder="e.g. Eid Special" class="w-full px-2.5 py-1.5 border rounded-lg text-xs bg-white">
+                </div>
+                <div>
+                  <label class="text-[10px] font-bold uppercase text-gray-500">3. Banner Title (Optional)</label>
+                  <input type="text" id="slide-title" placeholder="e.g. Dubai Cherry Hijab" class="w-full px-2.5 py-1.5 border rounded-lg text-xs bg-white">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[10px] font-bold uppercase text-gray-500">4. On Click Action</label>
+                  <select id="slide-action-type" onchange="updateAdminSlideTargetOptions()" class="w-full px-2.5 py-1.5 border rounded-lg text-xs bg-white font-bold">
+                    <option value="category">Open Category</option>
+                    <option value="product">Open Specific Product</option>
+                    <option value="tryon">Open AI Virtual Try-On</option>
+                  </select>
+                </div>
+                <div id="slide-target-wrapper">
+                  <label class="text-[10px] font-bold uppercase text-gray-500">5. Select Destination</label>
+                  <select id="slide-target-value" class="w-full px-2.5 py-1.5 border rounded-lg text-xs bg-white font-semibold"></select>
+                </div>
+              </div>
+
+              <button type="button" id="add-slide-btn" onclick="addBannerSlide()" class="w-full bg-[#3A222C] hover:bg-[#28171E] text-white py-2 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5">
+                <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Add Slide to Slideshow
+              </button>
             </div>
-            <div>
-              <label class="text-[10px] font-bold uppercase text-gray-500">YouTube Channel URL</label>
-              <input type="url" id="set-yt-channel" placeholder="https://youtube.com/@..." class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
+
+            <!-- Active Slideshow List -->
+            <div id="admin-slides-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Brand Logo, Hero Text & Socials -->
+          <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] space-y-3">
+            <h3 class="font-bold text-sm font-serif-brand text-[#3A222C]">Brand Logo, Hero Text & Socials</h3>
+            
+            <div class="bg-[#F8F6F4] p-3 rounded-xl space-y-2">
+              <label class="text-[10px] font-bold uppercase text-gray-600 block">Upload Brand Logo</label>
+              <input type="file" id="set-logo-file" accept="image/*" class="w-full text-xs border rounded-lg p-1.5 bg-white">
+              <input type="text" id="set-logo-url" placeholder="Or paste Logo URL" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white">
             </div>
-            <div>
-              <label class="text-[10px] font-bold uppercase text-gray-500">Facebook URL</label>
-              <input type="url" id="set-fb" placeholder="https://facebook.com/..." class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
+
+            <div class="border-t pt-2.5 space-y-2">
+              <label class="text-[10px] font-bold uppercase text-gray-500">Highlighted Story Text (Above Slideshow)</label>
+              <input type="text" id="set-hero-badge" placeholder="New Modest Collection 2026" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+              <input type="text" id="set-hero-heading" placeholder="Elegance & Modesty in Every Fold" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+              <textarea id="set-hero-subtext" rows="2" placeholder="Premium Dubai Cherry, Georgette, Cotton & Khimar..." class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
             </div>
-          </div>
 
-          <div>
-            <label class="text-[10px] font-bold uppercase text-gray-500">WhatsApp Number (with 880)</label>
-            <input type="text" id="set-whatsapp" placeholder="8801314884277" class="w-full px-3 py-1.5 border rounded-lg text-xs">
-          </div>
+            <div class="border-t pt-2.5 space-y-2">
+              <label class="text-[10px] font-bold uppercase text-gray-500">Top Offer Bar & Countdown End Time</label>
+              <input type="text" id="set-offer-text" placeholder="Eid Special Offer! Free Delivery on Selected Items" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+              <input type="datetime-local" id="set-countdown-end" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
 
-          <div class="border-t pt-2.5 space-y-2">
-            <label class="text-[10px] font-bold uppercase text-gray-500">Top Offer Banner Text & Countdown End Time</label>
-            <input type="text" id="set-offer-text" placeholder="Eid Special Offer! Free Delivery on Selected Items" class="w-full px-3 py-1.5 border rounded-lg text-xs">
-            <input type="datetime-local" id="set-countdown-end" class="w-full px-3 py-1.5 border rounded-lg text-xs">
-          </div>
+            <div class="grid grid-cols-2 gap-2 border-t pt-2.5">
+              <div>
+                <label class="text-[10px] font-bold uppercase text-gray-500">Instagram URL</label>
+                <input type="url" id="set-insta" placeholder="https://instagram.com/..." class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
+              </div>
+              <div>
+                <label class="text-[10px] font-bold uppercase text-gray-500">TikTok URL</label>
+                <input type="url" id="set-tiktok" placeholder="https://tiktok.com/@..." class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
+              </div>
+              <div>
+                <label class="text-[10px] font-bold uppercase text-gray-500">YouTube URL</label>
+                <input type="url" id="set-yt-channel" placeholder="https://youtube.com/@..." class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
+              </div>
+              <div>
+                <label class="text-[10px] font-bold uppercase text-gray-500">Facebook URL</label>
+                <input type="url" id="set-fb" placeholder="https://facebook.com/..." class="w-full px-2.5 py-1.5 border rounded-lg text-xs">
+              </div>
+            </div>
 
-          <div class="border-t pt-2.5 space-y-2">
-            <label class="text-[10px] font-bold uppercase text-gray-500">Hero YouTube Lookbook Video URL & Caption</label>
-            <input type="url" id="set-hero-yt-url" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-1.5 border rounded-lg text-xs">
-            <input type="text" id="set-hero-yt-caption" placeholder="New Hijab Collection Lookbook 2026" class="w-full px-3 py-1.5 border rounded-lg text-xs">
-          </div>
+            <div>
+              <label class="text-[10px] font-bold uppercase text-gray-500">WhatsApp Number (with 880)</label>
+              <input type="text" id="set-whatsapp" placeholder="8801314884277" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
 
-          <button onclick="saveAllStoreSettings()" class="w-full bg-[#3A222C] text-white py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider">Save Store & Banner Settings</button>
+            <button onclick="saveAllStoreSettings()" class="w-full bg-[#3A222C] text-white py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider">Save Store & Banner Settings</button>
+          </div>
         </div>
 
         <!-- Steadfast, Gemini AI & Payment Gateway APIs -->
-        <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] space-y-3">
+        <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] space-y-3 h-fit">
           <h3 class="font-bold text-sm font-serif-brand text-[#3A222C]">Steadfast, Gemini AI & Payment APIs</h3>
 
           <div class="bg-amber-50/70 border border-amber-200 p-3 rounded-xl space-y-2">
-            <p class="text-[11px] font-extrabold text-amber-900 uppercase">1. Steadfast Courier API (portal.packzy.com)</p>
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[11px] font-extrabold text-amber-900 uppercase">1. Steadfast Courier API</p>
+              <button type="button" onclick="testSteadfastConnection()" class="bg-amber-900 text-white px-2.5 py-1 rounded-lg text-[10px] font-bold">Test API</button>
+            </div>
             <input type="text" id="set-sf-apikey" placeholder="Steadfast Api-Key" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white font-mono">
             <input type="password" id="set-sf-secret" placeholder="Steadfast Secret-Key" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white font-mono">
           </div>
@@ -564,14 +621,17 @@
 
   </main>
 
-  <!-- Full-Screen Image Lightbox Viewer Modal -->
+  <!-- Full-Screen Image Lightbox Viewer Modal (Swipeable + Click-to-Zoom + Drag-to-Pan) -->
   <div id="image-lightbox-modal" class="hidden fixed inset-0 z-[90] bg-black/95 flex flex-col justify-between p-3 sm:p-6 select-none">
     <!-- Top Controls -->
-    <div class="flex items-center justify-between text-white">
-      <span id="lightbox-counter" class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">1 / 1</span>
+    <div class="flex items-center justify-between text-white z-20">
+      <div class="flex items-center gap-2">
+        <span id="lightbox-counter" class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">1 / 1</span>
+        <span class="text-[10px] text-white/70 hidden sm:inline">Tap to zoom • Drag when zoomed • Swipe to slide</span>
+      </div>
       <div class="flex items-center gap-2">
         <button type="button" onclick="toggleLightboxZoom()" class="bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1">
-          <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> <span id="lightbox-zoom-label">Zoom</span>
+          <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> <span id="lightbox-zoom-label">Zoom (1x)</span>
         </button>
         <button type="button" onclick="closeImageLightbox()" class="bg-white/20 hover:bg-rose-600 text-white p-2 rounded-full transition">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -580,33 +640,41 @@
     </div>
 
     <!-- Main Full-Screen Image Container -->
-    <div class="relative flex-1 flex items-center justify-center overflow-auto my-2" onclick="if(event.target === this) closeImageLightbox()">
-      <button type="button" id="lightbox-prev-btn" onclick="stepLightboxImage(-1)" class="hidden absolute left-1 sm:left-4 z-10 bg-white/20 hover:bg-white/40 text-white p-2.5 rounded-full backdrop-blur-xs">
+    <div id="lightbox-stage"
+         ontouchstart="handleLightboxTouchStart(event)"
+         ontouchmove="handleLightboxTouchMove(event)"
+         ontouchend="handleLightboxTouchEnd(event)"
+         onmousedown="handleLightboxMouseDown(event)"
+         onmousemove="handleLightboxMouseMove(event)"
+         onmouseup="handleLightboxMouseUp(event)"
+         onclick="if(event.target === this && !lightboxDidPan) closeImageLightbox()"
+         class="relative flex-1 flex items-center justify-center overflow-hidden my-2 touch-none">
+      <button type="button" id="lightbox-prev-btn" onclick="stepLightboxImage(-1)" class="hidden fixed left-2 sm:left-5 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white p-2.5 rounded-full backdrop-blur-xs">
         <i data-lucide="chevron-left" class="w-6 h-6"></i>
       </button>
 
-      <img id="lightbox-main-img" src="" onclick="toggleLightboxZoom()" class="max-h-[78vh] max-w-full object-contain rounded-lg transition-transform duration-200 cursor-zoom-in" alt="Full Screen Preview">
+      <img id="lightbox-main-img" src="" draggable="false" onclick="handleLightboxImageClick(event)" class="max-h-[78vh] max-w-full object-contain rounded-lg transition-transform duration-150 cursor-zoom-in" alt="Full Screen Preview">
 
-      <button type="button" id="lightbox-next-btn" onclick="stepLightboxImage(1)" class="hidden absolute right-1 sm:right-4 z-10 bg-white/20 hover:bg-white/40 text-white p-2.5 rounded-full backdrop-blur-xs">
+      <button type="button" id="lightbox-next-btn" onclick="stepLightboxImage(1)" class="hidden fixed right-2 sm:right-5 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/40 text-white p-2.5 rounded-full backdrop-blur-xs">
         <i data-lucide="chevron-right" class="w-6 h-6"></i>
       </button>
     </div>
 
     <!-- Bottom Thumbnail Strip -->
-    <div id="lightbox-thumbs" class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-1"></div>
+    <div id="lightbox-thumbs" class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-1 z-20"></div>
   </div>
 
   <!-- Compact Mobile Bottom App Navigation Bar -->
-  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EBE3DE] px-2 py-1.5 flex items-center justify-around shadow-lg">
-    <button onclick="navigateHome(event)" class="flex flex-col items-center gap-0.5 text-[#3A222C] px-2 py-1">
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EBE3DE] px-2 pt-1.5 pb-safe flex items-center justify-around shadow-lg">
+    <button onclick="navigateHome(event)" data-nav-target="view-store" class="mob-nav-btn flex flex-col items-center gap-0.5 text-[#3A222C] px-2 py-1">
       <i data-lucide="home" class="w-4 h-4"></i>
       <span class="text-[10px] font-bold">Shop</span>
     </button>
-    <button onclick="openVirtualTryOn()" class="flex flex-col items-center gap-0.5 text-pink-700 px-2 py-1">
+    <button onclick="openVirtualTryOn()" data-nav-target="view-tryon" class="mob-nav-btn flex flex-col items-center gap-0.5 text-pink-700 px-2 py-1">
       <i data-lucide="wand-2" class="w-4 h-4"></i>
       <span class="text-[10px] font-bold">Try-On</span>
     </button>
-    <button onclick="openTrackView()" class="flex flex-col items-center gap-0.5 text-[#3A222C] px-2 py-1">
+    <button onclick="openTrackView()" data-nav-target="view-track" class="mob-nav-btn flex flex-col items-center gap-0.5 text-[#3A222C] px-2 py-1">
       <i data-lucide="map-pin" class="w-4 h-4"></i>
       <span class="text-[10px] font-bold">Track</span>
     </button>
@@ -615,7 +683,7 @@
       <span class="text-[10px] font-bold">Bag</span>
       <span id="mobile-cart-badge" class="hidden absolute top-0 right-1 bg-rose-600 text-white text-[9px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span>
     </button>
-    <button onclick="handleMobileAccountClick()" class="flex flex-col items-center gap-0.5 text-[#3A222C] px-2 py-1">
+    <button onclick="handleMobileAccountClick()" data-nav-target="view-profile" class="mob-nav-btn flex flex-col items-center gap-0.5 text-[#3A222C] px-2 py-1">
       <i data-lucide="user" class="w-4 h-4"></i>
       <span id="mobile-account-label" class="text-[10px] font-bold">Account</span>
     </button>
@@ -704,7 +772,7 @@
               <label class="flex items-center gap-1.5 font-semibold">
                 <input type="radio" name="online-pay-scope" value="full" checked class="accent-pink-700"> Full Amount
               </label>
-              <label class="flex items-center gap-1.5 font-semibold">
+              <label id="delivery-only-radio-label" class="flex items-center gap-1.5 font-semibold">
                 <input type="radio" name="online-pay-scope" value="delivery_only" class="accent-pink-700"> Delivery Charge Only
               </label>
             </div>
@@ -741,7 +809,7 @@
       </div>
       <div>
         <h3 class="font-serif-brand text-xl font-bold text-[#3A222C]">Order Confirmed!</h3>
-        <p class="text-xs text-gray-500 mt-1">Your unique Parcel ID is <strong id="receipt-parcel-id" class="text-[#3A222C]">TK-101</strong></p>
+        <p class="text-xs text-gray-500 mt-1">Your unique Order ID is <strong id="receipt-parcel-id" class="text-[#3A222C]">TK-101</strong></p>
       </div>
       <div id="receipt-details-box" class="bg-[#F8F6F4] p-3 rounded-xl text-left text-xs space-y-1 border border-[#EBE3DE]"></div>
       <div class="grid grid-cols-2 gap-2">
@@ -776,7 +844,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, query, orderBy, where, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, query, where, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAzDHexdNt9uW7HFPlvDqKaXsHVPclUEmo",
@@ -791,6 +859,8 @@
     const CLOUDINARY_CLOUD_NAME = "rahspnab";
     const CLOUDINARY_UPLOAD_PRESET = "Tijaratul Khair";
 
+    const FALLBACK_IMG_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23F4EFEA'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='22' fill='%233A222C'%3ETijaratul Khair%3C/text%3E%3C/svg%3E";
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -798,20 +868,45 @@
 
     let allProducts = [];
     let allAdminOrders = [];
+    let currentAdminOrderFilter = 'All';
     let cart = JSON.parse(localStorage.getItem('tk_cart') || '[]');
     let currentUser = null;
     let selectedCategory = 'All';
     let currentSingleProduct = null;
     let currentGalleryImages = [];
     let currentGalleryIndex = 0;
-    let lightboxZoomed = false;
+
+    // Lightbox Zoom & Pan State
+    let lightboxZoomLevel = 1;
+    let lightboxPanX = 0;
+    let lightboxPanY = 0;
+    let lightboxTouchStartX = 0;
+    let lightboxTouchStartY = 0;
+    let lightboxPanStartX = 0;
+    let lightboxPanStartY = 0;
+    let lightboxIsDragging = false;
+    let lightboxDidPan = false;
+
     let adminPendingFiles = [];
+    let deleteConfirmArmedId = null;
     let tryonUserPhotoBase64 = null;
     let tryonUserPhotoMime = 'image/jpeg';
     let countdownInterval = null;
+    let isSubmittingOrder = false;
+
+    // Promotional Banner Slideshow State
+    let activeBannerSlides = [];
+    let currentBannerSlideIdx = 0;
+    let bannerAutoplayTimer = null;
+    let bannerTouchStartX = 0;
+    let bannerDidSwipe = false;
 
     let storeSettings = {
-      logoUrl: 'logo.jpg',
+      logoUrl: '',
+      heroBadge: 'New Modest Collection 2026',
+      heroHeading: 'Elegance & Modesty in Every Fold',
+      heroSubtext: 'Premium Dubai Cherry, Georgette, Cotton & Khimar with AI Virtual Try-On & automated Steadfast delivery.',
+      bannerSlides: [],
       instaUrl: 'https://instagram.com',
       tiktokUrl: 'https://tiktok.com',
       ytChannelUrl: 'https://youtube.com',
@@ -819,8 +914,6 @@
       whatsapp: '8801314884277',
       offerText: 'Auto Steadfast Delivery • bKash, Nagad, Card & COD',
       countdownEnd: '',
-      heroYtUrl: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
-      heroYtCaption: 'Modest Hijab Lookbook & Fabric Guide',
       autoSteadfast: true,
       sfApiKey: '',
       sfSecretKey: '',
@@ -831,6 +924,26 @@
       pgwKey2: '',
       dhakaCharge: 60,
       outsideCharge: 120
+    };
+
+    // Safe HTML & Attribute Escaping
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHTML(str);
+    }
+
+    window.handleBrokenImg = (imgEl) => {
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = '1';
+      imgEl.src = FALLBACK_IMG_SVG;
     };
 
     function safePushURL(queryStr) {
@@ -850,15 +963,62 @@
       const colors = type === 'error' ? 'bg-rose-700 text-white' : type === 'success' ? 'bg-emerald-700 text-white' : 'bg-[#2B1720] text-white';
       const el = document.createElement('div');
       el.className = `${colors} px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold flex items-center justify-between gap-2 pointer-events-auto transition-all`;
-      el.innerHTML = `<span>${msg}</span>`;
+      el.textContent = msg;
       box.appendChild(el);
       setTimeout(() => el.remove(), 3500);
     };
+
+    function setActiveMobileNav(viewId) {
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        const target = btn.dataset.navTarget;
+        const isActive = target === viewId;
+        btn.classList.toggle('bg-[#F4EFEA]', isActive);
+        btn.classList.toggle('rounded-xl', isActive);
+      });
+    }
 
     function hideAllViews() {
       ['view-store', 'view-single-product', 'view-tryon', 'view-track', 'view-profile', 'view-admin'].forEach(id => {
         document.getElementById(id)?.classList.add('hidden');
       });
+    }
+
+    function showView(viewId) {
+      hideAllViews();
+      document.getElementById(viewId)?.classList.remove('hidden');
+      setActiveMobileNav(viewId);
+      if (viewId === 'view-store') resumeBannerAutoplay();
+      else pauseBannerAutoplay();
+    }
+
+    window.addEventListener('popstate', () => {
+      if (!document.getElementById('image-lightbox-modal').classList.contains('hidden')) {
+        closeImageLightbox();
+        return;
+      }
+      routeFromCurrentURL();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('image-lightbox-modal');
+      if (!lb || lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeImageLightbox();
+      else if (e.key === 'ArrowLeft') stepLightboxImage(-1);
+      else if (e.key === 'ArrowRight') stepLightboxImage(1);
+    });
+
+    function routeFromCurrentURL() {
+      const params = new URLSearchParams(window.location.search);
+      const productId = params.get('p');
+      const trackId = params.get('track');
+
+      if (productId) {
+        openSingleProduct(productId, false);
+      } else if (trackId) {
+        openTrackView(trackId, false);
+      } else {
+        showView('view-store');
+      }
     }
 
     async function init() {
@@ -868,7 +1028,7 @@
       const safetyTimer = setTimeout(() => {
         document.getElementById('loading-spinner').classList.add('hidden');
         if (document.querySelectorAll('main > section:not(.hidden)').length === 0) {
-          document.getElementById('view-store').classList.remove('hidden');
+          showView('view-store');
         }
       }, 3000);
 
@@ -878,24 +1038,21 @@
         console.error("Init error:", e);
       }
 
+      updateAdminSlideTargetOptions();
+      renderAdminSlidesList();
+
       clearTimeout(safetyTimer);
       document.getElementById('loading-spinner').classList.add('hidden');
 
       const params = new URLSearchParams(window.location.search);
-      const productId = params.get('p');
-      const trackId = params.get('track');
       const payStatus = params.get('pay_status');
       const payOrderId = params.get('order_id');
       const payTrx = params.get('trx');
 
       if (payStatus && payOrderId) {
         await handlePaymentReturn(payStatus, payOrderId, payTrx);
-      } else if (productId) {
-        openSingleProduct(productId);
-      } else if (trackId) {
-        openTrackView(trackId);
       } else {
-        document.getElementById('view-store').classList.remove('hidden');
+        routeFromCurrentURL();
       }
     }
 
@@ -906,10 +1063,12 @@
 
       if (user) {
         if (mobLabel) mobLabel.innerText = 'Profile';
+        const avatar = escapeAttr(user.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.email || 'U'));
+        const firstName = escapeHTML(user.displayName ? user.displayName.split(' ')[0] : 'Profile');
         navArea.innerHTML = `
           <button onclick="openProfileView()" class="flex items-center gap-1.5 bg-[#F4EFEA] hover:bg-[#EBE2DA] px-3 py-1.5 rounded-xl border border-[#E5DCD4]">
-            <img src="${user.photoURL || 'https://ui-avatars.com/api/?name=' + user.email}" class="w-5 h-5 rounded-full object-cover">
-            <span class="text-xs font-bold text-[#3A222C]">${user.displayName ? user.displayName.split(' ')[0] : 'Profile'}</span>
+            <img src="${avatar}" class="w-5 h-5 rounded-full object-cover">
+            <span class="text-xs font-bold text-[#3A222C]">${firstName}</span>
           </button>
         `;
         try {
@@ -979,10 +1138,23 @@
       const logoImg = document.getElementById('brand-logo-img');
       const logoFallback = document.getElementById('brand-logo-fallback');
       if (storeSettings.logoUrl) {
+        logoImg.onload = () => {
+          logoImg.classList.remove('hidden');
+          logoFallback.classList.add('hidden');
+        };
+        logoImg.onerror = () => {
+          logoImg.classList.add('hidden');
+          logoFallback.classList.remove('hidden');
+        };
         logoImg.src = storeSettings.logoUrl;
-        logoImg.style.display = 'block';
-        logoFallback.classList.add('hidden');
+      } else {
+        logoImg.classList.add('hidden');
+        logoFallback.classList.remove('hidden');
       }
+
+      document.getElementById('hero-badge-text').innerText = storeSettings.heroBadge || 'New Modest Collection 2026';
+      document.getElementById('hero-heading-text').innerText = storeSettings.heroHeading || 'Elegance & Modesty in Every Fold';
+      document.getElementById('hero-subtext').innerText = storeSettings.heroSubtext || 'Premium Dubai Cherry, Georgette, Cotton & Khimar with AI Virtual Try-On & automated Steadfast delivery.';
 
       document.getElementById('footer-insta-link').href = storeSettings.instaUrl || 'https://instagram.com';
       document.getElementById('footer-tiktok-link').href = storeSettings.tiktokUrl || 'https://tiktok.com';
@@ -995,13 +1167,29 @@
         document.getElementById('top-announcement-text').innerText = storeSettings.offerText;
       }
       startOfferCountdown(storeSettings.countdownEnd);
-      renderHeroYoutubeCard();
+
+      // Update Zone Dropdown Option Labels Dynamically with Admin Delivery Charges
+      const dCharge = Number(storeSettings.dhakaCharge ?? 60);
+      const oCharge = Number(storeSettings.outsideCharge ?? 120);
+      ['chk-zone', 'prof-zone'].forEach(selId => {
+        const sel = document.getElementById(selId);
+        if (sel && sel.options.length >= 2) {
+          sel.options[0].text = `Inside Dhaka (৳${dCharge})`;
+          sel.options[1].text = `Outside Dhaka (৳${oCharge})`;
+        }
+      });
+
+      renderPromoSlideshow();
+      renderAdminSlidesList();
 
       const sfToggle = document.getElementById('auto-steadfast-toggle');
       if (sfToggle) sfToggle.checked = !!storeSettings.autoSteadfast;
 
       const map = {
         'set-logo-url': storeSettings.logoUrl,
+        'set-hero-badge': storeSettings.heroBadge,
+        'set-hero-heading': storeSettings.heroHeading,
+        'set-hero-subtext': storeSettings.heroSubtext,
         'set-insta': storeSettings.instaUrl,
         'set-tiktok': storeSettings.tiktokUrl,
         'set-yt-channel': storeSettings.ytChannelUrl,
@@ -1009,8 +1197,6 @@
         'set-whatsapp': storeSettings.whatsapp,
         'set-offer-text': storeSettings.offerText,
         'set-countdown-end': storeSettings.countdownEnd,
-        'set-hero-yt-url': storeSettings.heroYtUrl,
-        'set-hero-yt-caption': storeSettings.heroYtCaption,
         'set-sf-apikey': storeSettings.sfApiKey,
         'set-sf-secret': storeSettings.sfSecretKey,
         'set-gemini-key': storeSettings.geminiKey,
@@ -1018,8 +1204,8 @@
         'set-pgw-mode': storeSettings.pgwMode,
         'set-pgw-key1': storeSettings.pgwKey1,
         'set-pgw-key2': storeSettings.pgwKey2,
-        'set-dhaka-charge': storeSettings.dhakaCharge,
-        'set-outside-charge': storeSettings.outsideCharge
+        'set-dhaka-charge': dCharge,
+        'set-outside-charge': oCharge
       };
       Object.entries(map).forEach(([id, val]) => {
         const el = document.getElementById(id);
@@ -1028,44 +1214,325 @@
       updateCartTotals();
     }
 
-    function extractYoutubeId(url) {
-      if (!url) return null;
-      const reg = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-      const match = url.match(reg);
-      return match ? match[1] : null;
+    // ==================== PROMOTIONAL BANNER SLIDESHOW ====================
+    function getEffectiveBannerSlides() {
+      if (Array.isArray(storeSettings.bannerSlides) && storeSettings.bannerSlides.length > 0) {
+        return storeSettings.bannerSlides;
+      }
+      return [
+        {
+          id: 'default-1',
+          isBuiltIn: true,
+          gradient: 'from-[#3A222C] via-[#5B3545] to-[#875267]',
+          tag: 'Featured Category',
+          title: 'Premium Dubai Cherry Collection',
+          subtitle: 'Tap to browse breathable, luxury Dubai Cherry hijabs',
+          actionType: 'category',
+          targetValue: 'Dubai Cherry'
+        },
+        {
+          id: 'default-2',
+          isBuiltIn: true,
+          gradient: 'from-[#1F2937] via-[#3A222C] to-[#6B4253]',
+          tag: 'Soft & Flowing',
+          title: 'Everyday Georgette & Khimar',
+          subtitle: 'Tap to explore Georgette styles with Cash on Delivery',
+          actionType: 'category',
+          targetValue: 'Georgette'
+        },
+        {
+          id: 'default-3',
+          isBuiltIn: true,
+          gradient: 'from-[#4A1D33] via-[#70294A] to-[#9D3B67]',
+          tag: 'Smart Fitting',
+          title: 'Try Any Hijab Color On Your Photo',
+          subtitle: 'Tap to open AI Virtual Try-On Studio',
+          actionType: 'tryon',
+          targetValue: 'tryon'
+        }
+      ];
     }
 
-    function renderHeroYoutubeCard() {
-      const wrap = document.getElementById('hero-yt-player-wrap');
-      const extLink = document.getElementById('hero-yt-external');
-      const capEl = document.getElementById('hero-yt-caption');
-      const url = storeSettings.heroYtUrl || 'https://www.youtube.com/watch?v=aqz-KE-bpKQ';
-      const vidId = extractYoutubeId(url);
+    function renderPromoSlideshow() {
+      const track = document.getElementById('promo-slideshow-track');
+      const dots = document.getElementById('promo-slideshow-dots');
+      if (!track || !dots) return;
 
-      if (capEl) capEl.innerText = storeSettings.heroYtCaption || 'Lookbook & Fabric Showcase';
-      if (extLink) extLink.href = url;
+      activeBannerSlides = getEffectiveBannerSlides();
+      if (currentBannerSlideIdx >= activeBannerSlides.length) currentBannerSlideIdx = 0;
 
-      if (vidId) {
-        wrap.innerHTML = `
-          <iframe
-            class="w-full h-full"
-            src="https://www.youtube-nocookie.com/embed/${vidId}?rel=0&modestbranding=1&playsinline=1"
-            title="Lookbook Video"
-            frameborder="0"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+      track.innerHTML = activeBannerSlides.map((slide, idx) => {
+        const destLabel = slide.actionType === 'product'
+          ? 'View Product →'
+          : slide.actionType === 'tryon'
+            ? 'Try Now →'
+            : `Explore ${escapeHTML(slide.targetValue || 'Collection')} →`;
+
+        if (slide.imageUrl) {
+          const hasText = !!(slide.tag || slide.title);
+          return `
+            <div onclick="handleBannerSlideClick(${idx})" class="shrink-0 w-full relative aspect-[16/8] sm:aspect-[21/7] cursor-pointer overflow-hidden bg-[#1F1B1A]">
+              <img src="${escapeAttr(slide.imageUrl)}" onerror="handleBrokenImg(this)" alt="${escapeAttr(slide.title || 'Promo Banner')}" class="w-full h-full object-cover hover:scale-[1.02] transition duration-500">
+              ${hasText ? `
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col justify-end p-3.5 sm:p-6 text-white">
+                  ${slide.tag ? `<span class="self-start bg-amber-400 text-[#2B1720] text-[9px] sm:text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full mb-1">${escapeHTML(slide.tag)}</span>` : ''}
+                  ${slide.title ? `<h3 class="font-serif-brand text-base sm:text-2xl font-bold leading-tight">${escapeHTML(slide.title)}</h3>` : ''}
+                  <span class="text-[10px] sm:text-xs text-amber-200 font-bold mt-1">${destLabel}</span>
+                </div>
+              ` : `
+                <span class="absolute bottom-2.5 right-2.5 bg-black/60 text-white backdrop-blur-xs text-[10px] font-bold px-2.5 py-1 rounded-full">${destLabel}</span>
+              `}
+            </div>
+          `;
+        }
+
+        return `
+          <div onclick="handleBannerSlideClick(${idx})" class="shrink-0 w-full relative min-h-[142px] sm:aspect-[21/7] cursor-pointer overflow-hidden bg-gradient-to-r ${slide.gradient || 'from-[#3A222C] to-[#6B4253]'} px-4 py-4 sm:px-8 sm:py-6 flex flex-col justify-center text-white">
+            <div class="max-w-lg space-y-1.5">
+              ${slide.tag ? `<span class="inline-block bg-white/15 border border-white/20 text-amber-200 text-[9px] sm:text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">${escapeHTML(slide.tag)}</span>` : ''}
+              <h3 class="font-serif-brand text-base sm:text-3xl font-bold leading-tight">${escapeHTML(slide.title || 'Special Collection')}</h3>
+              ${slide.subtitle ? `<p class="text-[11px] sm:text-sm text-white/85 line-clamp-1">${escapeHTML(slide.subtitle)}</p>` : ''}
+              <div class="pt-1">
+                <span class="inline-flex items-center gap-1 bg-white text-[#2B1720] text-[10px] sm:text-xs font-extrabold uppercase px-3.5 py-1.5 rounded-xl shadow-xs">${destLabel}</span>
+              </div>
+            </div>
+          </div>
         `;
-      } else {
-        wrap.innerHTML = `
-          <a href="${url}" target="_blank" class="flex flex-col items-center justify-center text-white p-4 text-center">
-            <i data-lucide="play-circle" class="w-10 h-10 text-amber-300 mb-1"></i>
-            <span class="text-xs font-bold">Watch Video Lookbook</span>
-          </a>
-        `;
-      }
+      }).join('');
+
+      const hasMulti = activeBannerSlides.length > 1;
+      dots.classList.toggle('hidden', !hasMulti);
+
+      dots.innerHTML = hasMulti ? activeBannerSlides.map((_, idx) => `
+        <button type="button" onclick="goToBannerSlide(${idx})" aria-label="Slide ${idx + 1}" class="banner-dot-btn h-1.5 rounded-full transition-all ${idx === currentBannerSlideIdx ? 'w-5 bg-[#3A222C]' : 'w-1.5 bg-[#D4C5BD]'}"></button>
+      `).join('') : '';
+
+      updateBannerSlidePosition();
+      startBannerAutoplay();
       lucide.createIcons();
+    }
+
+    function updateBannerSlidePosition() {
+      const track = document.getElementById('promo-slideshow-track');
+      if (track) {
+        track.style.transform = `translateX(-${currentBannerSlideIdx * 100}%)`;
+      }
+      document.querySelectorAll('.banner-dot-btn').forEach((dot, i) => {
+        dot.className = i === currentBannerSlideIdx
+          ? "banner-dot-btn h-1.5 rounded-full transition-all w-5 bg-[#3A222C]"
+          : "banner-dot-btn h-1.5 rounded-full transition-all w-1.5 bg-[#D4C5BD]";
+      });
+    }
+
+    window.goToBannerSlide = (idx) => {
+      if (!activeBannerSlides.length) return;
+      currentBannerSlideIdx = (idx + activeBannerSlides.length) % activeBannerSlides.length;
+      updateBannerSlidePosition();
+      startBannerAutoplay();
+    };
+
+    window.stepBannerSlide = (delta) => {
+      goToBannerSlide(currentBannerSlideIdx + delta);
+    };
+
+    function startBannerAutoplay() {
+      if (bannerAutoplayTimer) clearInterval(bannerAutoplayTimer);
+      if (activeBannerSlides.length <= 1) return;
+      bannerAutoplayTimer = setInterval(() => {
+        if (document.getElementById('view-store')?.classList.contains('hidden')) return;
+        currentBannerSlideIdx = (currentBannerSlideIdx + 1) % activeBannerSlides.length;
+        updateBannerSlidePosition();
+      }, 4200);
+    }
+
+    window.pauseBannerAutoplay = () => {
+      if (bannerAutoplayTimer) clearInterval(bannerAutoplayTimer);
+    };
+
+    window.resumeBannerAutoplay = () => {
+      startBannerAutoplay();
+    };
+
+    window.handleBannerTouchStart = (e) => {
+      bannerDidSwipe = false;
+      if (e.touches && e.touches.length === 1) {
+        bannerTouchStartX = e.touches[0].clientX;
+        pauseBannerAutoplay();
+      }
+    };
+
+    window.handleBannerTouchEnd = (e) => {
+      if (e.changedTouches && e.changedTouches.length === 1 && activeBannerSlides.length > 1) {
+        const diffX = e.changedTouches[0].clientX - bannerTouchStartX;
+        if (Math.abs(diffX) > 30) {
+          bannerDidSwipe = true;
+          stepBannerSlide(diffX < 0 ? 1 : -1);
+          setTimeout(() => { bannerDidSwipe = false; }, 250);
+          return;
+        }
+      }
+      resumeBannerAutoplay();
+    };
+
+    window.handleBannerSlideClick = (idx) => {
+      if (bannerDidSwipe) return;
+      const slide = activeBannerSlides[idx];
+      if (!slide) return;
+      if (slide.actionType === 'product' && slide.targetValue) {
+        const exists = allProducts.some(p => p.id === slide.targetValue);
+        if (!exists) {
+          return showToast("This promotional product is currently unavailable", "error");
+        }
+        openSingleProduct(slide.targetValue);
+      } else if (slide.actionType === 'tryon') {
+        openVirtualTryOn();
+      } else {
+        const cat = slide.targetValue || 'All';
+        filterCategory(cat);
+        document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    // ==================== ADMIN SLIDESHOW MANAGEMENT ====================
+    window.updateAdminSlideTargetOptions = () => {
+      const typeEl = document.getElementById('slide-action-type');
+      const wrap = document.getElementById('slide-target-wrapper');
+      const select = document.getElementById('slide-target-value');
+      if (!typeEl || !select) return;
+
+      const type = typeEl.value;
+      if (type === 'tryon') {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+
+      if (type === 'category') {
+        const cats = ['All', 'Georgette', 'Dubai Cherry', 'Cotton', 'Khimar & Niqab'];
+        select.innerHTML = cats.map(c => `<option value="${escapeAttr(c)}">${escapeHTML(c)}</option>`).join('');
+      } else if (type === 'product') {
+        if (allProducts.length === 0) {
+          select.innerHTML = `<option value="">No products added yet</option>`;
+        } else {
+          select.innerHTML = allProducts.map(p => `<option value="${escapeAttr(p.id)}">${escapeHTML(p.title)} (৳${p.price})</option>`).join('');
+        }
+      }
+    };
+
+    window.addBannerSlide = async () => {
+      const file = document.getElementById('slide-image-file').files[0];
+      let imageUrl = document.getElementById('slide-image-url').value.trim();
+      const tag = document.getElementById('slide-tag').value.trim();
+      const title = document.getElementById('slide-title').value.trim();
+      const actionType = document.getElementById('slide-action-type').value;
+      const targetValue = actionType === 'tryon' ? 'tryon' : document.getElementById('slide-target-value').value;
+
+      if (!file && !imageUrl) {
+        return showToast("Please upload a banner image or paste an image URL!", "error");
+      }
+      if (actionType === 'product' && !targetValue) {
+        return showToast("Please select a product for this banner!", "error");
+      }
+
+      const btn = document.getElementById('add-slide-btn');
+      btn.disabled = true;
+      btn.innerText = file ? "Uploading Banner..." : "Saving Slide...";
+
+      try {
+        if (file) {
+          imageUrl = await uploadToCloudinary(file);
+        }
+
+        const currentSlides = Array.isArray(storeSettings.bannerSlides) ? [...storeSettings.bannerSlides] : [];
+        currentSlides.push({
+          id: 'slide-' + Date.now(),
+          imageUrl,
+          tag,
+          title,
+          actionType,
+          targetValue
+        });
+
+        await setDoc(doc(db, "settings", "store_config"), { bannerSlides: currentSlides }, { merge: true });
+        storeSettings.bannerSlides = currentSlides;
+
+        document.getElementById('slide-image-file').value = '';
+        document.getElementById('slide-image-url').value = '';
+        document.getElementById('slide-tag').value = '';
+        document.getElementById('slide-title').value = '';
+
+        renderPromoSlideshow();
+        renderAdminSlidesList();
+        showToast("Slideshow banner added!", "success");
+      } catch (err) {
+        showToast("Error adding banner: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Add Slide to Slideshow`;
+        lucide.createIcons();
+      }
+    };
+
+    window.moveBannerSlide = async (idx, delta) => {
+      const slides = Array.isArray(storeSettings.bannerSlides) ? [...storeSettings.bannerSlides] : [];
+      const targetIdx = idx + delta;
+      if (targetIdx < 0 || targetIdx >= slides.length) return;
+      [slides[idx], slides[targetIdx]] = [slides[targetIdx], slides[idx]];
+      await setDoc(doc(db, "settings", "store_config"), { bannerSlides: slides }, { merge: true });
+      storeSettings.bannerSlides = slides;
+      renderPromoSlideshow();
+      renderAdminSlidesList();
+    };
+
+    window.deleteBannerSlide = async (idx) => {
+      const slides = Array.isArray(storeSettings.bannerSlides) ? [...storeSettings.bannerSlides] : [];
+      slides.splice(idx, 1);
+      await setDoc(doc(db, "settings", "store_config"), { bannerSlides: slides }, { merge: true });
+      storeSettings.bannerSlides = slides;
+      renderPromoSlideshow();
+      renderAdminSlidesList();
+      showToast("Banner slide removed");
+    };
+
+    function renderAdminSlidesList() {
+      const list = document.getElementById('admin-slides-list');
+      const badge = document.getElementById('admin-slide-count-badge');
+      if (!list) return;
+
+      const slides = Array.isArray(storeSettings.bannerSlides) ? storeSettings.bannerSlides : [];
+      if (badge) badge.innerText = `${slides.length} Custom Slide${slides.length === 1 ? '' : 's'}`;
+
+      if (slides.length === 0) {
+        list.innerHTML = `<p class="text-[11px] text-gray-400 text-center py-3 bg-[#FAFAFA] rounded-xl border border-dashed">No custom slides yet (default slides are showing). Add your banner above!</p>`;
+        return;
+      }
+
+      list.innerHTML = slides.map((s, idx) => {
+        let targetText = s.targetValue || 'All';
+        if (s.actionType === 'product') {
+          const prod = allProducts.find(p => p.id === s.targetValue);
+          targetText = prod ? `Product: ${prod.title}` : `Product ID: ${s.targetValue}`;
+        } else if (s.actionType === 'tryon') {
+          targetText = 'AI Virtual Try-On';
+        } else {
+          targetText = `Category: ${s.targetValue}`;
+        }
+
+        return `
+          <div class="flex items-center gap-2.5 bg-[#FAFAFA] p-2 rounded-xl border border-[#EBE3DE]">
+            <img src="${escapeAttr(s.imageUrl)}" onerror="handleBrokenImg(this)" class="w-16 h-10 object-cover rounded-lg shrink-0 bg-black">
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-bold truncate text-[#1A1818]">${escapeHTML(s.title || s.tag || `Banner Slide #${idx + 1}`)}</p>
+              <span class="inline-block text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">${escapeHTML(targetText)}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="moveBannerSlide(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-1.5 py-1 bg-white border rounded text-[10px] font-bold disabled:opacity-30">↑</button>
+              <button type="button" onclick="moveBannerSlide(${idx}, 1)" ${idx === slides.length - 1 ? 'disabled' : ''} class="px-1.5 py-1 bg-white border rounded text-[10px] font-bold disabled:opacity-30">↓</button>
+              <button type="button" onclick="deleteBannerSlide(${idx})" class="px-2 py-1 bg-rose-50 text-rose-600 rounded text-[10px] font-bold">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function startOfferCountdown(endStr) {
@@ -1097,13 +1564,47 @@
       countdownInterval = setInterval(tick, 1000);
     }
 
+    // Fetch all products safely & reconcile cart items
     async function loadProducts() {
       try {
-        const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
-        const snap = await getDocs(q);
-        allProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const snap = await getDocs(collection(db, "products"));
+        allProducts = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+        reconcileCartWithProducts();
       } catch (e) {}
       renderProducts();
+    }
+
+    function reconcileCartWithProducts() {
+      if (!cart.length || !allProducts.length) return;
+      let changed = false;
+      const updatedCart = [];
+      for (const item of cart) {
+        const live = allProducts.find(p => p.id === item.id);
+        if (!live || live.outOfStock) {
+          changed = true;
+          continue;
+        }
+        const livePrice = Number(live.price);
+        const liveFree = !!live.freeDelivery;
+        const maxStock = Number(live.stockCount) > 0 ? Number(live.stockCount) : 20;
+        const cappedQty = Math.min(item.qty, maxStock);
+        if (livePrice !== item.price || liveFree !== !!item.freeDelivery || cappedQty !== item.qty) {
+          changed = true;
+        }
+        updatedCart.push({
+          ...item,
+          title: live.title,
+          price: livePrice,
+          freeDelivery: liveFree,
+          qty: cappedQty
+        });
+      }
+      if (changed) {
+        cart = updatedCart;
+        saveCart();
+      }
     }
 
     window.focusMobileSearch = () => {
@@ -1175,14 +1676,20 @@
 
       container.innerHTML = filtered.map(p => {
         const imgs = (p.images && p.images.length) ? p.images : [p.imageUrl];
-        const img = imgs[0] || '';
+        const img = escapeAttr(imgs[0] || FALLBACK_IMG_SVG);
+        const safeTitle = escapeHTML(p.title);
+        const safeId = escapeAttr(p.id);
         const isOut = !!p.outOfStock;
         const stockCount = Number(p.stockCount || 0);
+        const hasDiscount = Number(p.oldPrice) > Number(p.price);
+        const discountPct = hasDiscount ? Math.round(((Number(p.oldPrice) - Number(p.price)) / Number(p.oldPrice)) * 100) : 0;
+
         return `
           <div class="bg-white rounded-2xl border border-[#EBE3DE] overflow-hidden shadow-2xs hover:shadow-md transition flex flex-col justify-between group">
-            <div onclick="openSingleProduct('${p.id}')" class="cursor-pointer relative aspect-[4/5] bg-[#F4EFEA] overflow-hidden">
-              <img src="${img}" alt="${p.title}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+            <div onclick="openSingleProduct('${safeId}')" class="cursor-pointer relative aspect-[4/5] bg-[#F4EFEA] overflow-hidden">
+              <img src="${img}" onerror="handleBrokenImg(this)" alt="${safeTitle}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
               <div class="absolute top-2 left-2 right-2 flex flex-wrap gap-1">
+                ${hasDiscount && discountPct >= 5 ? `<span class="bg-[#2B1720] text-amber-300 text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full shadow-2xs">-${discountPct}%</span>` : ''}
                 ${p.freeDelivery ? `<span class="bg-emerald-600 text-white text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full shadow-2xs">Free Delivery</span>` : ''}
                 ${p.limitedStock && !isOut ? `<span class="bg-amber-400 text-[#2B1720] text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full shadow-2xs">Limited</span>` : ''}
                 ${stockCount > 0 && !isOut ? `<span class="bg-rose-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">Only ${stockCount} left</span>` : ''}
@@ -1191,12 +1698,12 @@
               ${isOut ? `<div class="absolute inset-0 bg-black/50 flex items-center justify-center"><span class="bg-white text-rose-700 text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">Out of Stock</span></div>` : ''}
             </div>
             <div class="p-2.5 sm:p-3.5 space-y-2">
-              <h3 onclick="openSingleProduct('${p.id}')" class="cursor-pointer font-bold text-xs sm:text-sm line-clamp-1 text-[#1A1818] hover:text-[#3A222C]">${p.title}</h3>
+              <h3 onclick="openSingleProduct('${safeId}')" class="cursor-pointer font-bold text-xs sm:text-sm line-clamp-1 text-[#1A1818] hover:text-[#3A222C]">${safeTitle}</h3>
               <div class="flex items-center gap-2">
                 <span class="font-extrabold text-[#3A222C] text-sm sm:text-base">৳${p.price}</span>
-                ${p.oldPrice ? `<span class="text-[11px] text-gray-400 line-through">৳${p.oldPrice}</span>` : ''}
+                ${hasDiscount ? `<span class="text-[11px] text-gray-400 line-through">৳${p.oldPrice}</span>` : ''}
               </div>
-              <button onclick="openSingleProduct('${p.id}')" class="w-full bg-[#3A222C] hover:bg-[#28171E] text-white py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider transition">
+              <button onclick="openSingleProduct('${safeId}')" class="w-full bg-[#3A222C] hover:bg-[#28171E] text-white py-2 rounded-xl text-[11px] font-bold uppercase tracking-wider transition">
                 View & Order
               </button>
             </div>
@@ -1205,8 +1712,8 @@
       }).join('');
     };
 
-    // Single Product View with Full-Size Uncropped Image & Click-to-Full-Screen Lightbox
-    window.openSingleProduct = (id) => {
+    // Single Product View with Swipeable Horizontal Image Slider & Click-to-Zoom
+    window.openSingleProduct = (id, pushState = true) => {
       const p = allProducts.find(item => item.id === id);
       if (!p) {
         showToast("Product not found", "error");
@@ -1214,22 +1721,27 @@
         return;
       }
       currentSingleProduct = p;
-      safePushURL(`?p=${p.id}`);
+      if (pushState) safePushURL(`?p=${p.id}`);
 
-      hideAllViews();
-      document.getElementById('view-single-product').classList.remove('hidden');
+      showView('view-single-product');
       document.getElementById('product-ai-reply').classList.add('hidden');
 
       const images = ((p.images && p.images.length) ? p.images : [p.imageUrl]).filter(Boolean);
-      currentGalleryImages = images;
+      currentGalleryImages = images.length ? images : [FALLBACK_IMG_SVG];
       currentGalleryIndex = 0;
 
       const colors = (p.colors && p.colors.length) ? p.colors : ['Standard'];
       const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['Free Size'];
       const isOut = !!p.outOfStock;
       const stockCount = Number(p.stockCount || 0);
+      const maxOrderQty = stockCount > 0 ? stockCount : 20;
+      const hasDiscount = Number(p.oldPrice) > Number(p.price);
       const waNum = (storeSettings.whatsapp || '8801314884277').replace(/\D/g, '');
       const shareUrl = `${getSafeBaseUrl()}/?p=${p.id}`;
+      const safeTitle = escapeHTML(p.title);
+      const safeCat = escapeHTML(p.category);
+      const safeDesc = escapeHTML(p.description || 'Premium quality soft and breathable modest fashion crafted for everyday comfort and elegance.');
+      const safeId = escapeAttr(p.id);
 
       document.getElementById('single-tryon-top-btn').onclick = () => openVirtualTryOn(p.id);
       document.getElementById('single-share-top-btn').onclick = () => {
@@ -1238,20 +1750,46 @@
       };
 
       document.getElementById('single-product-container').innerHTML = `
-        <!-- Left Gallery: Full-Size Uncropped Image + Tap to Open Full Screen -->
+        <!-- Left Gallery: Touch-Swipeable Multiple Image Slider + Click to Zoom -->
         <div class="min-w-0 w-full space-y-2.5">
-          <div onclick="openImageLightbox(currentGalleryIndex)" class="cursor-zoom-in w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#F4EFEA] border border-[#EBE3DE] relative flex items-center justify-center group">
-            <img id="single-main-gallery-img" src="${images[0]}" class="w-full h-auto max-h-[75vh] object-contain mx-auto transition duration-300" alt="${p.title}">
-            <span class="absolute bottom-2.5 right-2.5 bg-black/70 text-white backdrop-blur-xs px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 shadow">
-              <i data-lucide="maximize-2" class="w-3 h-3"></i> Full Screen
-            </span>
-            ${isOut ? `<div class="absolute inset-0 bg-black/50 flex items-center justify-center"><span class="bg-white text-rose-700 font-extrabold text-xs uppercase px-4 py-1.5 rounded-full">Out of Stock</span></div>` : ''}
+          <div class="w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#F4EFEA] border border-[#EBE3DE] relative group">
+            <div id="single-gallery-slider" onscroll="onSingleGalleryScroll()" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar w-full">
+              ${currentGalleryImages.map((imgUrl, idx) => `
+                <div onclick="openImageLightbox(${idx})" class="snap-center shrink-0 w-full flex items-center justify-center cursor-zoom-in relative">
+                  <img src="${escapeAttr(imgUrl)}" onerror="handleBrokenImg(this)" class="w-full h-auto max-h-[75vh] object-contain mx-auto select-none" alt="${safeTitle} (${idx + 1})">
+                </div>
+              `).join('')}
+            </div>
+
+            ${currentGalleryImages.length > 1 ? `
+              <button type="button" onclick="stepSingleGallery(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/85 hover:bg-white text-[#3A222C] p-1.5 rounded-full shadow transition z-10" aria-label="Previous Image">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <button type="button" onclick="stepSingleGallery(1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/85 hover:bg-white text-[#3A222C] p-1.5 rounded-full shadow transition z-10" aria-label="Next Image">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <span id="single-slide-counter" class="absolute top-2.5 left-2.5 bg-black/65 text-white backdrop-blur-xs px-2.5 py-0.5 rounded-full text-[10px] font-bold">
+                1 / ${currentGalleryImages.length}
+              </span>
+              <div id="single-slide-dots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/35 px-2 py-1 rounded-full backdrop-blur-xs">
+                ${currentGalleryImages.map((_, idx) => `
+                  <button type="button" onclick="goToSingleSlide(${idx})" class="single-dot-btn h-1.5 rounded-full transition-all ${idx === 0 ? 'w-4 bg-white' : 'w-1.5 bg-white/60'}"></button>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <button type="button" onclick="openImageLightbox(currentGalleryIndex)" class="absolute bottom-2.5 right-2.5 bg-black/70 text-white backdrop-blur-xs px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 shadow">
+              <i data-lucide="zoom-in" class="w-3 h-3"></i> Zoom
+            </button>
+
+            ${isOut ? `<div class="absolute inset-0 bg-black/50 flex items-center justify-center pointer-events-none"><span class="bg-white text-rose-700 font-extrabold text-xs uppercase px-4 py-1.5 rounded-full">Out of Stock</span></div>` : ''}
           </div>
-          ${images.length > 1 ? `
+
+          ${currentGalleryImages.length > 1 ? `
             <div class="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
-              ${images.map((imgUrl, idx) => `
-                <button type="button" onclick="switchSingleGalleryImage(this, '${imgUrl}', ${idx})" class="single-thumb-btn w-14 h-16 rounded-xl overflow-hidden border-2 shrink-0 bg-[#F4EFEA] ${idx === 0 ? 'border-[#3A222C]' : 'border-transparent opacity-70'}">
-                  <img src="${imgUrl}" class="w-full h-full object-cover object-top">
+              ${currentGalleryImages.map((imgUrl, idx) => `
+                <button type="button" onclick="goToSingleSlide(${idx})" class="single-thumb-btn w-14 h-16 rounded-xl overflow-hidden border-2 shrink-0 bg-[#F4EFEA] transition ${idx === 0 ? 'border-[#3A222C]' : 'border-transparent opacity-70'}">
+                  <img src="${escapeAttr(imgUrl)}" onerror="handleBrokenImg(this)" class="w-full h-full object-cover object-top">
                 </button>
               `).join('')}
             </div>
@@ -1262,19 +1800,19 @@
         <div class="min-w-0 w-full space-y-3 sm:space-y-4 flex flex-col justify-center">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="bg-[#F4EFEA] text-[#3A222C] text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full">${p.category}</span>
+              <span class="bg-[#F4EFEA] text-[#3A222C] text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full">${safeCat}</span>
               ${p.freeDelivery ? `<span class="bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full">✓ Free Delivery</span>` : ''}
               ${p.limitedStock && !isOut ? `<span class="bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full">⚡ Limited Stock</span>` : ''}
               ${stockCount > 0 && !isOut ? `<span class="bg-rose-100 text-rose-700 text-[10px] font-extrabold px-2 py-0.5 rounded-full">Only ${stockCount} left!</span>` : ''}
             </div>
-            <h1 class="text-lg sm:text-3xl font-bold font-serif-brand text-[#1A1818] leading-snug">${p.title}</h1>
+            <h1 class="text-lg sm:text-3xl font-bold font-serif-brand text-[#1A1818] leading-snug">${safeTitle}</h1>
             <div class="flex items-center gap-2.5">
               <span class="text-xl sm:text-3xl font-extrabold text-[#3A222C]">৳${p.price}</span>
-              ${p.oldPrice ? `<span class="text-xs sm:text-base text-gray-400 line-through">৳${p.oldPrice}</span>` : ''}
+              ${hasDiscount ? `<span class="text-xs sm:text-base text-gray-400 line-through">৳${p.oldPrice}</span>` : ''}
             </div>
           </div>
 
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">${p.description || 'Premium quality soft and breathable modest fashion crafted for everyday comfort and elegance.'}</p>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">${safeDesc}</p>
 
           <!-- Color & Size Selectors -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1282,24 +1820,24 @@
               <label class="text-[10px] font-bold uppercase text-gray-500 block mb-1">Select Color:</label>
               <div class="flex flex-wrap gap-1.5" id="single-color-options">
                 ${colors.map((c, idx) => `
-                  <button type="button" onclick="selectSingleColor(this, '${c}')" class="color-choice px-3 py-1 rounded-lg border text-[11px] font-bold transition ${idx === 0 ? 'bg-[#3A222C] text-white border-[#3A222C]' : 'bg-[#FAFAFA] text-gray-700 border-gray-200'}">
-                    ${c}
+                  <button type="button" data-value="${escapeAttr(c)}" onclick="selectSingleColor(this)" class="color-choice px-3 py-1 rounded-lg border text-[11px] font-bold transition ${idx === 0 ? 'bg-[#3A222C] text-white border-[#3A222C]' : 'bg-[#FAFAFA] text-gray-700 border-gray-200'}">
+                    ${escapeHTML(c)}
                   </button>
                 `).join('')}
               </div>
-              <input type="hidden" id="selected-single-color" value="${colors[0]}">
+              <input type="hidden" id="selected-single-color" value="${escapeAttr(colors[0])}">
             </div>
 
             <div>
               <label class="text-[10px] font-bold uppercase text-gray-500 block mb-1">Select Size:</label>
               <div class="flex flex-wrap gap-1.5" id="single-size-options">
                 ${sizes.map((s, idx) => `
-                  <button type="button" onclick="selectSingleSize(this, '${s}')" class="size-choice px-3 py-1 rounded-lg border text-[11px] font-bold transition ${idx === 0 ? 'bg-[#3A222C] text-white border-[#3A222C]' : 'bg-[#FAFAFA] text-gray-700 border-gray-200'}">
-                    ${s}
+                  <button type="button" data-value="${escapeAttr(s)}" onclick="selectSingleSize(this)" class="size-choice px-3 py-1 rounded-lg border text-[11px] font-bold transition ${idx === 0 ? 'bg-[#3A222C] text-white border-[#3A222C]' : 'bg-[#FAFAFA] text-gray-700 border-gray-200'}">
+                    ${escapeHTML(s)}
                   </button>
                 `).join('')}
               </div>
-              <input type="hidden" id="selected-single-size" value="${sizes[0]}">
+              <input type="hidden" id="selected-single-size" value="${escapeAttr(sizes[0])}">
             </div>
           </div>
 
@@ -1307,9 +1845,9 @@
           <div class="flex items-center gap-3">
             <label class="text-[11px] font-bold text-gray-500 uppercase">Quantity:</label>
             <div class="flex items-center border border-gray-200 rounded-xl overflow-hidden bg-[#FAFAFA]">
-              <button type="button" onclick="adjustSingleQty(-1)" class="px-3 py-1 font-bold text-sm hover:bg-gray-200">-</button>
-              <input type="number" id="single-qty" value="1" min="1" max="20" class="w-10 py-1 text-center font-bold text-xs bg-transparent focus:outline-none">
-              <button type="button" onclick="adjustSingleQty(1)" class="px-3 py-1 font-bold text-sm hover:bg-gray-200">+</button>
+              <button type="button" onclick="adjustSingleQty(-1, ${maxOrderQty})" class="px-3 py-1 font-bold text-sm hover:bg-gray-200">-</button>
+              <input type="number" id="single-qty" value="1" min="1" max="${maxOrderQty}" readonly class="w-10 py-1 text-center font-bold text-xs bg-transparent focus:outline-none">
+              <button type="button" onclick="adjustSingleQty(1, ${maxOrderQty})" class="px-3 py-1 font-bold text-sm hover:bg-gray-200">+</button>
             </div>
           </div>
 
@@ -1320,17 +1858,17 @@
             </div>
           ` : `
             <div class="grid grid-cols-2 gap-2">
-              <button onclick="addToCart('${p.id}', true)" class="bg-[#3A222C] hover:bg-[#28171E] text-white py-2.5 sm:py-3 rounded-xl font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-sm transition">
+              <button onclick="addToCart('${safeId}', true)" class="bg-[#3A222C] hover:bg-[#28171E] text-white py-2.5 sm:py-3 rounded-xl font-bold text-[11px] sm:text-xs uppercase tracking-wider shadow-sm transition">
                 Order Now
               </button>
-              <button onclick="addToCart('${p.id}', false)" class="border-2 border-[#3A222C] text-[#3A222C] hover:bg-[#F4EFEA] py-2.5 sm:py-3 rounded-xl font-bold text-[11px] sm:text-xs uppercase tracking-wider transition">
+              <button onclick="addToCart('${safeId}', false)" class="border-2 border-[#3A222C] text-[#3A222C] hover:bg-[#F4EFEA] py-2.5 sm:py-3 rounded-xl font-bold text-[11px] sm:text-xs uppercase tracking-wider transition">
                 Add to Bag
               </button>
             </div>
           `}
 
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="openVirtualTryOn('${p.id}')" class="flex items-center justify-center gap-1.5 bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 py-2.5 rounded-xl font-bold text-[11px] uppercase tracking-wider">
+            <button type="button" onclick="openVirtualTryOn('${safeId}')" class="flex items-center justify-center gap-1.5 bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 py-2.5 rounded-xl font-bold text-[11px] uppercase tracking-wider">
               <i data-lucide="wand-2" class="w-3.5 h-3.5 text-pink-600"></i> Try On Photo
             </button>
             <a href="https://wa.me/${waNum}?text=${encodeURIComponent('Assalamu Alaikum, I want to order: ' + p.title + ' - ' + shareUrl)}" target="_blank" class="flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-bold text-[11px] uppercase tracking-wider">
@@ -1343,58 +1881,193 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    window.switchSingleGalleryImage = (btn, url, idx = 0) => {
+    window.goToSingleSlide = (idx) => {
+      const slider = document.getElementById('single-gallery-slider');
+      if (!slider) return;
       currentGalleryIndex = idx;
-      document.getElementById('single-main-gallery-img').src = url;
-      document.querySelectorAll('.single-thumb-btn').forEach(b => {
-        b.className = "single-thumb-btn w-14 h-16 rounded-xl overflow-hidden border-2 shrink-0 bg-[#F4EFEA] border-transparent opacity-70";
-      });
-      btn.className = "single-thumb-btn w-14 h-16 rounded-xl overflow-hidden border-2 shrink-0 bg-[#F4EFEA] border-[#3A222C]";
+      slider.scrollTo({ left: slider.clientWidth * idx, behavior: 'smooth' });
+      syncSingleGalleryIndicators(idx);
     };
 
-    // Full-Screen Image Lightbox Functions
+    window.stepSingleGallery = (delta) => {
+      if (currentGalleryImages.length <= 1) return;
+      const nextIdx = (currentGalleryIndex + delta + currentGalleryImages.length) % currentGalleryImages.length;
+      goToSingleSlide(nextIdx);
+    };
+
+    window.onSingleGalleryScroll = () => {
+      const slider = document.getElementById('single-gallery-slider');
+      if (!slider || !slider.clientWidth) return;
+      const idx = Math.round(slider.scrollLeft / slider.clientWidth);
+      if (idx !== currentGalleryIndex && idx >= 0 && idx < currentGalleryImages.length) {
+        currentGalleryIndex = idx;
+        syncSingleGalleryIndicators(idx);
+      }
+    };
+
+    function syncSingleGalleryIndicators(idx) {
+      const counter = document.getElementById('single-slide-counter');
+      if (counter) counter.innerText = `${idx + 1} / ${currentGalleryImages.length}`;
+
+      document.querySelectorAll('.single-dot-btn').forEach((dot, i) => {
+        dot.className = i === idx
+          ? "single-dot-btn h-1.5 rounded-full transition-all w-4 bg-white"
+          : "single-dot-btn h-1.5 rounded-full transition-all w-1.5 bg-white/60";
+      });
+
+      document.querySelectorAll('.single-thumb-btn').forEach((b, i) => {
+        b.className = i === idx
+          ? "single-thumb-btn w-14 h-16 rounded-xl overflow-hidden border-2 shrink-0 bg-[#F4EFEA] transition border-[#3A222C]"
+          : "single-thumb-btn w-14 h-16 rounded-xl overflow-hidden border-2 shrink-0 bg-[#F4EFEA] transition border-transparent opacity-70";
+      });
+    }
+
+    // Full-Screen Image Lightbox, Click-to-Zoom & Drag-to-Pan
+    function resetLightboxTransform() {
+      lightboxZoomLevel = 1;
+      lightboxPanX = 0;
+      lightboxPanY = 0;
+      const img = document.getElementById('lightbox-main-img');
+      if (img) {
+        img.style.transformOrigin = 'center center';
+        img.style.transform = 'translate(0px, 0px) scale(1)';
+        img.classList.remove('cursor-grab', 'cursor-grabbing', 'cursor-zoom-out');
+        img.classList.add('cursor-zoom-in');
+      }
+      const label = document.getElementById('lightbox-zoom-label');
+      if (label) label.innerText = 'Zoom (1x)';
+    }
+
+    function applyLightboxTransform() {
+      const img = document.getElementById('lightbox-main-img');
+      if (!img) return;
+      img.style.transform = `translate(${lightboxPanX}px, ${lightboxPanY}px) scale(${lightboxZoomLevel})`;
+    }
+
     window.openImageLightbox = (startIdx = 0) => {
       if (!currentGalleryImages.length) return;
       currentGalleryIndex = startIdx;
-      lightboxZoomed = false;
+      resetLightboxTransform();
       updateLightboxUI();
       document.getElementById('image-lightbox-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
       lucide.createIcons();
     };
 
     window.closeImageLightbox = () => {
       document.getElementById('image-lightbox-modal').classList.add('hidden');
-      lightboxZoomed = false;
+      document.body.style.overflow = '';
+      resetLightboxTransform();
     };
 
     window.stepLightboxImage = (delta) => {
       if (currentGalleryImages.length <= 1) return;
       currentGalleryIndex = (currentGalleryIndex + delta + currentGalleryImages.length) % currentGalleryImages.length;
-      lightboxZoomed = false;
+      resetLightboxTransform();
       updateLightboxUI();
     };
 
-    window.toggleLightboxZoom = () => {
-      lightboxZoomed = !lightboxZoomed;
+    window.handleLightboxTouchStart = (e) => {
+      lightboxDidPan = false;
+      if (e.touches && e.touches.length === 1) {
+        lightboxTouchStartX = e.touches[0].clientX;
+        lightboxTouchStartY = e.touches[0].clientY;
+        lightboxPanStartX = lightboxPanX;
+        lightboxPanStartY = lightboxPanY;
+      }
+    };
+
+    window.handleLightboxTouchMove = (e) => {
+      if (lightboxZoomLevel <= 1 || !e.touches || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - lightboxTouchStartX;
+      const dy = e.touches[0].clientY - lightboxTouchStartY;
+      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+        lightboxDidPan = true;
+        lightboxPanX = lightboxPanStartX + dx;
+        lightboxPanY = lightboxPanStartY + dy;
+        applyLightboxTransform();
+      }
+    };
+
+    window.handleLightboxTouchEnd = (e) => {
+      if (lightboxZoomLevel > 1) return;
+      if (e.changedTouches && e.changedTouches.length === 1 && currentGalleryImages.length > 1) {
+        const diffX = e.changedTouches[0].clientX - lightboxTouchStartX;
+        if (Math.abs(diffX) > 45) {
+          lightboxDidPan = true;
+          stepLightboxImage(diffX < 0 ? 1 : -1);
+        }
+      }
+    };
+
+    window.handleLightboxMouseDown = (e) => {
+      if (lightboxZoomLevel <= 1) return;
+      lightboxIsDragging = true;
+      lightboxDidPan = false;
+      lightboxTouchStartX = e.clientX;
+      lightboxTouchStartY = e.clientY;
+      lightboxPanStartX = lightboxPanX;
+      lightboxPanStartY = lightboxPanY;
+    };
+
+    window.handleLightboxMouseMove = (e) => {
+      if (!lightboxIsDragging || lightboxZoomLevel <= 1) return;
+      const dx = e.clientX - lightboxTouchStartX;
+      const dy = e.clientY - lightboxTouchStartY;
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+        lightboxDidPan = true;
+        lightboxPanX = lightboxPanStartX + dx;
+        lightboxPanY = lightboxPanStartY + dy;
+        applyLightboxTransform();
+      }
+    };
+
+    window.handleLightboxMouseUp = () => {
+      lightboxIsDragging = false;
+    };
+
+    window.handleLightboxImageClick = (e) => {
+      if (lightboxDidPan) {
+        lightboxDidPan = false;
+        return;
+      }
+      toggleLightboxZoom(e);
+    };
+
+    window.toggleLightboxZoom = (e) => {
       const img = document.getElementById('lightbox-main-img');
       const label = document.getElementById('lightbox-zoom-label');
-      if (lightboxZoomed) {
-        img.classList.add('scale-150', 'cursor-zoom-out');
-        img.classList.remove('cursor-zoom-in');
-        if (label) label.innerText = '1x Reset';
+      if (!img) return;
+
+      if (lightboxZoomLevel === 1) {
+        lightboxZoomLevel = 2;
+      } else if (lightboxZoomLevel === 2) {
+        lightboxZoomLevel = 2.75;
       } else {
-        img.classList.remove('scale-150', 'cursor-zoom-out');
-        img.classList.add('cursor-zoom-in');
-        if (label) label.innerText = 'Zoom';
+        resetLightboxTransform();
+        return;
       }
+
+      lightboxPanX = 0;
+      lightboxPanY = 0;
+      if (e && e.clientX && e.clientY) {
+        const rect = img.getBoundingClientRect();
+        const ox = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        const oy = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+        img.style.transformOrigin = `${ox}% ${oy}%`;
+      } else {
+        img.style.transformOrigin = 'center center';
+      }
+      applyLightboxTransform();
+      img.classList.remove('cursor-zoom-in');
+      img.classList.add('cursor-grab');
+      if (label) label.innerText = lightboxZoomLevel === 2 ? 'Zoom (2x)' : 'Reset (1x)';
     };
 
     function updateLightboxUI() {
       const img = document.getElementById('lightbox-main-img');
       img.src = currentGalleryImages[currentGalleryIndex];
-      img.classList.remove('scale-150', 'cursor-zoom-out');
-      img.classList.add('cursor-zoom-in');
-      document.getElementById('lightbox-zoom-label').innerText = 'Zoom';
+      resetLightboxTransform();
       document.getElementById('lightbox-counter').innerText = `${currentGalleryIndex + 1} / ${currentGalleryImages.length}`;
 
       const hasMulti = currentGalleryImages.length > 1;
@@ -1403,41 +2076,44 @@
 
       const thumbs = document.getElementById('lightbox-thumbs');
       thumbs.innerHTML = hasMulti ? currentGalleryImages.map((url, idx) => `
-        <button type="button" onclick="currentGalleryIndex=${idx}; lightboxZoomed=false; updateLightboxUI();" class="w-12 h-14 rounded-lg overflow-hidden border-2 shrink-0 ${idx === currentGalleryIndex ? 'border-amber-400 scale-105' : 'border-white/20 opacity-60'}">
-          <img src="${url}" class="w-full h-full object-cover">
+        <button type="button" onclick="currentGalleryIndex=${idx}; updateLightboxUI();" class="w-12 h-14 rounded-lg overflow-hidden border-2 shrink-0 ${idx === currentGalleryIndex ? 'border-amber-400 scale-105' : 'border-white/20 opacity-60'}">
+          <img src="${escapeAttr(url)}" onerror="handleBrokenImg(this)" class="w-full h-full object-cover">
         </button>
       `).join('') : '';
     }
 
     window.updateLightboxUI = updateLightboxUI;
 
-    window.selectSingleColor = (btn, color) => {
+    window.selectSingleColor = (btn) => {
       document.querySelectorAll('.color-choice').forEach(b => {
         b.className = "color-choice px-3 py-1 rounded-lg border text-[11px] font-bold transition bg-[#FAFAFA] text-gray-700 border-gray-200";
       });
       btn.className = "color-choice px-3 py-1 rounded-lg border text-[11px] font-bold transition bg-[#3A222C] text-white border-[#3A222C]";
-      document.getElementById('selected-single-color').value = color;
+      document.getElementById('selected-single-color').value = btn.dataset.value || '';
     };
 
-    window.selectSingleSize = (btn, size) => {
+    window.selectSingleSize = (btn) => {
       document.querySelectorAll('.size-choice').forEach(b => {
         b.className = "size-choice px-3 py-1 rounded-lg border text-[11px] font-bold transition bg-[#FAFAFA] text-gray-700 border-gray-200";
       });
       btn.className = "size-choice px-3 py-1 rounded-lg border text-[11px] font-bold transition bg-[#3A222C] text-white border-[#3A222C]";
-      document.getElementById('selected-single-size').value = size;
+      document.getElementById('selected-single-size').value = btn.dataset.value || '';
     };
 
-    window.adjustSingleQty = (delta) => {
+    window.adjustSingleQty = (delta, maxAllowed = 20) => {
       const inp = document.getElementById('single-qty');
-      const next = Math.max(1, Math.min(20, (parseInt(inp.value) || 1) + delta));
-      inp.value = next;
+      const current = parseInt(inp.value) || 1;
+      if (delta > 0 && current >= maxAllowed) {
+        showToast(`Maximum ${maxAllowed} available in stock`, "error");
+        return;
+      }
+      inp.value = Math.max(1, Math.min(maxAllowed, current + delta));
     };
 
     window.navigateHome = (e) => {
       if (e) e.preventDefault();
       safePushURL('/');
-      hideAllViews();
-      document.getElementById('view-store').classList.remove('hidden');
+      showView('view-store');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -1445,7 +2121,7 @@
     async function callGeminiAPI(promptText, imageBase64 = null, mimeType = 'image/jpeg') {
       const key = storeSettings.geminiKey;
       if (!key) {
-        return "Gemini AI is ready! Please add your free Google Gemini API Key inside the Admin Panel → Logo, Socials & APIs tab to activate live AI answers.";
+        return "Gemini AI is ready! Please add your free Google Gemini API Key inside the Admin Panel → Slideshow, Logo & APIs tab to activate live AI answers.";
       }
       const parts = [{ text: promptText }];
       if (imageBase64) {
@@ -1490,12 +2166,52 @@
       }
     };
 
+    function compressImageFile(file, maxDimension = 1024, quality = 0.85) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Failed to read photo"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image format"));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDimension || height > maxDimension) {
+              if (width > height) {
+                height = Math.round((height * maxDimension) / width);
+                width = maxDimension;
+              } else {
+                width = Math.round((width * maxDimension) / height);
+                height = maxDimension;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve({
+              dataUrl,
+              base64: dataUrl.split(',')[1],
+              mimeType: 'image/jpeg'
+            });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
     // AI Virtual Try-On Studio
     window.openVirtualTryOn = (productId = null) => {
-      hideAllViews();
-      document.getElementById('view-tryon').classList.remove('hidden');
+      showView('view-tryon');
       const select = document.getElementById('tryon-product-select');
-      select.innerHTML = allProducts.map(p => `<option value="${p.id}">${p.title} (৳${p.price})</option>`).join('');
+      if (allProducts.length === 0) {
+        select.innerHTML = `<option value="">No products available yet</option>`;
+        document.getElementById('tryon-color-pills').innerHTML = '';
+        return;
+      }
+      select.innerHTML = allProducts.map(p => `<option value="${escapeAttr(p.id)}">${escapeHTML(p.title)} (৳${p.price})</option>`).join('');
       if (productId) select.value = productId;
       onTryonProductChange();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1509,30 +2225,30 @@
       const colors = (p.colors && p.colors.length) ? p.colors : ['Black', 'Maroon', 'Nude'];
       document.getElementById('tryon-selected-color').value = colors[0];
       pillBox.innerHTML = colors.map((c, idx) => `
-        <button type="button" onclick="selectTryonColor(this, '${c}')" class="tryon-col-btn px-3 py-1 rounded-lg border text-xs font-bold ${idx === 0 ? 'bg-[#3A222C] text-white border-[#3A222C]' : 'bg-[#FAFAFA] text-gray-700'}">
-          ${c}
+        <button type="button" data-value="${escapeAttr(c)}" onclick="selectTryonColor(this)" class="tryon-col-btn px-3 py-1 rounded-lg border text-xs font-bold ${idx === 0 ? 'bg-[#3A222C] text-white border-[#3A222C]' : 'bg-[#FAFAFA] text-gray-700'}">
+          ${escapeHTML(c)}
         </button>
       `).join('');
     };
 
-    window.selectTryonColor = (btn, color) => {
+    window.selectTryonColor = (btn) => {
       document.querySelectorAll('.tryon-col-btn').forEach(b => b.className = "tryon-col-btn px-3 py-1 rounded-lg border text-xs font-bold bg-[#FAFAFA] text-gray-700");
       btn.className = "tryon-col-btn px-3 py-1 rounded-lg border text-xs font-bold bg-[#3A222C] text-white border-[#3A222C]";
-      document.getElementById('tryon-selected-color').value = color;
+      document.getElementById('tryon-selected-color').value = btn.dataset.value || '';
     };
 
-    window.previewTryonUserPhoto = (e) => {
+    window.previewTryonUserPhoto = async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      tryonUserPhotoMime = file.type || 'image/jpeg';
-      const reader = new FileReader();
-      reader.onload = () => {
-        const dataUrl = reader.result;
-        tryonUserPhotoBase64 = dataUrl.split(',')[1];
-        document.getElementById('tryon-user-preview-img').src = dataUrl;
+      try {
+        const compressed = await compressImageFile(file, 1024, 0.85);
+        tryonUserPhotoBase64 = compressed.base64;
+        tryonUserPhotoMime = compressed.mimeType;
+        document.getElementById('tryon-user-preview-img').src = compressed.dataUrl;
         document.getElementById('tryon-user-preview-box').classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
+      } catch (err) {
+        showToast(err.message, "error");
+      }
     };
 
     window.runVirtualTryOn = async () => {
@@ -1547,31 +2263,35 @@
       const resultArea = document.getElementById('tryon-result-area');
       btn.disabled = true;
       badge.innerText = "AI Processing...";
-      resultArea.innerHTML = `<div class="w-8 h-8 border-4 border-[#3A222C] border-t-transparent rounded-full animate-spin mb-2"></div><p class="text-xs font-bold text-[#3A222C]">Styling ${color} ${p.title} on your photo...</p>`;
+      resultArea.innerHTML = `<div class="w-8 h-8 border-4 border-[#3A222C] border-t-transparent rounded-full animate-spin mb-2"></div><p class="text-xs font-bold text-[#3A222C]">Styling ${escapeHTML(color)} ${escapeHTML(p.title)} on your photo...</p>`;
 
       try {
         let generatedImgUrl = null;
         if (storeSettings.geminiKey) {
-          try {
-            const imgRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp-image-generation:generateContent?key=${encodeURIComponent(storeSettings.geminiKey)}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                contents: [{
-                  parts: [
-                    { text: `Dress the person in this photo in a modest ${color} ${p.title} (${p.category}) from Tijaratul Khair while preserving their exact face, pose, and background naturally.` },
-                    { inlineData: { mimeType: tryonUserPhotoMime, data: tryonUserPhotoBase64 } }
-                  ]
-                }],
-                generationConfig: { responseModalities: ["TEXT", "IMAGE"] }
-              })
-            });
-            const imgData = await imgRes.json();
-            const imgPart = imgData?.candidates?.[0]?.content?.parts?.find(pt => pt.inlineData);
-            if (imgPart?.inlineData?.data) {
-              generatedImgUrl = `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
-            }
-          } catch (e) {}
+          const imageModels = ['gemini-2.5-flash-image', 'gemini-2.0-flash-exp-image-generation'];
+          for (const modelName of imageModels) {
+            if (generatedImgUrl) break;
+            try {
+              const imgRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(storeSettings.geminiKey)}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  contents: [{
+                    parts: [
+                      { text: `Dress the person in this photo in a modest ${color} ${p.title} (${p.category}) from Tijaratul Khair while preserving their exact face, pose, and background naturally.` },
+                      { inlineData: { mimeType: tryonUserPhotoMime, data: tryonUserPhotoBase64 } }
+                    ]
+                  }],
+                  generationConfig: { responseModalities: ["TEXT", "IMAGE"] }
+                })
+              });
+              const imgData = await imgRes.json();
+              const imgPart = imgData?.candidates?.[0]?.content?.parts?.find(pt => pt.inlineData);
+              if (imgPart?.inlineData?.data) {
+                generatedImgUrl = `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
+              }
+            } catch (e) {}
+          }
         }
 
         const aiAdvice = await callGeminiAPI(
@@ -1580,13 +2300,13 @@
           tryonUserPhotoMime
         );
 
-        const prodImg = (p.images && p.images[0]) || p.imageUrl;
+        const prodImg = escapeAttr((p.images && p.images[0]) || p.imageUrl || FALLBACK_IMG_SVG);
         const userImgSrc = document.getElementById('tryon-user-preview-img').src;
 
         if (generatedImgUrl) {
           resultArea.innerHTML = `
             <img src="${generatedImgUrl}" class="max-h-80 rounded-xl object-contain shadow-md mb-2">
-            <p class="text-xs text-gray-700 leading-relaxed">${aiAdvice}</p>
+            <p class="text-xs text-gray-700 leading-relaxed">${escapeHTML(aiAdvice)}</p>
           `;
         } else {
           resultArea.innerHTML = `
@@ -1596,11 +2316,11 @@
                 <span class="absolute bottom-1 left-1 bg-black/70 text-white text-[9px] px-2 py-0.5 rounded">Your Photo</span>
               </div>
               <div class="relative rounded-xl overflow-hidden aspect-[3/4] border">
-                <img src="${prodImg}" class="w-full h-full object-cover">
-                <span class="absolute bottom-1 left-1 bg-[#3A222C] text-white text-[9px] px-2 py-0.5 rounded">${color}</span>
+                <img src="${prodImg}" onerror="handleBrokenImg(this)" class="w-full h-full object-cover">
+                <span class="absolute bottom-1 left-1 bg-[#3A222C] text-white text-[9px] px-2 py-0.5 rounded">${escapeHTML(color)}</span>
               </div>
             </div>
-            <p class="text-xs text-gray-700 leading-relaxed bg-white p-2.5 rounded-xl border">${aiAdvice}</p>
+            <p class="text-xs text-gray-700 leading-relaxed bg-white p-2.5 rounded-xl border">${escapeHTML(aiAdvice)}</p>
           `;
         }
 
@@ -1608,7 +2328,7 @@
         document.getElementById('tryon-order-btn').classList.remove('hidden');
       } catch (err) {
         badge.innerText = "Error";
-        resultArea.innerHTML = `<p class="text-xs text-rose-600 font-bold">Could not generate preview: ${err.message}</p>`;
+        resultArea.innerHTML = `<p class="text-xs text-rose-600 font-bold">Could not generate preview: ${escapeHTML(err.message)}</p>`;
       } finally {
         btn.disabled = false;
       }
@@ -1619,8 +2339,12 @@
       const color = document.getElementById('tryon-selected-color').value;
       const p = allProducts.find(item => item.id === prodId);
       if (!p) return;
-      const img = (p.images && p.images[0]) || p.imageUrl;
-      cart.push({ id: p.id, title: p.title, price: Number(p.price), imageUrl: img, color, size: (p.sizes?.[0] || 'Free Size'), qty: 1, freeDelivery: !!p.freeDelivery });
+      if (p.outOfStock) return showToast("This item is currently out of stock", "error");
+      const img = (p.images && p.images[0]) || p.imageUrl || FALLBACK_IMG_SVG;
+      const size = p.sizes?.[0] || 'Free Size';
+      const existing = cart.find(i => i.id === p.id && i.color === color && i.size === size);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: p.id, title: p.title, price: Number(p.price), imageUrl: img, color, size, qty: 1, freeDelivery: !!p.freeDelivery });
       saveCart();
       toggleCartModal(true);
     };
@@ -1629,12 +2353,21 @@
     window.addToCart = (id, openCheckoutNow) => {
       const p = allProducts.find(item => item.id === id);
       if (!p) return;
+      if (p.outOfStock) return showToast("Sorry, this product is out of stock", "error");
+
       const color = document.getElementById('selected-single-color')?.value || (p.colors?.[0] || 'Standard');
       const size = document.getElementById('selected-single-size')?.value || (p.sizes?.[0] || 'Free Size');
       const qty = parseInt(document.getElementById('single-qty')?.value || '1');
-      const img = (p.images && p.images[0]) || p.imageUrl;
+      const img = (p.images && p.images[0]) || p.imageUrl || FALLBACK_IMG_SVG;
+      const maxStock = Number(p.stockCount) > 0 ? Number(p.stockCount) : 20;
 
       const existing = cart.find(i => i.id === id && i.color === color && i.size === size);
+      const currentInCart = existing ? existing.qty : 0;
+
+      if (currentInCart + qty > maxStock) {
+        return showToast(`Only ${maxStock} item(s) available in stock`, "error");
+      }
+
       if (existing) existing.qty += qty;
       else cart.push({ id: p.id, title: p.title, price: Number(p.price), imageUrl: img, color, size, qty, freeDelivery: !!p.freeDelivery });
 
@@ -1671,10 +2404,10 @@
       document.getElementById('checkout-form-box').classList.remove('hidden');
       container.innerHTML = cart.map((item, idx) => `
         <div class="flex items-center justify-between gap-2.5 bg-[#F8F6F4] p-2.5 rounded-xl border border-[#EBE3DE]">
-          <img src="${item.imageUrl}" class="w-11 h-14 object-cover rounded-lg shrink-0">
+          <img src="${escapeAttr(item.imageUrl)}" onerror="handleBrokenImg(this)" class="w-11 h-14 object-cover rounded-lg shrink-0">
           <div class="flex-1 min-w-0">
-            <h4 class="text-xs font-bold truncate">${item.title}</h4>
-            <p class="text-[10px] text-gray-500">${item.color} • ${item.size} • ৳${item.price}</p>
+            <h4 class="text-xs font-bold truncate">${escapeHTML(item.title)}</h4>
+            <p class="text-[10px] text-gray-500">${escapeHTML(item.color)} • ${escapeHTML(item.size)} • ৳${item.price}</p>
             <div class="flex items-center gap-2 mt-1">
               <button onclick="changeCartQty(${idx}, -1)" class="w-5 h-5 rounded bg-white border text-xs font-bold">-</button>
               <span class="text-xs font-bold">${item.qty}</span>
@@ -1689,8 +2422,17 @@
     }
 
     window.changeCartQty = (idx, delta) => {
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      const item = cart[idx];
+      if (!item) return;
+      if (delta > 0) {
+        const prod = allProducts.find(p => p.id === item.id);
+        const maxStock = prod && Number(prod.stockCount) > 0 ? Number(prod.stockCount) : 20;
+        if (item.qty + delta > maxStock) {
+          return showToast(`Only ${maxStock} available in stock`, "error");
+        }
+      }
+      item.qty += delta;
+      if (item.qty <= 0) cart.splice(idx, 1);
       saveCart();
     };
 
@@ -1703,19 +2445,31 @@
       const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
       const hasFreeDelivery = cart.some(i => i.freeDelivery);
       const zone = document.getElementById('chk-zone')?.value || 'dhaka';
-      const delivery = hasFreeDelivery ? 0 : (zone === 'dhaka' ? Number(storeSettings.dhakaCharge || 60) : Number(storeSettings.outsideCharge || 120));
+      const delivery = hasFreeDelivery ? 0 : (zone === 'dhaka' ? Number(storeSettings.dhakaCharge ?? 60) : Number(storeSettings.outsideCharge ?? 120));
       document.getElementById('cart-subtotal').innerText = `৳${subtotal}`;
       document.getElementById('cart-delivery').innerText = hasFreeDelivery ? 'FREE (৳0)' : `৳${delivery}`;
       document.getElementById('cart-total').innerText = `৳${subtotal + delivery}`;
+
+      // If delivery is already FREE, disable "Delivery Charge Only" radio and default to Full Amount
+      const delOnlyLabel = document.getElementById('delivery-only-radio-label');
+      if (delOnlyLabel) {
+        delOnlyLabel.classList.toggle('hidden', delivery === 0);
+        if (delivery === 0) {
+          const fullRadio = document.querySelector('input[name="online-pay-scope"][value="full"]');
+          if (fullRadio) fullRadio.checked = true;
+        }
+      }
     };
 
     window.toggleOnlinePayOptions = () => {
       const val = document.querySelector('input[name="pay-method"]:checked')?.value;
       document.getElementById('online-pay-type-box').classList.toggle('hidden', val !== 'online');
+      updateCartTotals();
     };
 
     window.toggleCartModal = (show) => {
       document.getElementById('cart-modal').classList.toggle('hidden', !show);
+      if (show) updateCartTotals();
     };
 
     function normalizeBDPhone(raw) {
@@ -1724,7 +2478,8 @@
       return digits;
     }
 
-    async function generateSequentialParcelId() {
+    async function generateUniqueOrderNumber() {
+      let candidate = '';
       try {
         const counterRef = doc(db, "settings", "order_counter");
         const nextNum = await runTransaction(db, async (tx) => {
@@ -1734,13 +2489,52 @@
           tx.set(counterRef, { lastNum: updated }, { merge: true });
           return updated;
         });
-        return `TK-${nextNum}`;
+        candidate = `TK-${nextNum}`;
       } catch (e) {
-        return `TK-${Math.floor(101 + Math.random() * 899)}`;
+        const randPart = (typeof crypto !== 'undefined' && crypto.getRandomValues)
+          ? (crypto.getRandomValues(new Uint32Array(1))[0] % 9000 + 1000)
+          : Math.floor(1000 + Math.random() * 9000);
+        candidate = `TK-${String(Date.now()).slice(-4)}${randPart}`;
       }
+
+      try {
+        let attempts = 0;
+        while (attempts < 5) {
+          const existingSnap = await getDocs(query(collection(db, "orders"), where("invoice", "==", candidate)));
+          if (existingSnap.empty) break;
+          attempts++;
+          const extra = Math.floor(100 + Math.random() * 900);
+          candidate = `TK-${String(Date.now()).slice(-4)}${extra}`;
+        }
+      } catch (e) {}
+
+      return candidate;
+    }
+
+    async function adjustProductStock(orderedItems, direction = -1) {
+      for (const item of orderedItems) {
+        try {
+          const prodRef = doc(db, "products", item.id);
+          await runTransaction(db, async (tx) => {
+            const snap = await tx.get(prodRef);
+            if (!snap.exists()) return;
+            const data = snap.data();
+            const currentStock = Number(data.stockCount || 0);
+            if (currentStock > 0 || (direction > 0 && data.outOfStock)) {
+              const updated = Math.max(0, currentStock + direction * Number(item.qty || 1));
+              tx.update(prodRef, {
+                stockCount: updated,
+                outOfStock: updated === 0 ? true : false
+              });
+            }
+          });
+        } catch (e) {}
+      }
+      await loadProducts();
     }
 
     window.submitOrder = async () => {
+      if (isSubmittingOrder) return;
       const name = document.getElementById('chk-name').value.trim();
       const phone = normalizeBDPhone(document.getElementById('chk-phone').value.trim());
       const zone = document.getElementById('chk-zone').value;
@@ -1748,23 +2542,34 @@
       const payMethod = document.querySelector('input[name="pay-method"]:checked')?.value || 'cod';
       const payScope = document.querySelector('input[name="online-pay-scope"]:checked')?.value || 'full';
 
-      if (!name || phone.length < 11 || !address) {
-        return showToast("Please enter valid name, 11-digit phone & address", "error");
+      if (!name || !address) {
+        return showToast("Please enter your full name and delivery address", "error");
+      }
+      if (!/^01[3-9]\d{8}$/.test(phone)) {
+        return showToast("Please enter a valid 11-digit BD mobile number (01XXXXXXXXX)", "error");
+      }
+      if (cart.length === 0) {
+        return showToast("Your shopping bag is empty", "error");
       }
 
+      isSubmittingOrder = true;
       const btn = document.getElementById('place-order-btn');
       btn.disabled = true;
       btn.innerText = "Processing Order...";
 
-      try {
-        const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
-        const hasFreeDelivery = cart.some(i => i.freeDelivery);
-        const deliveryCharge = hasFreeDelivery ? 0 : (zone === 'dhaka' ? Number(storeSettings.dhakaCharge || 60) : Number(storeSettings.outsideCharge || 120));
-        const totalAmount = subtotal + deliveryCharge;
-        const parcelId = await generateSequentialParcelId();
+      const cartSnapshot = cart.map(item => ({ ...item }));
 
-        const payableNow = payMethod === 'online' ? (payScope === 'delivery_only' ? Math.max(deliveryCharge, 60) : totalAmount) : 0;
-        const dueCod = totalAmount - payableNow;
+      try {
+        const subtotal = cartSnapshot.reduce((sum, i) => sum + (i.price * i.qty), 0);
+        const hasFreeDelivery = cartSnapshot.some(i => i.freeDelivery);
+        const deliveryCharge = hasFreeDelivery ? 0 : (zone === 'dhaka' ? Number(storeSettings.dhakaCharge ?? 60) : Number(storeSettings.outsideCharge ?? 120));
+        const totalAmount = subtotal + deliveryCharge;
+        const parcelId = await generateUniqueOrderNumber();
+
+        const effectiveScope = (payMethod === 'online' && deliveryCharge === 0) ? 'full' : payScope;
+        const payableNow = payMethod === 'online'
+          ? (effectiveScope === 'delivery_only' ? deliveryCharge : totalAmount)
+          : 0;
 
         const orderData = {
           invoice: parcelId,
@@ -1772,16 +2577,19 @@
           customerPhone: phone,
           zone,
           address,
-          items: cart,
+          items: cartSnapshot,
           subtotal,
           deliveryCharge,
           totalAmount,
           paymentMethod: payMethod === 'online' ? 'Online Gateway' : 'Cash on Delivery',
+          payScope: payMethod === 'online' ? effectiveScope : 'cod',
+          pendingOnlineAmount: payableNow,
           paymentStatus: payMethod === 'online' ? 'Pending Payment' : 'COD Unpaid',
           paidAmount: 0,
           dueCodAmount: totalAmount,
           status: 'Order Placed',
           steadfastCid: null,
+          steadfastNote: '',
           userId: currentUser ? currentUser.uid : null,
           createdAt: serverTimestamp()
         };
@@ -1791,6 +2599,7 @@
         }
 
         const docRef = await addDoc(collection(db, "orders"), orderData);
+        await adjustProductStock(cartSnapshot, -1);
 
         if (payMethod === 'online') {
           const payRes = await fetch('/api/payment', {
@@ -1819,26 +2628,34 @@
             window.location.href = payData.gatewayUrl;
             return;
           } else {
-            showToast(payData.message || "Payment Gateway not configured yet; order saved as COD.", "error");
+            await updateDoc(doc(db, "orders", docRef.id), {
+              paymentStatus: 'COD Fallback (Gateway Unconfigured)'
+            });
+            showToast(payData.message || "Payment Gateway not configured; order saved as COD.", "error");
           }
         }
 
         let sfCid = null;
         if (storeSettings.autoSteadfast) {
-          const itemSummary = cart.map(i => `${i.title} (${i.color}/${i.size}) x${i.qty}`).join(', ');
+          const itemSummary = cartSnapshot.map(i => `${i.title} (${i.color}/${i.size}) x${i.qty}`).join(', ');
           const sfRes = await sendParcelToSteadfast({
             invoice: parcelId,
             recipient_name: name,
             recipient_phone: phone,
             recipient_address: address,
-            cod_amount: dueCod,
+            cod_amount: totalAmount,
             note: itemSummary
           });
           if (sfRes && sfRes.status === 200 && sfRes.consignment) {
             sfCid = sfRes.consignment.consignment_id;
             await updateDoc(doc(db, "orders", docRef.id), {
               status: 'Packed',
-              steadfastCid: sfCid
+              steadfastCid: sfCid,
+              steadfastNote: ''
+            });
+          } else {
+            await updateDoc(doc(db, "orders", docRef.id), {
+              steadfastNote: sfRes?.message || 'Auto-Steadfast failed (check API keys)'
             });
           }
         }
@@ -1850,6 +2667,7 @@
       } catch (err) {
         showToast("Order Error: " + err.message, "error");
       } finally {
+        isSubmittingOrder = false;
         btn.disabled = false;
         btn.innerText = "Confirm Order";
       }
@@ -1862,11 +2680,24 @@
           const snap = await getDoc(doc(db, "orders", orderDocId));
           if (snap.exists()) {
             const o = snap.data();
+            // Idempotency guard: prevent double processing on page reload
+            if (o.paymentStatus && (o.paymentStatus.startsWith('Paid') || o.paymentStatus.startsWith('Advance Paid'))) {
+              openTrackView(o.invoice);
+              return;
+            }
+
+            const paidNow = Number(o.pendingOnlineAmount || o.totalAmount);
+            const remainingCod = Math.max(0, Number(o.totalAmount) - paidNow);
+            const statusLabel = remainingCod === 0
+              ? `Paid Full (${trx || 'Verified'})`
+              : `Advance Paid ৳${paidNow} (${trx || 'Verified'})`;
+
             await updateDoc(doc(db, "orders", orderDocId), {
-              paymentStatus: `Paid (${trx})`,
-              paidAmount: o.totalAmount,
-              dueCodAmount: 0
+              paymentStatus: statusLabel,
+              paidAmount: paidNow,
+              dueCodAmount: remainingCod
             });
+
             if (storeSettings.autoSteadfast && !o.steadfastCid) {
               const itemSummary = (o.items || []).map(i => `${i.title} (${i.color}) x${i.qty}`).join(', ');
               const sfRes = await sendParcelToSteadfast({
@@ -1874,35 +2705,45 @@
                 recipient_name: o.customerName,
                 recipient_phone: o.customerPhone,
                 recipient_address: o.address,
-                cod_amount: 0,
+                cod_amount: remainingCod,
                 note: itemSummary
               });
               if (sfRes?.status === 200 && sfRes?.consignment) {
                 await updateDoc(doc(db, "orders", orderDocId), {
                   status: 'Packed',
-                  steadfastCid: sfRes.consignment.consignment_id
+                  steadfastCid: sfRes.consignment.consignment_id,
+                  steadfastNote: ''
                 });
               }
             }
-            showToast("Payment Verified & Order Confirmed!", "success");
+            showToast(`Payment Verified! Paid ৳${paidNow}, Due COD ৳${remainingCod}`, "success");
             openTrackView(o.invoice);
             return;
           }
         } catch (e) {}
       } else {
+        try {
+          const snap = await getDoc(doc(db, "orders", orderDocId));
+          if (snap.exists() && snap.data().paymentStatus === 'Pending Payment') {
+            await updateDoc(doc(db, "orders", orderDocId), {
+              paymentStatus: 'Payment Cancelled / Failed'
+            });
+          }
+        } catch (e) {}
         showToast("Payment was cancelled or failed.", "error");
       }
-      document.getElementById('view-store').classList.remove('hidden');
+      showView('view-store');
     }
 
     function showOrderReceiptModal(order) {
       const trackUrl = `${getSafeBaseUrl()}/?track=${order.invoice}`;
       document.getElementById('receipt-parcel-id').innerText = order.invoice;
       document.getElementById('receipt-details-box').innerHTML = `
-        <p><strong>Customer:</strong> ${order.customerName} (${order.customerPhone})</p>
-        <p><strong>Address:</strong> ${order.address}</p>
-        <p><strong>Total COD:</strong> ৳${order.dueCodAmount}</p>
-        ${order.steadfastCid ? `<p class="text-emerald-700 font-bold"><strong>Steadfast CID:</strong> ${order.steadfastCid}</p>` : ''}
+        <p><strong>Order Number:</strong> ${escapeHTML(order.invoice)}</p>
+        <p><strong>Customer:</strong> ${escapeHTML(order.customerName)} (${escapeHTML(order.customerPhone)})</p>
+        <p><strong>Address:</strong> ${escapeHTML(order.address)}</p>
+        <p><strong>Paid Online:</strong> ৳${order.paidAmount || 0} • <strong>Due COD:</strong> ৳${order.dueCodAmount}</p>
+        ${order.steadfastCid ? `<p class="text-emerald-700 font-bold"><strong>Steadfast CID:</strong> ${escapeHTML(order.steadfastCid)}</p>` : ''}
       `;
       document.getElementById('receipt-copy-link-btn').onclick = () => {
         navigator.clipboard.writeText(trackUrl);
@@ -1934,12 +2775,11 @@
     }
 
     // Real-Time 5-Step Parcel Tracking
-    window.openTrackView = (prefillId = '') => {
-      hideAllViews();
-      document.getElementById('view-track').classList.remove('hidden');
+    window.openTrackView = (prefillId = '', pushState = true) => {
+      showView('view-track');
       if (prefillId) {
         document.getElementById('track-query-input').value = prefillId;
-        safePushURL(`?track=${encodeURIComponent(prefillId)}`);
+        if (pushState) safePushURL(`?track=${encodeURIComponent(prefillId)}`);
         searchAndRenderParcel(prefillId);
       }
     };
@@ -1959,47 +2799,55 @@
       const cleanUpper = queryText.toUpperCase();
       const cleanPhone = normalizeBDPhone(queryText);
 
-      const snap = await getDocs(query(collection(db, "orders"), orderBy("createdAt", "desc")));
-      const matches = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(o =>
-        (o.invoice || '').toUpperCase() === cleanUpper || (o.customerPhone || '') === cleanPhone
-      );
+      const snap = await getDocs(collection(db, "orders"));
+      const matches = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .filter(o => (o.invoice || '').toUpperCase() === cleanUpper || (cleanPhone.length >= 10 && (o.customerPhone || '') === cleanPhone))
+        .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
 
       if (matches.length === 0) {
-        container.innerHTML = `<div class="bg-white p-6 rounded-2xl border text-center text-xs text-gray-500 font-bold">No parcel found for "${queryText}".</div>`;
+        container.innerHTML = `<div class="bg-white p-6 rounded-2xl border text-center text-xs text-gray-500 font-bold">No parcel found for "${escapeHTML(queryText)}".</div>`;
         return;
       }
 
       const stages = ['Order Placed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered'];
       container.innerHTML = matches.map(o => {
+        const isCancelled = o.status === 'Cancelled';
         const activeIdx = Math.max(0, stages.indexOf(o.status));
-        const shareLink = `${getSafeBaseUrl()}/?track=${o.invoice}`;
+        const shareLink = `${getSafeBaseUrl()}/?track=${encodeURIComponent(o.invoice)}`;
         return `
           <div class="bg-white p-4 sm:p-6 rounded-2xl border border-[#EBE3DE] space-y-4 shadow-2xs">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
               <div>
-                <span class="text-xs font-extrabold text-[#3A222C] bg-[#F4EFEA] px-2.5 py-1 rounded-lg">${o.invoice}</span>
-                <p class="text-xs font-bold text-gray-800 mt-1">${o.customerName} • ${o.customerPhone}</p>
+                <span class="text-xs font-extrabold text-[#3A222C] bg-[#F4EFEA] px-2.5 py-1 rounded-lg">${escapeHTML(o.invoice)}</span>
+                <p class="text-xs font-bold text-gray-800 mt-1">${escapeHTML(o.customerName)} • ${escapeHTML(o.customerPhone)}</p>
               </div>
-              <button onclick="navigator.clipboard.writeText('${shareLink}'); showToast('Tracking URL copied!', 'success')" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl text-[11px] font-bold">
+              <button onclick="navigator.clipboard.writeText('${escapeAttr(shareLink)}'); showToast('Tracking URL copied!', 'success')" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl text-[11px] font-bold">
                 Copy Share Link
               </button>
             </div>
 
-            <div class="grid grid-cols-5 gap-1 text-center pt-1">
-              ${stages.map((st, idx) => `
-                <div class="flex flex-col items-center">
-                  <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-extrabold ${idx <= activeIdx ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-400'}">
-                    ${idx <= activeIdx ? '✓' : idx + 1}
+            ${isCancelled ? `
+              <div class="bg-rose-50 border border-rose-200 text-rose-700 p-3 rounded-xl text-xs font-extrabold text-center uppercase">
+                Order Cancelled
+              </div>
+            ` : `
+              <div class="grid grid-cols-5 gap-1 text-center pt-1">
+                ${stages.map((st, idx) => `
+                  <div class="flex flex-col items-center">
+                    <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-extrabold ${idx <= activeIdx ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-400'}">
+                      ${idx <= activeIdx ? '✓' : idx + 1}
+                    </div>
+                    <span class="text-[9px] sm:text-[10px] font-bold mt-1 leading-tight ${idx <= activeIdx ? 'text-emerald-800' : 'text-gray-400'}">${st}</span>
                   </div>
-                  <span class="text-[9px] sm:text-[10px] font-bold mt-1 leading-tight ${idx <= activeIdx ? 'text-emerald-800' : 'text-gray-400'}">${st}</span>
-                </div>
-              `).join('')}
-            </div>
+                `).join('')}
+              </div>
+            `}
 
             <div class="bg-[#F8F6F4] p-3 rounded-xl text-xs space-y-1">
-              <p><strong>Items:</strong> ${(o.items || []).map(i => `${i.title} (${i.color}) x${i.qty}`).join(', ')}</p>
-              <p><strong>COD Amount:</strong> ৳${o.dueCodAmount ?? o.totalAmount}</p>
-              ${o.steadfastCid ? `<p class="text-emerald-700 font-bold">Steadfast Parcel ID: ${o.steadfastCid}</p>` : ''}
+              <p><strong>Items:</strong> ${escapeHTML((o.items || []).map(i => `${i.title} (${i.color}) x${i.qty}`).join(', '))}</p>
+              <p><strong>Payment:</strong> ${escapeHTML(o.paymentStatus || 'COD')} • <strong>Due COD:</strong> ৳${o.dueCodAmount ?? o.totalAmount}</p>
+              ${o.steadfastCid ? `<p class="text-emerald-700 font-bold">Steadfast Parcel ID: ${escapeHTML(o.steadfastCid)}</p>` : ''}
             </div>
           </div>
         `;
@@ -2021,7 +2869,7 @@
       inp.value = '';
 
       const box = document.getElementById('chat-messages');
-      box.innerHTML += `<div class="bg-[#3A222C] text-white p-2.5 rounded-xl ml-8">${msg}</div>`;
+      box.innerHTML += `<div class="bg-[#3A222C] text-white p-2.5 rounded-xl ml-8">${escapeHTML(msg)}</div>`;
       box.scrollTop = box.scrollHeight;
 
       const tkMatch = msg.toUpperCase().match(/TK-\d+/);
@@ -2030,7 +2878,7 @@
         const snap = await getDocs(query(collection(db, "orders"), where("invoice", "==", tkMatch[0])));
         if (!snap.empty) {
           const o = snap.docs[0].data();
-          parcelInfo = `Live Parcel Info for ${o.invoice}: Status is "${o.status}", Customer: ${o.customerName}, COD: ৳${o.dueCodAmount ?? o.totalAmount}, Steadfast CID: ${o.steadfastCid || 'Pending'}. Tracking link: ${getSafeBaseUrl()}/?track=${o.invoice}`;
+          parcelInfo = `Live Parcel Info for ${o.invoice}: Status is "${o.status}", Customer: ${o.customerName}, Due COD: ৳${o.dueCodAmount ?? o.totalAmount}, Steadfast CID: ${o.steadfastCid || 'Pending'}. Tracking link: ${getSafeBaseUrl()}/?track=${o.invoice}`;
         }
       }
 
@@ -2038,17 +2886,16 @@
       const prompt = `You are Tijaratul Khair's friendly shopping & parcel assistant in Bangladesh. Catalog: [${catalogSummary}]. ${parcelInfo} Answer briefly in Bangla/Banglish/English matching user's tone. User: ${msg}`;
 
       const reply = await callGeminiAPI(prompt);
-      box.innerHTML += `<div class="bg-white border border-[#EBE3DE] p-2.5 rounded-xl mr-6 text-gray-800 whitespace-pre-line">${reply}</div>`;
+      box.innerHTML += `<div class="bg-white border border-[#EBE3DE] p-2.5 rounded-xl mr-6 text-gray-800 whitespace-pre-line">${escapeHTML(reply)}</div>`;
       box.scrollTop = box.scrollHeight;
     };
 
     // Profile View
     window.openProfileView = async () => {
       if (!currentUser) return loginWithGoogle();
-      hideAllViews();
-      document.getElementById('view-profile').classList.remove('hidden');
+      showView('view-profile');
 
-      document.getElementById('prof-photo').src = currentUser.photoURL || 'https://ui-avatars.com/api/?name=' + currentUser.email;
+      document.getElementById('prof-photo').src = currentUser.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(currentUser.email || 'U');
       document.getElementById('prof-name').innerText = currentUser.displayName || 'Customer';
       document.getElementById('prof-email').innerText = currentUser.email;
 
@@ -2065,18 +2912,18 @@
       if (snap.empty) {
         list.innerHTML = `<p class="text-xs text-gray-400 font-bold uppercase">No orders placed yet.</p>`;
       } else {
-        list.innerHTML = snap.docs.map(d => {
-          const o = d.data();
-          return `
-            <div class="border border-[#EBE3DE] bg-[#F8F6F4] rounded-xl p-3 flex justify-between items-center gap-2">
-              <div>
-                <p class="font-bold text-[#1A1818]">#${o.invoice} — ৳${o.totalAmount}</p>
-                <p class="text-[11px] text-gray-500">${(o.items || []).map(i => i.title + ' x' + i.qty).join(', ')}</p>
-              </div>
-              <button onclick="openTrackView('${o.invoice}')" class="bg-[#3A222C] text-white px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase">Track</button>
+        const userOrders = snap.docs
+          .map(d => d.data())
+          .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+        list.innerHTML = userOrders.map(o => `
+          <div class="border border-[#EBE3DE] bg-[#F8F6F4] rounded-xl p-3 flex justify-between items-center gap-2">
+            <div>
+              <p class="font-bold text-[#1A1818]">#${escapeHTML(o.invoice)} — ৳${o.totalAmount}</p>
+              <p class="text-[11px] text-gray-500">${escapeHTML((o.items || []).map(i => i.title + ' x' + i.qty).join(', '))}</p>
             </div>
-          `;
-        }).join('');
+            <button onclick="openTrackView('${escapeAttr(o.invoice)}')" class="bg-[#3A222C] text-white px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase">Track</button>
+          </div>
+        `).join('');
       }
     };
 
@@ -2092,10 +2939,11 @@
 
     // ==================== ADMIN PANEL FUNCTIONS ====================
     window.openAdminView = () => {
-      hideAllViews();
-      document.getElementById('view-admin').classList.remove('hidden');
+      showView('view-admin');
       loadAdminOrders();
       renderAdminProducts();
+      updateAdminSlideTargetOptions();
+      renderAdminSlidesList();
       lucide.createIcons();
     };
 
@@ -2110,6 +2958,10 @@
           ? "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-[#3A222C] text-white"
           : "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]";
       });
+      if (tab === 'settings') {
+        updateAdminSlideTargetOptions();
+        renderAdminSlidesList();
+      }
       lucide.createIcons();
     };
 
@@ -2118,6 +2970,33 @@
       storeSettings.autoSteadfast = val;
       await setDoc(doc(db, "settings", "store_config"), { autoSteadfast: val }, { merge: true });
       showToast(val ? "Auto-Steadfast Enabled" : "Auto-Steadfast Disabled", "success");
+    };
+
+    window.testSteadfastConnection = async () => {
+      const apiKey = document.getElementById('set-sf-apikey').value.trim() || storeSettings.sfApiKey;
+      const secretKey = document.getElementById('set-sf-secret').value.trim() || storeSettings.sfSecretKey;
+      showToast("Testing Steadfast API...");
+      try {
+        const res = await fetch('/api/steadfast', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'check_status',
+            payload: { consignment_id: '0' },
+            credentials: { apiKey, secretKey }
+          })
+        });
+        const data = await res.json();
+        if (res.status === 400 && data?.message?.includes('সেট করা নেই')) {
+          showToast("Please enter Api-Key & Secret-Key first", "error");
+        } else if (data?.status === 401 || String(data?.message || '').toLowerCase().includes('unauthenticated')) {
+          showToast("Invalid Steadfast Api-Key or Secret-Key!", "error");
+        } else {
+          showToast("Steadfast API Connected Successfully!", "success");
+        }
+      } catch (e) {
+        showToast("Could not reach /api/steadfast endpoint", "error");
+      }
     };
 
     async function uploadToCloudinary(file) {
@@ -2141,6 +3020,9 @@
 
         const updated = {
           logoUrl: logoUrl || storeSettings.logoUrl,
+          heroBadge: document.getElementById('set-hero-badge').value.trim() || 'New Modest Collection 2026',
+          heroHeading: document.getElementById('set-hero-heading').value.trim() || 'Elegance & Modesty in Every Fold',
+          heroSubtext: document.getElementById('set-hero-subtext').value.trim(),
           instaUrl: document.getElementById('set-insta').value.trim(),
           tiktokUrl: document.getElementById('set-tiktok').value.trim(),
           ytChannelUrl: document.getElementById('set-yt-channel').value.trim(),
@@ -2148,8 +3030,6 @@
           whatsapp: document.getElementById('set-whatsapp').value.trim(),
           offerText: document.getElementById('set-offer-text').value.trim(),
           countdownEnd: document.getElementById('set-countdown-end').value,
-          heroYtUrl: document.getElementById('set-hero-yt-url').value.trim(),
-          heroYtCaption: document.getElementById('set-hero-yt-caption').value.trim(),
           sfApiKey: document.getElementById('set-sf-apikey').value.trim(),
           sfSecretKey: document.getElementById('set-sf-secret').value.trim(),
           geminiKey: document.getElementById('set-gemini-key').value.trim(),
@@ -2157,8 +3037,8 @@
           pgwMode: document.getElementById('set-pgw-mode').value,
           pgwKey1: document.getElementById('set-pgw-key1').value.trim(),
           pgwKey2: document.getElementById('set-pgw-key2').value.trim(),
-          dhakaCharge: Number(document.getElementById('set-dhaka-charge').value || 60),
-          outsideCharge: Number(document.getElementById('set-outside-charge').value || 120)
+          dhakaCharge: Number(document.getElementById('set-dhaka-charge').value ?? 60),
+          outsideCharge: Number(document.getElementById('set-outside-charge').value ?? 120)
         };
 
         await setDoc(doc(db, "settings", "store_config"), updated, { merge: true });
@@ -2203,7 +3083,7 @@
 
       const urlCards = existingUrls.map((url, idx) => `
         <div class="relative w-14 h-16 rounded-lg overflow-hidden border border-gray-300 shrink-0 bg-white">
-          <img src="${url}" class="w-full h-full object-cover">
+          <img src="${escapeAttr(url)}" onerror="handleBrokenImg(this)" class="w-full h-full object-cover">
           ${idx === 0 && adminPendingFiles.length === 0 ? `<span class="absolute bottom-0 inset-x-0 bg-black/70 text-white text-[8px] text-center font-bold">Cover</span>` : ''}
           <button type="button" onclick="removeAdminExistingUrl(${idx})" class="absolute top-0.5 right-0.5 bg-rose-600 text-white w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center">✕</button>
         </div>
@@ -2225,7 +3105,8 @@
       const editId = document.getElementById('edit-prod-id').value;
       const title = document.getElementById('prod-title').value.trim();
       const price = Number(document.getElementById('prod-price').value);
-      const oldPrice = document.getElementById('prod-old-price').value ? Number(document.getElementById('prod-old-price').value) : null;
+      const rawOldPrice = document.getElementById('prod-old-price').value ? Number(document.getElementById('prod-old-price').value) : null;
+      const oldPrice = (rawOldPrice && rawOldPrice > price) ? rawOldPrice : null;
       const category = document.getElementById('prod-cat').value;
       const colors = document.getElementById('prod-colors').value.split(',').map(s => s.trim()).filter(Boolean);
       const sizes = document.getElementById('prod-sizes').value.split(',').map(s => s.trim()).filter(Boolean);
@@ -2233,11 +3114,13 @@
       const limitedStock = document.getElementById('prod-limited-stock').checked;
       const freeDelivery = document.getElementById('prod-free-delivery').checked;
       const outOfStock = document.getElementById('prod-out-of-stock').checked;
-      const stockCount = document.getElementById('prod-stock-count').value ? Number(document.getElementById('prod-stock-count').value) : 0;
+      const stockCount = document.getElementById('prod-stock-count').value ? Math.max(0, Number(document.getElementById('prod-stock-count').value)) : 0;
 
       const pastedUrls = document.getElementById('prod-image-urls').value.split(',').map(s => s.trim()).filter(Boolean);
 
-      if (!title || !price) return showToast("Title and Price are required!", "error");
+      if (!title || isNaN(price) || price <= 0) {
+        return showToast("Valid Title and positive Price are required!", "error");
+      }
 
       const btn = document.getElementById('save-prod-btn');
       btn.disabled = true;
@@ -2282,6 +3165,7 @@
         resetProductForm();
         await loadProducts();
         renderAdminProducts();
+        updateAdminSlideTargetOptions();
       } catch (err) {
         showToast(err.message, "error");
       } finally {
@@ -2338,21 +3222,25 @@
       const container = document.getElementById('admin-products-list');
       container.innerHTML = allProducts.map(p => {
         const imgs = (p.images && p.images.length) ? p.images : [p.imageUrl];
-        const img = imgs[0] || '';
-        const adLink = `${getSafeBaseUrl()}/?p=${p.id}`;
+        const img = escapeAttr(imgs[0] || FALLBACK_IMG_SVG);
+        const adLink = `${getSafeBaseUrl()}/?p=${encodeURIComponent(p.id)}`;
+        const safeId = escapeAttr(p.id);
+        const isArmed = deleteConfirmArmedId === p.id;
         return `
           <div class="bg-white p-3 rounded-2xl border border-[#EBE3DE] flex gap-3 items-center">
             <div class="relative w-14 h-16 rounded-xl overflow-hidden shrink-0">
-              <img src="${img}" class="w-full h-full object-cover">
+              <img src="${img}" onerror="handleBrokenImg(this)" class="w-full h-full object-cover">
               ${imgs.length > 1 ? `<span class="absolute bottom-0 inset-x-0 bg-black/70 text-white text-[8px] text-center font-bold">${imgs.length} pics</span>` : ''}
             </div>
             <div class="flex-1 min-w-0 space-y-1">
-              <h4 class="font-bold text-xs truncate">${p.title}</h4>
-              <p class="text-xs font-extrabold text-[#3A222C]">৳${p.price} <span class="font-normal text-gray-500">• ${p.category}</span></p>
+              <h4 class="font-bold text-xs truncate">${escapeHTML(p.title)}</h4>
+              <p class="text-xs font-extrabold text-[#3A222C]">৳${p.price} <span class="font-normal text-gray-500">• ${escapeHTML(p.category)}</span></p>
               <div class="flex flex-wrap gap-1.5 pt-1">
-                <button onclick="navigator.clipboard.writeText('${adLink}'); showToast('Ad Link Copied!', 'success')" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-1 rounded-lg text-[10px] font-bold">Ad Link</button>
-                <button onclick="editAdminProduct('${p.id}')" class="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-1 rounded-lg text-[10px] font-bold">Edit</button>
-                <button onclick="deleteAdminProduct('${p.id}')" class="bg-rose-50 text-rose-600 px-2 py-1 rounded-lg text-[10px] font-bold">Delete</button>
+                <button onclick="navigator.clipboard.writeText('${escapeAttr(adLink)}'); showToast('Ad Link Copied!', 'success')" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-1 rounded-lg text-[10px] font-bold">Ad Link</button>
+                <button onclick="editAdminProduct('${safeId}')" class="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-1 rounded-lg text-[10px] font-bold">Edit</button>
+                <button onclick="deleteAdminProduct('${safeId}')" class="${isArmed ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-600'} px-2 py-1 rounded-lg text-[10px] font-bold transition">
+                  ${isArmed ? 'Sure?' : 'Delete'}
+                </button>
               </div>
             </div>
           </div>
@@ -2361,27 +3249,56 @@
     }
 
     window.deleteAdminProduct = async (id) => {
+      if (deleteConfirmArmedId !== id) {
+        deleteConfirmArmedId = id;
+        renderAdminProducts();
+        showToast("Tap 'Sure?' again to confirm delete");
+        setTimeout(() => {
+          if (deleteConfirmArmedId === id) {
+            deleteConfirmArmedId = null;
+            renderAdminProducts();
+          }
+        }, 3500);
+        return;
+      }
+      deleteConfirmArmedId = null;
       await deleteDoc(doc(db, "products", id));
       showToast("Product deleted");
       await loadProducts();
       renderAdminProducts();
+      updateAdminSlideTargetOptions();
     };
 
     // Admin Orders Management
     async function loadAdminOrders() {
-      const snap = await getDocs(query(collection(db, "orders"), orderBy("createdAt", "desc")));
-      allAdminOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderAdminOrders(allAdminOrders);
+      const snap = await getDocs(collection(db, "orders"));
+      allAdminOrders = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+      applyAdminOrderFilters();
     }
 
     window.filterAdminOrders = (status) => {
+      currentAdminOrderFilter = status;
       document.querySelectorAll('.ord-filter-btn').forEach(b => {
         b.className = b.innerText.includes(status)
-          ? "ord-filter-btn shrink-0 px-3 py-1 rounded-lg text-[11px] font-bold bg-[#3A222C] text-white"
-          : "ord-filter-btn shrink-0 px-3 py-1 rounded-lg text-[11px] font-bold bg-white border";
+          ? "ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#3A222C] text-white"
+          : "ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border";
       });
-      if (status === 'All') renderAdminOrders(allAdminOrders);
-      else renderAdminOrders(allAdminOrders.filter(o => o.status === status));
+      applyAdminOrderFilters();
+    };
+
+    window.applyAdminOrderFilters = () => {
+      const q = (document.getElementById('admin-order-search')?.value || '').trim().toLowerCase();
+      const filtered = allAdminOrders.filter(o => {
+        const matchStage = currentAdminOrderFilter === 'All' || o.status === currentAdminOrderFilter;
+        const matchQuery = !q ||
+          (o.invoice || '').toLowerCase().includes(q) ||
+          (o.customerPhone || '').toLowerCase().includes(q) ||
+          (o.customerName || '').toLowerCase().includes(q);
+        return matchStage && matchQuery;
+      });
+      renderAdminOrders(filtered);
     };
 
     function renderAdminOrders(orders) {
@@ -2390,36 +3307,42 @@
         container.innerHTML = `<p class="text-xs text-gray-400 text-center py-8 font-bold uppercase">No orders found.</p>`;
         return;
       }
-      const stages = ['Order Placed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered'];
+      const stages = ['Order Placed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled'];
       container.innerHTML = orders.map(o => {
         const itemsText = (o.items || []).map(i => `${i.title} (${i.color}/${i.size || 'Free'}) x${i.qty}`).join(', ');
+        const safeOrderId = escapeAttr(o.id);
+        const safeCid = escapeAttr(o.steadfastCid || '');
+        const isPaid = (o.paymentStatus || '').startsWith('Paid') || (o.paymentStatus || '').startsWith('Advance Paid');
+        const copySummary = `${o.invoice} | ${o.customerName} | ${o.customerPhone} | ${o.address} | COD: ৳${o.dueCodAmount ?? o.totalAmount}`;
         return `
           <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] space-y-2.5 shadow-2xs">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="font-extrabold text-xs text-[#3A222C] bg-[#F4EFEA] px-2.5 py-1 rounded-lg">${o.invoice}</span>
-                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${o.paymentStatus?.startsWith('Paid') ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${o.paymentStatus || 'COD'}</span>
-                ${o.steadfastCid ? `<span class="text-[10px] font-mono bg-blue-50 text-blue-800 px-2 py-0.5 rounded font-bold">CID: ${o.steadfastCid}</span>` : ''}
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-extrabold text-xs text-[#3A222C] bg-[#F4EFEA] px-2.5 py-1 rounded-lg">${escapeHTML(o.invoice)}</span>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${escapeHTML(o.paymentStatus || 'COD')}</span>
+                ${o.steadfastCid ? `<span class="text-[10px] font-mono bg-blue-50 text-blue-800 px-2 py-0.5 rounded font-bold">CID: ${escapeHTML(o.steadfastCid)}</span>` : ''}
+                ${!o.steadfastCid && o.steadfastNote ? `<span class="text-[10px] bg-rose-50 text-rose-700 px-2 py-0.5 rounded font-semibold">${escapeHTML(o.steadfastNote)}</span>` : ''}
               </div>
-              <select onchange="updateOrderStage('${o.id}', this.value)" class="px-2.5 py-1 border rounded-lg text-xs font-bold bg-[#FAFAFA]">
+              <select onchange="updateOrderStage('${safeOrderId}', this.value)" class="px-2.5 py-1 border rounded-lg text-xs font-bold bg-[#FAFAFA]">
                 ${stages.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
               </select>
             </div>
 
             <div class="text-xs space-y-0.5">
-              <p class="font-bold text-gray-900">${o.customerName} — <a href="tel:${o.customerPhone}" class="underline text-blue-600">${o.customerPhone}</a></p>
-              <p class="text-gray-600">${o.address} (${(o.zone || '').toUpperCase()})</p>
-              <p class="text-gray-700 font-medium">${itemsText}</p>
-              <p class="font-extrabold text-[#3A222C] pt-0.5">COD to Collect: ৳${o.dueCodAmount ?? o.totalAmount}</p>
+              <p class="font-bold text-gray-900">${escapeHTML(o.customerName)} — <a href="tel:${escapeAttr(o.customerPhone)}" class="underline text-blue-600">${escapeHTML(o.customerPhone)}</a></p>
+              <p class="text-gray-600">${escapeHTML(o.address)} (${escapeHTML((o.zone || '').toUpperCase())})</p>
+              <p class="text-gray-700 font-medium">${escapeHTML(itemsText)}</p>
+              <p class="font-extrabold text-[#3A222C] pt-0.5">Total: ৳${o.totalAmount} • Paid: ৳${o.paidAmount || 0} • Due COD: ৳${o.dueCodAmount ?? o.totalAmount}</p>
             </div>
 
             <div class="flex flex-wrap gap-2 pt-1">
               ${!o.steadfastCid ? `
-                <button onclick="manualSendSteadfast('${o.id}')" class="bg-[#3A222C] text-white px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Send Steadfast</button>
+                <button onclick="manualSendSteadfast('${safeOrderId}')" class="bg-[#3A222C] text-white px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Send Steadfast</button>
               ` : `
-                <button onclick="syncSteadfastStatus('${o.id}', '${o.steadfastCid}')" class="bg-blue-600 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Sync Live Status</button>
+                <button onclick="syncSteadfastStatus('${safeOrderId}', '${safeCid}')" class="bg-blue-600 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Sync Live Status</button>
               `}
-              <button onclick="printShippingLabel('${o.id}')" class="bg-gray-100 text-gray-800 px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Print Label</button>
+              <button onclick="printShippingLabel('${safeOrderId}')" class="bg-gray-100 text-gray-800 px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Print Label</button>
+              <button onclick="navigator.clipboard.writeText('${escapeAttr(copySummary)}'); showToast('Order info copied!', 'success')" class="bg-[#F4EFEA] text-[#3A222C] px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Copy Info</button>
             </div>
           </div>
         `;
@@ -2427,7 +3350,11 @@
     }
 
     window.updateOrderStage = async (orderId, newStage) => {
+      const existing = allAdminOrders.find(o => o.id === orderId);
       await updateDoc(doc(db, "orders", orderId), { status: newStage });
+      if (existing && newStage === 'Cancelled' && existing.status !== 'Cancelled') {
+        await adjustProductStock(existing.items || [], 1);
+      }
       showToast(`Order marked as ${newStage}`, "success");
       loadAdminOrders();
     };
@@ -2447,7 +3374,8 @@
       if (res && res.status === 200 && res.consignment) {
         await updateDoc(doc(db, "orders", orderDocId), {
           status: 'Packed',
-          steadfastCid: res.consignment.consignment_id
+          steadfastCid: res.consignment.consignment_id,
+          steadfastNote: ''
         });
         showToast("Sent to Steadfast! CID: " + res.consignment.consignment_id, "success");
         loadAdminOrders();
@@ -2492,13 +3420,13 @@
       printArea.innerHTML = `
         <div style="border: 2px solid #000; padding: 14px; max-width: 360px; font-family: sans-serif;">
           <h2 style="margin:0; font-size: 18px;">TIJARATUL KHAIR</h2>
-          <p style="margin:2px 0 8px; font-size: 11px;">Trading & Commerce • Helpline: ${storeSettings.whatsapp}</p>
+          <p style="margin:2px 0 8px; font-size: 11px;">Trading & Commerce • Helpline: ${escapeHTML(storeSettings.whatsapp)}</p>
           <hr/>
-          <p style="margin:6px 0; font-size: 13px;"><strong>Parcel ID:</strong> ${o.invoice}</p>
-          <p style="margin:4px 0; font-size: 13px;"><strong>Steadfast CID:</strong> ${o.steadfastCid || 'Pending'}</p>
-          <p style="margin:4px 0; font-size: 13px;"><strong>Customer:</strong> ${o.customerName}</p>
-          <p style="margin:4px 0; font-size: 13px;"><strong>Phone:</strong> ${o.customerPhone}</p>
-          <p style="margin:4px 0; font-size: 13px;"><strong>Address:</strong> ${o.address}</p>
+          <p style="margin:6px 0; font-size: 13px;"><strong>Parcel ID:</strong> ${escapeHTML(o.invoice)}</p>
+          <p style="margin:4px 0; font-size: 13px;"><strong>Steadfast CID:</strong> ${escapeHTML(o.steadfastCid || 'Pending')}</p>
+          <p style="margin:4px 0; font-size: 13px;"><strong>Customer:</strong> ${escapeHTML(o.customerName)}</p>
+          <p style="margin:4px 0; font-size: 13px;"><strong>Phone:</strong> ${escapeHTML(o.customerPhone)}</p>
+          <p style="margin:4px 0; font-size: 13px;"><strong>Address:</strong> ${escapeHTML(o.address)}</p>
           <hr/>
           <p style="margin:6px 0; font-size: 15px;"><strong>COD Amount: ৳${o.dueCodAmount ?? o.totalAmount}</strong></p>
         </div>
