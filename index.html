@@ -70,7 +70,7 @@
         </div>
       </a>
 
-      <!-- Right Actions (Compact on Mobile) -->
+      <!-- Right Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <button type="button" onclick="focusMobileSearch()" class="p-2 rounded-xl bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition" title="Search">
           <i data-lucide="search" class="w-4 h-4"></i>
@@ -105,11 +105,21 @@
       <div class="w-10 h-10 border-4 border-[#3A222C] border-t-transparent rounded-full animate-spin"></div>
       <p class="mt-3 text-[11px] font-bold text-[#8C7A82] uppercase tracking-widest">Loading Store...</p>
     </div>
+    <script>
+      setTimeout(function() {
+        var sp = document.getElementById('loading-spinner');
+        if (sp && !sp.classList.contains('hidden')) {
+          sp.classList.add('hidden');
+          var st = document.getElementById('view-store');
+          if (st) st.classList.remove('hidden');
+        }
+      }, 2200);
+    </script>
 
     <!-- ==================== 1. STOREFRONT HOME VIEW ==================== -->
     <section id="view-store" class="hidden space-y-3 sm:space-y-5">
 
-      <!-- 1A. Top Brand Story Card (Cleanly Separated from Slideshow) -->
+      <!-- 1A. Top Brand Story Card -->
       <div class="rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#FDFBF9] via-[#F7F0E9] to-[#F2E7DD] border border-[#E4D8CE] p-4 sm:p-6 shadow-2xs space-y-1.5">
         <div class="inline-flex items-center gap-1.5 bg-[#3A222C] text-amber-200 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider">
           <i data-lucide="crown" class="w-3 h-3 text-amber-400"></i>
@@ -129,8 +139,6 @@
              class="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E4D8CE] bg-[#2B1720] shadow-sm select-none">
           <div id="promo-slideshow-track" class="flex transition-transform duration-500 ease-out w-full"></div>
         </div>
-
-        <!-- Clean Slide Indicators Placed Outside Banner (No Overlap) -->
         <div id="promo-slideshow-dots" class="flex items-center justify-center gap-1.5 py-0.5"></div>
       </div>
 
@@ -147,10 +155,6 @@
 
           <div id="category-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar">
             <button type="button" data-cat="All" onclick="filterCategory('All')" class="cat-btn active shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#3A222C] text-white transition">All</button>
-            <button type="button" data-cat="Georgette" onclick="filterCategory('Georgette')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Georgette</button>
-            <button type="button" data-cat="Dubai Cherry" onclick="filterCategory('Dubai Cherry')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Dubai Cherry</button>
-            <button type="button" data-cat="Cotton" onclick="filterCategory('Cotton')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Cotton</button>
-            <button type="button" data-cat="Khimar & Niqab" onclick="filterCategory('Khimar & Niqab')" class="cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition">Khimar & Niqab</button>
           </div>
         </div>
 
@@ -191,9 +195,8 @@
       </div>
     </section>
 
-    <!-- ==================== 2. SINGLE PRODUCT VIEW (SWIPEABLE SLIDER + CLICK-TO-ZOOM) ==================== -->
+    <!-- ==================== 2. SINGLE PRODUCT VIEW ==================== -->
     <section id="view-single-product" class="hidden space-y-3 sm:space-y-5">
-      <!-- Top Action Bar -->
       <div class="flex items-center justify-between gap-2">
         <button type="button" onclick="navigateHome(event)" class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#3A222C] bg-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl border border-[#EBE3DE] shadow-2xs whitespace-nowrap active:scale-95 transition">
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back
@@ -208,7 +211,6 @@
         </div>
       </div>
 
-      <!-- Product Details Container -->
       <div id="single-product-container" class="bg-white rounded-2xl sm:rounded-3xl border border-[#EBE3DE] p-3 sm:p-8 shadow-xs grid md:grid-cols-2 gap-4 sm:gap-8 overflow-hidden"></div>
 
       <!-- Product-Specific Gemini AI Assistant Card -->
@@ -253,7 +255,6 @@
       </div>
 
       <div class="grid md:grid-cols-2 gap-3.5 sm:gap-6">
-        <!-- Controls Card -->
         <div class="bg-white p-4 sm:p-6 rounded-2xl border border-[#EBE3DE] space-y-3.5">
           <div>
             <label class="text-[11px] font-bold uppercase tracking-wider text-gray-600 block mb-1">1. Select Hijab / Dress</label>
@@ -289,7 +290,6 @@
           </button>
         </div>
 
-        <!-- Output Preview Card -->
         <div class="bg-white p-4 sm:p-6 rounded-2xl border border-[#EBE3DE] flex flex-col justify-between space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold uppercase tracking-wider text-gray-500">AI Fitting Result</span>
@@ -395,7 +395,7 @@
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
         <button type="button" onclick="switchAdminTab('orders')" id="tab-btn-orders" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-[#3A222C] text-white">1. Orders & Steadfast</button>
         <button type="button" onclick="switchAdminTab('products')" id="tab-btn-products" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]">2. Products & Multi-Photos</button>
-        <button type="button" onclick="switchAdminTab('settings')" id="tab-btn-settings" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]">3. Slideshow, Logo & APIs</button>
+        <button type="button" onclick="switchAdminTab('settings')" id="tab-btn-settings" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]">3. Categories, Slideshow & APIs</button>
       </div>
 
       <!-- ADMIN TAB 1: ORDERS -->
@@ -427,12 +427,10 @@
             <input type="number" id="prod-price" min="1" placeholder="Price (৳) *" class="w-full px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]">
             <input type="number" id="prod-old-price" min="1" placeholder="Old Price (৳)" class="w-full px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]">
           </div>
-          <select id="prod-cat" class="w-full px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]">
-            <option value="Georgette">Georgette</option>
-            <option value="Dubai Cherry">Dubai Cherry</option>
-            <option value="Cotton">Cotton</option>
-            <option value="Khimar & Niqab">Khimar & Niqab</option>
-          </select>
+          <div class="flex gap-1.5">
+            <select id="prod-cat" class="flex-1 min-w-0 px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA] font-semibold"></select>
+            <button type="button" onclick="switchAdminTab('settings')" class="shrink-0 bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] px-2.5 py-2 rounded-xl text-[10px] font-bold border border-[#E5DCD4]" title="Add or Edit Categories">+ Categories</button>
+          </div>
           <input type="text" id="prod-colors" placeholder="Colors (Black, Maroon, Nude)" class="w-full px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]">
           <input type="text" id="prod-sizes" placeholder="Sizes (Free Size, 52, 54, 56)" class="w-full px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]">
           <textarea id="prod-desc" rows="2" placeholder="Fabric & size description..." class="w-full px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]"></textarea>
@@ -457,25 +455,43 @@
                 <input type="file" id="prod-image-files" accept="image/*" multiple onchange="handleAdminImageFiles(event)" class="hidden">
               </label>
             </div>
-            <p class="text-[10px] text-gray-500">Tap "+ Add Photos" multiple times or select multiple images at once.</p>
-            <div id="admin-prod-img-previews" class="flex gap-2 overflow-x-auto no-scrollbar py-1 empty:hidden"></div>
+            <p class="text-[10px] text-gray-400">Select 1 or multiple photos at once, or tap "+ Add Photos" again to add more.</p>
+            <div id="admin-img-preview-box" class="flex gap-2 overflow-x-auto no-scrollbar py-1"></div>
             <input type="text" id="prod-image-urls" oninput="renderAdminImagePreviews()" placeholder="Or paste image URLs (comma separated)" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white">
           </div>
 
-          <button type="button" id="save-prod-btn" onclick="saveProductForm()" class="w-full bg-[#3A222C] text-white py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider">
+          <button type="button" id="save-prod-btn" onclick="saveProductForm()" class="w-full bg-[#3A222C] hover:bg-[#28171E] text-white py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider">
             Publish Product
           </button>
         </div>
 
-        <div class="md:col-span-2 space-y-2.5">
-          <h3 class="font-bold text-sm font-serif-brand text-[#3A222C]">All Products & Direct Ad Links</h3>
+        <div class="md:col-span-2 space-y-3">
+          <h3 class="font-bold text-sm font-serif-brand text-[#3A222C]">Store Products & Direct Ad Links</h3>
           <div id="admin-products-list" class="grid sm:grid-cols-2 gap-3"></div>
         </div>
       </div>
 
-      <!-- ADMIN TAB 3: SLIDESHOW BANNERS, LOGO, SOCIALS & APIs -->
+      <!-- ADMIN TAB 3: CATEGORIES, SLIDESHOW BANNERS, LOGO, SOCIALS & APIs -->
       <div id="admin-tab-settings" class="hidden grid md:grid-cols-2 gap-4">
         <div class="space-y-4">
+          <!-- Category Management Card (Add, Rename, Delete) -->
+          <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-bold text-sm font-serif-brand text-[#3A222C]">Manage Categories</h3>
+                <p class="text-[10px] text-gray-500">Add, rename, or delete store categories</p>
+              </div>
+              <span id="admin-cat-count-badge" class="bg-[#F4EFEA] text-[#3A222C] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">0 Categories</span>
+            </div>
+
+            <form onsubmit="addStoreCategory(event)" class="flex gap-2">
+              <input type="text" id="new-cat-name" placeholder="New category name (e.g. Party Hijab)" class="flex-1 min-w-0 px-3 py-2 border border-[#E5DCD4] rounded-xl text-xs bg-[#FAFAFA]">
+              <button type="submit" id="add-cat-btn" class="shrink-0 bg-[#3A222C] hover:bg-[#28171E] text-white px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider">+ Add</button>
+            </form>
+
+            <div id="admin-categories-list" class="space-y-1.5"></div>
+          </div>
+
           <!-- Promotional Banner Slideshow Control Card -->
           <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] space-y-3">
             <div class="flex items-center justify-between">
@@ -524,7 +540,6 @@
               </button>
             </div>
 
-            <!-- Active Slideshow List -->
             <div id="admin-slides-list" class="space-y-2"></div>
           </div>
 
@@ -632,9 +647,8 @@
 
   </main>
 
-  <!-- Full-Screen Image Lightbox Viewer Modal (Swipeable + Click-to-Zoom + Drag-to-Pan) -->
+  <!-- Full-Screen Image Lightbox Viewer Modal -->
   <div id="image-lightbox-modal" class="hidden fixed inset-0 z-[90] bg-black/95 flex flex-col justify-between p-3 sm:p-6 select-none">
-    <!-- Top Controls -->
     <div class="flex items-center justify-between text-white z-20">
       <div class="flex items-center gap-2">
         <span id="lightbox-counter" class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">1 / 1</span>
@@ -650,7 +664,6 @@
       </div>
     </div>
 
-    <!-- Main Full-Screen Image Container -->
     <div id="lightbox-stage"
          ontouchstart="handleLightboxTouchStart(event)"
          ontouchmove="handleLightboxTouchMove(event)"
@@ -671,7 +684,6 @@
       </button>
     </div>
 
-    <!-- Bottom Thumbnail Strip -->
     <div id="lightbox-thumbs" class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-1 z-20"></div>
   </div>
 
@@ -743,7 +755,6 @@
       </div>
 
       <div id="checkout-form-box" class="border-t border-gray-100 pt-3 mt-3 space-y-3">
-        <!-- Totals -->
         <div class="bg-[#F8F6F4] p-3 rounded-xl border border-[#EBE3DE] space-y-1 text-xs">
           <div class="flex justify-between"><span>Subtotal:</span><span id="cart-subtotal" class="font-bold">৳0</span></div>
           <div class="flex justify-between"><span>Delivery Charge:</span><span id="cart-delivery" class="font-bold">৳60</span></div>
@@ -752,7 +763,6 @@
           </div>
         </div>
 
-        <!-- Customer Info -->
         <div class="space-y-2">
           <input type="text" id="chk-name" placeholder="Full Name *" class="w-full px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]">
           <input type="tel" id="chk-phone" placeholder="Mobile Number (01XXXXXXXXX) *" class="w-full px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]">
@@ -763,7 +773,6 @@
           <textarea id="chk-address" rows="2" placeholder="Complete Delivery Address *" class="w-full px-3 py-2 border rounded-xl text-xs bg-[#FAFAFA]"></textarea>
         </div>
 
-        <!-- Payment Method Selection -->
         <div class="space-y-1.5">
           <label class="text-[10px] font-bold uppercase text-gray-500 block">Payment Method</label>
           <div class="grid grid-cols-2 gap-2">
@@ -834,7 +843,7 @@
   <!-- Print Area -->
   <div id="print-area" class="hidden"></div>
 
-  <!-- Compact Footer (No Admin Button) -->
+  <!-- Compact Footer -->
   <footer class="bg-white border-t border-[#EBE3DE] mt-10 py-6 px-4 text-xs text-[#8C7A82]">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
       <div>
@@ -918,23 +927,28 @@
     let bannerTouchStartX = 0;
     let bannerDidSwipe = false;
 
+    const DEFAULT_CATEGORIES = ['Georgette', 'Dubai Cherry', 'Cotton', 'Khimar & Niqab'];
+    let editingCategoryOldName = null;
+    let deleteCatArmedName = null;
+
     let storeSettings = {
       logoUrl: '',
+      categories: [...DEFAULT_CATEGORIES],
       heroBadge: 'New Modest Collection 2026',
       heroHeading: 'Elegance & Modesty in Every Fold',
       heroSubtext: 'Premium Dubai Cherry, Georgette, Cotton & Khimar with AI Virtual Try-On & automated Steadfast delivery.',
       bannerSlides: [],
-      instaUrl: 'https://instagram.com',
-      tiktokUrl: 'https://tiktok.com',
-      ytChannelUrl: 'https://youtube.com',
-      fbUrl: 'https://facebook.com',
-      whatsapp: '8801314884277',
       offerText: 'Auto Steadfast Delivery • bKash, Nagad, Card & COD',
       countdownEnd: '',
+      instagram: 'https://instagram.com',
+      tiktok: 'https://tiktok.com',
+      youtubeChannel: 'https://youtube.com',
+      facebook: 'https://facebook.com',
+      whatsapp: '8801314884277',
       autoSteadfast: true,
       sfApiKey: '',
       sfSecretKey: '',
-      geminiKey: '',
+      geminiApiKey: '',
       pgwProvider: 'bkash',
       pgwMode: 'live',
       pgwKey1: '',
@@ -943,7 +957,7 @@
       outsideCharge: 120
     };
 
-    // Safe HTML, Attribute & Array Normalization Helpers
+    // ==================== CORE SECURITY & URL HELPERS ====================
     function escapeHTML(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -957,9 +971,44 @@
       return escapeHTML(str);
     }
 
+    window.showToast = (msg, type = 'info') => {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-700 text-white border-rose-800'
+        : type === 'success'
+        ? 'bg-emerald-700 text-white border-emerald-800'
+        : 'bg-[#2B1720] text-white border-white/10';
+      el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl text-xs font-bold shadow-lg border transition-all duration-300 ${colors}`;
+      el.innerText = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    };
+
+    function getSafeBaseUrl() {
+      if (window.location.protocol === 'blob:' || window.location.origin === 'null') {
+        return 'https://tijaratul-khair.vercel.app';
+      }
+      return window.location.origin;
+    }
+
+    function safePushURL(path) {
+      try {
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          window.history.pushState({}, '', path);
+        }
+      } catch (e) {}
+    }
+
     function toArrayField(val, fallback = []) {
-      if (Array.isArray(val) && val.length > 0) return val.map(v => String(v).trim()).filter(Boolean);
-      if (typeof val === 'string' && val.trim()) return val.split(',').map(s => s.trim()).filter(Boolean);
+      if (Array.isArray(val)) return val.map(v => String(v).trim()).filter(Boolean);
+      if (typeof val === 'string' && val.trim()) {
+        return val.split(',').map(v => v.trim()).filter(Boolean);
+      }
       return fallback;
     }
 
@@ -967,8 +1016,28 @@
       if (!p) return [FALLBACK_IMG_SVG];
       const arr = toArrayField(p.images, []);
       if (arr.length > 0) return arr;
-      if (p.imageUrl && String(p.imageUrl).trim()) return [String(p.imageUrl).trim()];
+      if (p.imageUrl && typeof p.imageUrl === 'string' && p.imageUrl.trim()) {
+        return [p.imageUrl.trim()];
+      }
       return [FALLBACK_IMG_SVG];
+    }
+
+    // Smart Cloudinary Image Delivery Optimizer (Zero visual quality loss, 5x-8x faster loading)
+    function optimizeCloudinaryUrl(url, variant = 'card') {
+      if (!url || typeof url !== 'string') return FALLBACK_IMG_SVG;
+      const clean = url.trim();
+      if (!clean.includes('res.cloudinary.com/') || !clean.includes('/upload/')) return clean;
+      if (/\/upload\/[^/]*(f_auto|q_auto|w_\d+)/.test(clean)) return clean;
+
+      const transforms = {
+        thumb: 'f_auto,q_auto:good,w_180,c_limit',
+        card: 'f_auto,q_auto:good,w_650,c_limit',
+        banner: 'f_auto,q_auto:good,w_1200,c_limit',
+        detail: 'f_auto,q_auto:best,w_1200,c_limit',
+        zoom: 'f_auto,q_auto:best,w_2200,c_limit'
+      };
+      const t = transforms[variant] || transforms.card;
+      return clean.replace('/upload/', `/upload/${t}/`);
     }
 
     window.handleBrokenImg = (imgEl) => {
@@ -977,75 +1046,258 @@
       imgEl.src = FALLBACK_IMG_SVG;
     };
 
-    function safePushURL(queryStr) {
-      try {
-        if (window.location.protocol !== 'blob:') {
-          window.history.pushState({}, '', queryStr);
+    // ==================== CATEGORY MANAGEMENT ====================
+    function getEffectiveCategories() {
+      const list = Array.isArray(storeSettings.categories) && storeSettings.categories.length > 0
+        ? storeSettings.categories.map(c => String(c).trim()).filter(Boolean)
+        : [...DEFAULT_CATEGORIES];
+      return [...new Set(list)];
+    }
+
+    function renderAllCategoryUIs() {
+      const cats = getEffectiveCategories();
+
+      // 1. Storefront Category Pills
+      const pillContainer = document.getElementById('category-pills');
+      if (pillContainer) {
+        if (selectedCategory !== 'All' && !cats.some(c => c.toLowerCase() === selectedCategory.toLowerCase())) {
+          selectedCategory = 'All';
         }
+        const allItems = ['All', ...cats];
+        pillContainer.innerHTML = allItems.map(cat => {
+          const isActive = cat.toLowerCase() === selectedCategory.toLowerCase();
+          return `
+            <button type="button" data-cat="${escapeAttr(cat)}" onclick="filterCategory(this.dataset.cat)" class="cat-btn ${isActive ? 'active' : ''} shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider ${isActive ? 'bg-[#3A222C] text-white' : 'bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA]'} transition">
+              ${escapeHTML(cat)}
+            </button>
+          `;
+        }).join('');
+      }
+
+      // 2. Admin Product Add/Edit Dropdown
+      const prodCatSelect = document.getElementById('prod-cat');
+      if (prodCatSelect) {
+        const prevVal = prodCatSelect.value;
+        const options = [...cats];
+        if (prevVal && !options.includes(prevVal)) options.push(prevVal);
+        prodCatSelect.innerHTML = options.map(c => `<option value="${escapeAttr(c)}">${escapeHTML(c)}</option>`).join('');
+        if (prevVal && options.includes(prevVal)) prodCatSelect.value = prevVal;
+      }
+
+      // 3. Admin Category Manager List
+      renderAdminCategoriesList();
+    }
+
+    function renderAdminCategoriesList() {
+      const list = document.getElementById('admin-categories-list');
+      const badge = document.getElementById('admin-cat-count-badge');
+      if (!list) return;
+      const cats = getEffectiveCategories();
+      if (badge) badge.innerText = `${cats.length} Categor${cats.length === 1 ? 'y' : 'ies'}`;
+
+      list.innerHTML = cats.map(cat => {
+        const safeCat = escapeAttr(cat);
+        const count = allProducts.filter(p => (p.category || '').toLowerCase() === cat.toLowerCase()).length;
+        const isEditing = editingCategoryOldName === cat;
+        const isDeleteArmed = deleteCatArmedName === cat;
+
+        if (isEditing) {
+          return `
+            <div class="flex items-center gap-1.5 bg-amber-50 p-2 rounded-xl border border-amber-300">
+              <input type="text" id="rename-cat-input" value="${safeCat}" class="flex-1 min-w-0 px-2.5 py-1 border rounded-lg text-xs font-bold bg-white">
+              <button type="button" data-old="${safeCat}" onclick="saveRenamedStoreCategory(this.dataset.old)" class="bg-emerald-700 text-white px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase">Save</button>
+              <button type="button" onclick="cancelEditStoreCategory()" class="bg-white border text-gray-600 px-2 py-1 rounded-lg text-[10px] font-bold">✕</button>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="flex items-center justify-between gap-2 bg-[#FAFAFA] px-3 py-2 rounded-xl border border-[#EBE3DE]">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-[#1A1818] truncate">${escapeHTML(cat)}</p>
+              <p class="text-[10px] text-gray-400">${count} product${count === 1 ? '' : 's'}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-cat="${safeCat}" onclick="startEditStoreCategory(this.dataset.cat)" class="bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1 rounded-lg text-[10px] font-bold">Rename</button>
+              <button type="button" data-cat="${safeCat}" onclick="deleteStoreCategory(this.dataset.cat)" class="${isDeleteArmed ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-600'} px-2.5 py-1 rounded-lg text-[10px] font-bold transition">
+                ${isDeleteArmed ? 'Sure?' : 'Delete'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.addStoreCategory = async (e) => {
+      if (e) e.preventDefault();
+      const inp = document.getElementById('new-cat-name');
+      const name = (inp?.value || '').trim();
+      if (!name) return showToast("Please enter a category name", "error");
+      if (name.toLowerCase() === 'all') return showToast("'All' is reserved automatically", "error");
+
+      const current = getEffectiveCategories();
+      if (current.some(c => c.toLowerCase() === name.toLowerCase())) {
+        return showToast("This category already exists!", "error");
+      }
+
+      const updated = [...current, name];
+      const btn = document.getElementById('add-cat-btn');
+      btn.disabled = true;
+      try {
+        await setDoc(doc(db, "settings", "store_config"), { categories: updated }, { merge: true });
+        storeSettings.categories = updated;
+        cacheStoreLocally();
+        inp.value = '';
+        renderAllCategoryUIs();
+        updateAdminSlideTargetOptions();
+        showToast(`Category "${name}" added!`, "success");
+      } catch (err) {
+        showToast("Error adding category: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.startEditStoreCategory = (catName) => {
+      editingCategoryOldName = catName;
+      deleteCatArmedName = null;
+      renderAdminCategoriesList();
+      setTimeout(() => document.getElementById('rename-cat-input')?.focus(), 50);
+    };
+
+    window.cancelEditStoreCategory = () => {
+      editingCategoryOldName = null;
+      renderAdminCategoriesList();
+    };
+
+    window.saveRenamedStoreCategory = async (oldName) => {
+      const newName = (document.getElementById('rename-cat-input')?.value || '').trim();
+      if (!newName) return showToast("Category name cannot be empty", "error");
+      if (newName.toLowerCase() === 'all') return showToast("'All' is reserved automatically", "error");
+      if (newName === oldName) {
+        editingCategoryOldName = null;
+        renderAdminCategoriesList();
+        return;
+      }
+
+      const current = getEffectiveCategories();
+      if (current.some(c => c !== oldName && c.toLowerCase() === newName.toLowerCase())) {
+        return showToast("Another category already has this name!", "error");
+      }
+
+      const updatedCats = current.map(c => (c === oldName ? newName : c));
+      const updatedSlides = (Array.isArray(storeSettings.bannerSlides) ? storeSettings.bannerSlides : []).map(s =>
+        s.actionType === 'category' && s.targetValue === oldName ? { ...s, targetValue: newName } : s
+      );
+
+      try {
+        await setDoc(doc(db, "settings", "store_config"), {
+          categories: updatedCats,
+          bannerSlides: updatedSlides
+        }, { merge: true });
+
+        const matchingProducts = allProducts.filter(p => p.category === oldName);
+        for (const prod of matchingProducts) {
+          await updateDoc(doc(db, "products", prod.id), { category: newName });
+          prod.category = newName;
+        }
+
+        storeSettings.categories = updatedCats;
+        storeSettings.bannerSlides = updatedSlides;
+        if (selectedCategory === oldName) selectedCategory = newName;
+        editingCategoryOldName = null;
+
+        cacheStoreLocally();
+        renderAllCategoryUIs();
+        renderProducts();
+        renderAdminProducts();
+        renderPromoSlideshow();
+        renderAdminSlidesList();
+        updateAdminSlideTargetOptions();
+        showToast(`Renamed to "${newName}"!`, "success");
+      } catch (err) {
+        showToast("Rename error: " + err.message, "error");
+      }
+    };
+
+    window.deleteStoreCategory = async (catName) => {
+      const current = getEffectiveCategories();
+      if (current.length <= 1) {
+        return showToast("At least 1 category must remain!", "error");
+      }
+      if (deleteCatArmedName !== catName) {
+        deleteCatArmedName = catName;
+        editingCategoryOldName = null;
+        renderAdminCategoriesList();
+        showToast("Tap 'Sure?' again to delete category");
+        setTimeout(() => {
+          if (deleteCatArmedName === catName) {
+            deleteCatArmedName = null;
+            renderAdminCategoriesList();
+          }
+        }, 3500);
+        return;
+      }
+
+      deleteCatArmedName = null;
+      const updatedCats = current.filter(c => c !== catName);
+      try {
+        await setDoc(doc(db, "settings", "store_config"), { categories: updatedCats }, { merge: true });
+        storeSettings.categories = updatedCats;
+        if (selectedCategory === catName) selectedCategory = 'All';
+        cacheStoreLocally();
+        renderAllCategoryUIs();
+        renderProducts();
+        updateAdminSlideTargetOptions();
+        showToast(`Category "${catName}" deleted`);
+      } catch (err) {
+        showToast("Delete error: " + err.message, "error");
+      }
+    };
+
+    // ==================== LOCAL CACHE & NAVIGATION ====================
+    function cacheStoreLocally() {
+      try {
+        localStorage.setItem('tk_cache_settings', JSON.stringify(storeSettings));
+        localStorage.setItem('tk_cache_products', JSON.stringify(allProducts));
       } catch (e) {}
     }
 
-    function getSafeBaseUrl() {
-      return window.location.protocol === 'blob:' ? 'https://tijaratul-khair.vercel.app' : window.location.origin;
-    }
-
-    window.showToast = (msg, type = 'info') => {
-      const box = document.getElementById('toast-box');
-      if (!box) return;
-      const colors = type === 'error' ? 'bg-rose-700 text-white' : type === 'success' ? 'bg-emerald-700 text-white' : 'bg-[#2B1720] text-white';
-      const el = document.createElement('div');
-      el.className = `${colors} px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold flex items-center justify-between gap-2 pointer-events-auto transition-all`;
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 3500);
-    };
-
-    function setActiveMobileNav(viewId) {
-      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
-        const target = btn.dataset.navTarget;
-        const isActive = target === viewId;
-        btn.classList.toggle('bg-[#F4EFEA]', isActive);
-        btn.classList.toggle('rounded-xl', isActive);
-      });
-    }
-
-    function hideAllViews() {
-      ['view-store', 'view-single-product', 'view-tryon', 'view-track', 'view-profile', 'view-admin'].forEach(id => {
-        document.getElementById(id)?.classList.add('hidden');
-      });
+    function hydrateFromLocalCache() {
+      try {
+        const cachedSettings = JSON.parse(localStorage.getItem('tk_cache_settings') || 'null');
+        const cachedProducts = JSON.parse(localStorage.getItem('tk_cache_products') || 'null');
+        if (cachedSettings && typeof cachedSettings === 'object') {
+          storeSettings = { ...storeSettings, ...cachedSettings };
+          applyStoreSettingsToUI();
+        }
+        if (Array.isArray(cachedProducts) && cachedProducts.length > 0) {
+          allProducts = cachedProducts;
+          renderProducts();
+          return true;
+        }
+      } catch (e) {}
+      return false;
     }
 
     function showView(viewId) {
-      hideAllViews();
-      document.getElementById(viewId)?.classList.remove('hidden');
-      setActiveMobileNav(viewId);
-      if (viewId === 'view-store') resumeBannerAutoplay();
-      else pauseBannerAutoplay();
+      ['view-store', 'view-single-product', 'view-tryon', 'view-track', 'view-profile', 'view-admin'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== viewId);
+      });
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        const active = btn.dataset.navTarget === viewId;
+        btn.classList.toggle('text-pink-700', active);
+      });
+      if (window.lucide) lucide.createIcons();
     }
-
-    window.addEventListener('popstate', () => {
-      if (!document.getElementById('image-lightbox-modal').classList.contains('hidden')) {
-        closeImageLightbox();
-        return;
-      }
-      routeFromCurrentURL();
-    });
-
-    window.addEventListener('keydown', (e) => {
-      const lb = document.getElementById('image-lightbox-modal');
-      if (!lb || lb.classList.contains('hidden')) return;
-      if (e.key === 'Escape') closeImageLightbox();
-      else if (e.key === 'ArrowLeft') stepLightboxImage(-1);
-      else if (e.key === 'ArrowRight') stepLightboxImage(1);
-    });
 
     function routeFromCurrentURL() {
       const params = new URLSearchParams(window.location.search);
-      const productId = params.get('p');
+      const pid = params.get('p');
       const trackId = params.get('track');
-
-      if (productId) {
-        openSingleProduct(productId, false);
+      if (pid) {
+        openSingleProduct(pid, false);
       } else if (trackId) {
         openTrackView(trackId, false);
       } else {
@@ -1053,19 +1305,43 @@
       }
     }
 
+    window.addEventListener('popstate', () => {
+      closeImageLightbox();
+      routeFromCurrentURL();
+    });
+
+    window.navigateHome = (e) => {
+      if (e) e.preventDefault();
+      safePushURL('/');
+      showView('view-store');
+    };
+
+    // ==================== INITIALIZATION ====================
     async function init() {
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
       updateCartUI();
+      renderAllCategoryUIs();
+      renderPromoSlideshow();
+
+      const hadCachedProducts = hydrateFromLocalCache();
+      if (hadCachedProducts) {
+        document.getElementById('loading-spinner').classList.add('hidden');
+        const params = new URLSearchParams(window.location.search);
+        if (!params.get('pay_status')) {
+          routeFromCurrentURL();
+        }
+      }
 
       const safetyTimer = setTimeout(() => {
         document.getElementById('loading-spinner').classList.add('hidden');
         if (document.querySelectorAll('main > section:not(.hidden)').length === 0) {
           showView('view-store');
         }
-      }, 3000);
+      }, 2500);
 
       try {
         await Promise.all([loadStoreSettings(), loadProducts()]);
+        cacheStoreLocally();
       } catch (e) {
         console.error("Init error:", e);
       }
@@ -1083,26 +1359,20 @@
 
       if (payStatus && payOrderId) {
         await handlePaymentReturn(payStatus, payOrderId, payTrx);
-      } else {
+      } else if (!hadCachedProducts) {
         routeFromCurrentURL();
+      } else if (!document.getElementById('view-single-product').classList.contains('hidden') && currentSingleProduct) {
+        openSingleProduct(currentSingleProduct.id, false);
       }
     }
 
+    // ==================== GOOGLE AUTH ====================
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       const navArea = document.getElementById('user-nav-area');
       const mobLabel = document.getElementById('mobile-account-label');
 
       if (user) {
-        if (mobLabel) mobLabel.innerText = 'Profile';
-        const avatar = escapeAttr(user.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.email || 'U'));
-        const firstName = escapeHTML(user.displayName ? user.displayName.split(' ')[0] : 'Profile');
-        navArea.innerHTML = `
-          <button type="button" onclick="openProfileView()" class="flex items-center gap-1.5 bg-[#F4EFEA] hover:bg-[#EBE2DA] px-3 py-1.5 rounded-xl border border-[#E5DCD4]">
-            <img src="${avatar}" class="w-5 h-5 rounded-full object-cover">
-            <span class="text-xs font-bold text-[#3A222C]">${firstName}</span>
-          </button>
-        `;
         try {
           const userRef = doc(db, "users", user.uid);
           const snap = await getDoc(userRef);
@@ -1125,37 +1395,50 @@
             updateCartTotals();
           }
         } catch (e) {}
+
+        if (navArea) {
+          navArea.innerHTML = `
+            <button type="button" onclick="openProfileView()" class="flex items-center gap-1.5 bg-[#F4EFEA] hover:bg-[#EBE2DA] px-3 py-1.5 rounded-xl border border-[#E5DCD4]">
+              <img src="${escapeAttr(user.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.email || 'U'))}" class="w-5 h-5 rounded-full object-cover">
+              <span class="text-xs font-bold text-[#3A222C]">${escapeHTML((user.displayName || 'Account').split(' ')[0])}</span>
+            </button>
+          `;
+        }
+        if (mobLabel) mobLabel.innerText = 'Profile';
       } else {
+        if (navArea) {
+          navArea.innerHTML = `
+            <button type="button" onclick="loginWithGoogle()" class="flex items-center gap-1.5 bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] px-3 py-2 rounded-xl text-xs font-bold transition border border-[#E5DCD4]">
+              <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-3.5 h-3.5" alt="G">
+              <span>Login</span>
+            </button>
+          `;
+        }
         if (mobLabel) mobLabel.innerText = 'Login';
-        navArea.innerHTML = `
-          <button type="button" onclick="loginWithGoogle()" class="flex items-center gap-1.5 bg-[#F4EFEA] hover:bg-[#EBE2DA] text-[#3A222C] px-3 py-2 rounded-xl text-xs font-bold transition border border-[#E5DCD4]">
-            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-3.5 h-3.5" alt="G">
-            <span>Login</span>
-          </button>
-        `;
       }
     });
-
-    window.loginWithGoogle = async () => {
-      try {
-        await signInWithPopup(auth, googleProvider);
-        showToast("Logged in successfully!", "success");
-      } catch (err) {
-        showToast("Login failed: " + err.message, "error");
-      }
-    };
-
-    window.logoutUser = async () => {
-      await signOut(auth);
-      navigateHome();
-      showToast("Logged out");
-    };
 
     window.handleMobileAccountClick = () => {
       if (currentUser) openProfileView();
       else loginWithGoogle();
     };
 
+    window.loginWithGoogle = async () => {
+      try {
+        await signInWithPopup(auth, googleProvider);
+        showToast("Logged in successfully!", "success");
+      } catch (err) {
+        showToast("Login Error: " + err.message, "error");
+      }
+    };
+
+    window.logoutUser = async () => {
+      await signOut(auth);
+      showToast("Logged out");
+      navigateHome();
+    };
+
+    // ==================== STORE SETTINGS & SLIDESHOW ====================
     async function loadStoreSettings() {
       try {
         const snap = await getDoc(doc(db, "settings", "store_config"));
@@ -1169,7 +1452,7 @@
     function applyStoreSettingsToUI() {
       const logoImg = document.getElementById('brand-logo-img');
       const logoFallback = document.getElementById('brand-logo-fallback');
-      if (storeSettings.logoUrl) {
+      if (storeSettings.logoUrl && storeSettings.logoUrl.trim()) {
         logoImg.onload = () => {
           logoImg.classList.remove('hidden');
           logoFallback.classList.add('hidden');
@@ -1178,7 +1461,7 @@
           logoImg.classList.add('hidden');
           logoFallback.classList.remove('hidden');
         };
-        logoImg.src = storeSettings.logoUrl;
+        logoImg.src = storeSettings.logoUrl.trim();
       } else {
         logoImg.classList.add('hidden');
         logoFallback.classList.remove('hidden');
@@ -1187,99 +1470,87 @@
       document.getElementById('hero-badge-text').innerText = storeSettings.heroBadge || 'New Modest Collection 2026';
       document.getElementById('hero-heading-text').innerText = storeSettings.heroHeading || 'Elegance & Modesty in Every Fold';
       document.getElementById('hero-subtext').innerText = storeSettings.heroSubtext || 'Premium Dubai Cherry, Georgette, Cotton & Khimar with AI Virtual Try-On & automated Steadfast delivery.';
-
-      document.getElementById('footer-insta-link').href = storeSettings.instaUrl || 'https://instagram.com';
-      document.getElementById('footer-tiktok-link').href = storeSettings.tiktokUrl || 'https://tiktok.com';
-      document.getElementById('footer-yt-link').href = storeSettings.ytChannelUrl || 'https://youtube.com';
-      document.getElementById('footer-fb-link').href = storeSettings.fbUrl || 'https://facebook.com';
-      const waClean = (storeSettings.whatsapp || '8801314884277').replace(/\D/g, '');
-      document.getElementById('footer-wa-link').href = `https://wa.me/${waClean}`;
-
-      if (storeSettings.offerText) {
-        document.getElementById('top-announcement-text').innerText = storeSettings.offerText;
-      }
+      document.getElementById('top-announcement-text').innerText = storeSettings.offerText || 'Auto Steadfast Delivery • bKash, Nagad, Card & COD';
       startOfferCountdown(storeSettings.countdownEnd);
 
-      const dCharge = Number(storeSettings.dhakaCharge ?? 60);
-      const oCharge = Number(storeSettings.outsideCharge ?? 120);
+      const waClean = String(storeSettings.whatsapp || '8801314884277').replace(/\D/g, '');
+      document.getElementById('footer-insta-link').href = storeSettings.instagram || 'https://instagram.com';
+      document.getElementById('footer-tiktok-link').href = storeSettings.tiktok || 'https://tiktok.com';
+      document.getElementById('footer-yt-link').href = storeSettings.youtubeChannel || 'https://youtube.com';
+      document.getElementById('footer-fb-link').href = storeSettings.facebook || 'https://facebook.com';
+      document.getElementById('footer-wa-link').href = `https://wa.me/${waClean}`;
+
+      const dhakaCharge = Number(storeSettings.dhakaCharge ?? 60);
+      const outsideCharge = Number(storeSettings.outsideCharge ?? 120);
       ['chk-zone', 'prof-zone'].forEach(selId => {
         const sel = document.getElementById(selId);
         if (sel && sel.options.length >= 2) {
-          sel.options[0].text = `Inside Dhaka (৳${dCharge})`;
-          sel.options[1].text = `Outside Dhaka (৳${oCharge})`;
+          sel.options[0].text = `Inside Dhaka (৳${dhakaCharge})`;
+          sel.options[1].text = `Outside Dhaka (৳${outsideCharge})`;
         }
       });
 
       renderPromoSlideshow();
       renderAdminSlidesList();
+      renderAllCategoryUIs();
 
       const sfToggle = document.getElementById('auto-steadfast-toggle');
       if (sfToggle) sfToggle.checked = !!storeSettings.autoSteadfast;
 
-      const map = {
-        'set-logo-url': storeSettings.logoUrl,
-        'set-hero-badge': storeSettings.heroBadge,
-        'set-hero-heading': storeSettings.heroHeading,
-        'set-hero-subtext': storeSettings.heroSubtext,
-        'set-insta': storeSettings.instaUrl,
-        'set-tiktok': storeSettings.tiktokUrl,
-        'set-yt-channel': storeSettings.ytChannelUrl,
-        'set-fb': storeSettings.fbUrl,
-        'set-whatsapp': storeSettings.whatsapp,
-        'set-offer-text': storeSettings.offerText,
-        'set-countdown-end': storeSettings.countdownEnd,
-        'set-sf-apikey': storeSettings.sfApiKey,
-        'set-sf-secret': storeSettings.sfSecretKey,
-        'set-gemini-key': storeSettings.geminiKey,
-        'set-pgw-provider': storeSettings.pgwProvider,
-        'set-pgw-mode': storeSettings.pgwMode,
-        'set-pgw-key1': storeSettings.pgwKey1,
-        'set-pgw-key2': storeSettings.pgwKey2,
-        'set-dhaka-charge': dCharge,
-        'set-outside-charge': oCharge
-      };
-      Object.entries(map).forEach(([id, val]) => {
-        const el = document.getElementById(id);
-        if (el && val !== undefined && val !== null) el.value = val;
-      });
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val ?? ''; };
+      setVal('set-logo-url', storeSettings.logoUrl);
+      setVal('set-hero-badge', storeSettings.heroBadge);
+      setVal('set-hero-heading', storeSettings.heroHeading);
+      setVal('set-hero-subtext', storeSettings.heroSubtext);
+      setVal('set-offer-text', storeSettings.offerText);
+      setVal('set-countdown-end', storeSettings.countdownEnd);
+      setVal('set-insta', storeSettings.instagram);
+      setVal('set-tiktok', storeSettings.tiktok);
+      setVal('set-yt-channel', storeSettings.youtubeChannel);
+      setVal('set-fb', storeSettings.facebook);
+      setVal('set-whatsapp', storeSettings.whatsapp);
+      setVal('set-sf-apikey', storeSettings.sfApiKey);
+      setVal('set-sf-secret', storeSettings.sfSecretKey);
+      setVal('set-gemini-key', storeSettings.geminiApiKey);
+      setVal('set-pgw-provider', storeSettings.pgwProvider || 'bkash');
+      setVal('set-pgw-mode', storeSettings.pgwMode || 'live');
+      setVal('set-pgw-key1', storeSettings.pgwKey1);
+      setVal('set-pgw-key2', storeSettings.pgwKey2);
+      setVal('set-dhaka-charge', dhakaCharge);
+      setVal('set-outside-charge', outsideCharge);
       updateCartTotals();
     }
 
-    // ==================== PROMOTIONAL BANNER SLIDESHOW ====================
     function getEffectiveBannerSlides() {
-      if (Array.isArray(storeSettings.bannerSlides) && storeSettings.bannerSlides.length > 0) {
-        return storeSettings.bannerSlides;
-      }
+      const saved = Array.isArray(storeSettings.bannerSlides) ? storeSettings.bannerSlides : [];
+      if (saved.length > 0) return saved;
+      const cats = getEffectiveCategories();
+      const firstCat = cats[0] || 'Georgette';
+      const secondCat = cats[1] || firstCat;
       return [
         {
-          id: 'default-1',
-          isBuiltIn: true,
-          gradient: 'from-[#3A222C] via-[#5B3545] to-[#875267]',
-          tag: 'Featured Category',
-          title: 'Premium Dubai Cherry Collection',
-          subtitle: 'Tap to browse breathable, luxury Dubai Cherry hijabs',
+          imageUrl: '',
+          tag: 'Featured Collection',
+          title: `Explore ${firstCat} Hijabs`,
           actionType: 'category',
-          targetValue: 'Dubai Cherry'
+          targetValue: firstCat,
+          gradient: 'from-[#2B1720] via-[#4D2637] to-[#6D3B50]'
         },
         {
-          id: 'default-2',
-          isBuiltIn: true,
-          gradient: 'from-[#1F2937] via-[#3A222C] to-[#6B4253]',
-          tag: 'Soft & Flowing',
-          title: 'Everyday Georgette & Khimar',
-          subtitle: 'Tap to explore Georgette styles with Cash on Delivery',
+          imageUrl: '',
+          tag: 'Premium Drape',
+          title: `${secondCat} Luxury Series`,
           actionType: 'category',
-          targetValue: 'Georgette'
+          targetValue: secondCat,
+          gradient: 'from-[#1F1B1A] via-[#3A222C] to-[#593645]'
         },
         {
-          id: 'default-3',
-          isBuiltIn: true,
-          gradient: 'from-[#4A1D33] via-[#70294A] to-[#9D3B67]',
+          imageUrl: '',
           tag: 'Smart Fitting',
           title: 'Try Any Hijab Color On Your Photo',
-          subtitle: 'Tap to open AI Virtual Try-On Studio',
           actionType: 'tryon',
-          targetValue: 'tryon'
+          targetValue: '',
+          gradient: 'from-[#3A1D2E] via-[#682947] to-[#91395E]'
         }
       ];
     }
@@ -1290,60 +1561,61 @@
       if (!track || !dots) return;
 
       activeBannerSlides = getEffectiveBannerSlides();
-      if (currentBannerSlideIdx >= activeBannerSlides.length) currentBannerSlideIdx = 0;
+      currentBannerSlideIdx = 0;
 
       track.innerHTML = activeBannerSlides.map((slide, idx) => {
-        const destLabel = slide.actionType === 'product'
-          ? 'View Product →'
+        const badgeLabel = slide.actionType === 'product'
+          ? 'Shop Item →'
           : slide.actionType === 'tryon'
-            ? 'Try Now →'
-            : `Explore ${escapeHTML(slide.targetValue || 'Collection')} →`;
+          ? 'Try Now →'
+          : `Explore ${slide.targetValue || 'Collection'} →`;
 
         if (slide.imageUrl) {
           const hasText = !!(slide.tag || slide.title);
+          const optimizedBannerUrl = escapeAttr(optimizeCloudinaryUrl(slide.imageUrl, 'banner'));
           return `
             <div onclick="handleBannerSlideClick(${idx})" class="shrink-0 w-full relative aspect-[16/8] sm:aspect-[21/7] cursor-pointer overflow-hidden bg-[#1F1B1A]">
-              <img src="${escapeAttr(slide.imageUrl)}" onerror="handleBrokenImg(this)" alt="${escapeAttr(slide.title || 'Promo Banner')}" class="w-full h-full object-cover hover:scale-[1.02] transition duration-500">
+              <img src="${optimizedBannerUrl}" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="handleBrokenImg(this)" alt="${escapeAttr(slide.title || 'Promo Banner')}" class="w-full h-full object-cover hover:scale-[1.02] transition duration-500">
               ${hasText ? `
                 <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col justify-end p-3.5 sm:p-6 text-white">
-                  ${slide.tag ? `<span class="self-start bg-amber-400 text-[#2B1720] text-[9px] sm:text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full mb-1">${escapeHTML(slide.tag)}</span>` : ''}
-                  ${slide.title ? `<h3 class="font-serif-brand text-base sm:text-2xl font-bold leading-tight">${escapeHTML(slide.title)}</h3>` : ''}
-                  <span class="text-[10px] sm:text-xs text-amber-200 font-bold mt-1">${destLabel}</span>
+                  ${slide.tag ? `<span class="w-fit bg-amber-400 text-[#2B1720] text-[9px] sm:text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full mb-1">${escapeHTML(slide.tag)}</span>` : ''}
+                  ${slide.title ? `<h3 class="font-serif-brand text-base sm:text-2xl font-bold leading-snug max-w-lg">${escapeHTML(slide.title)}</h3>` : ''}
                 </div>
-              ` : `
-                <span class="absolute bottom-2.5 right-2.5 bg-black/60 text-white backdrop-blur-xs text-[10px] font-bold px-2.5 py-1 rounded-full">${destLabel}</span>
-              `}
+              ` : ''}
             </div>
           `;
         }
 
+        const grad = slide.gradient || 'from-[#2B1720] via-[#4D2637] to-[#6D3B50]';
         return `
-          <div onclick="handleBannerSlideClick(${idx})" class="shrink-0 w-full relative min-h-[142px] sm:aspect-[21/7] cursor-pointer overflow-hidden bg-gradient-to-r ${slide.gradient || 'from-[#3A222C] to-[#6B4253]'} px-4 py-4 sm:px-8 sm:py-6 flex flex-col justify-center text-white">
-            <div class="max-w-lg space-y-1.5">
-              ${slide.tag ? `<span class="inline-block bg-white/15 border border-white/20 text-amber-200 text-[9px] sm:text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">${escapeHTML(slide.tag)}</span>` : ''}
-              <h3 class="font-serif-brand text-base sm:text-3xl font-bold leading-tight">${escapeHTML(slide.title || 'Special Collection')}</h3>
-              ${slide.subtitle ? `<p class="text-[11px] sm:text-sm text-white/85 line-clamp-1">${escapeHTML(slide.subtitle)}</p>` : ''}
-              <div class="pt-1">
-                <span class="inline-flex items-center gap-1 bg-white text-[#2B1720] text-[10px] sm:text-xs font-extrabold uppercase px-3.5 py-1.5 rounded-xl shadow-2xs">${destLabel}</span>
-              </div>
-            </div>
+          <div onclick="handleBannerSlideClick(${idx})" class="shrink-0 w-full bg-gradient-to-r ${grad} text-white p-4 sm:p-7 cursor-pointer flex flex-col justify-center space-y-2">
+            ${slide.tag ? `<span class="w-fit bg-white/15 border border-white/15 text-amber-200 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">${escapeHTML(slide.tag)}</span>` : ''}
+            <h3 class="font-serif-brand text-base sm:text-2xl font-bold leading-tight">${escapeHTML(slide.title || 'Special Modest Offer')}</h3>
+            <p class="text-[11px] sm:text-xs text-white/80">Tap to ${slide.actionType === 'product' ? 'view product details' : slide.actionType === 'tryon' ? 'open AI Virtual Try-On Studio' : `explore ${escapeHTML(slide.targetValue || 'collection')}`}</p>
+            <span class="w-fit mt-1 bg-white text-[#2B1720] text-[10px] sm:text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-xl shadow-xs">
+              ${escapeHTML(badgeLabel)}
+            </span>
           </div>
         `;
       }).join('');
 
-      const hasMulti = activeBannerSlides.length > 1;
-      dots.classList.toggle('hidden', !hasMulti);
+      if (activeBannerSlides.length > 1) {
+        dots.classList.remove('hidden');
+        dots.innerHTML = activeBannerSlides.map((_, idx) => `
+          <button type="button" onclick="goToBannerSlide(${idx})" class="banner-dot-btn h-1.5 rounded-full transition-all ${idx === 0 ? 'w-5 bg-[#3A222C]' : 'w-1.5 bg-[#C8B9B0]'}"></button>
+        `).join('');
+      } else {
+        dots.classList.add('hidden');
+        dots.innerHTML = '';
+      }
 
-      dots.innerHTML = hasMulti ? activeBannerSlides.map((_, idx) => `
-        <button type="button" onclick="goToBannerSlide(${idx})" aria-label="Slide ${idx + 1}" class="banner-dot-btn h-1.5 rounded-full transition-all ${idx === currentBannerSlideIdx ? 'w-5 bg-[#3A222C]' : 'w-1.5 bg-[#D4C5BD]'}"></button>
-      `).join('') : '';
-
-      updateBannerSlidePosition();
+      goToBannerSlide(0);
       startBannerAutoplay();
-      lucide.createIcons();
     }
 
-    function updateBannerSlidePosition() {
+    window.goToBannerSlide = (idx) => {
+      if (!activeBannerSlides.length) return;
+      currentBannerSlideIdx = (idx + activeBannerSlides.length) % activeBannerSlides.length;
       const track = document.getElementById('promo-slideshow-track');
       if (track) {
         track.style.transform = `translateX(-${currentBannerSlideIdx * 100}%)`;
@@ -1351,29 +1623,21 @@
       document.querySelectorAll('.banner-dot-btn').forEach((dot, i) => {
         dot.className = i === currentBannerSlideIdx
           ? "banner-dot-btn h-1.5 rounded-full transition-all w-5 bg-[#3A222C]"
-          : "banner-dot-btn h-1.5 rounded-full transition-all w-1.5 bg-[#D4C5BD]";
+          : "banner-dot-btn h-1.5 rounded-full transition-all w-1.5 bg-[#C8B9B0]";
       });
-    }
-
-    window.goToBannerSlide = (idx) => {
-      if (!activeBannerSlides.length) return;
-      currentBannerSlideIdx = (idx + activeBannerSlides.length) % activeBannerSlides.length;
-      updateBannerSlidePosition();
-      startBannerAutoplay();
     };
 
     window.stepBannerSlide = (delta) => {
       goToBannerSlide(currentBannerSlideIdx + delta);
+      startBannerAutoplay();
     };
 
     function startBannerAutoplay() {
       if (bannerAutoplayTimer) clearInterval(bannerAutoplayTimer);
       if (activeBannerSlides.length <= 1) return;
       bannerAutoplayTimer = setInterval(() => {
-        if (document.getElementById('view-store')?.classList.contains('hidden')) return;
-        currentBannerSlideIdx = (currentBannerSlideIdx + 1) % activeBannerSlides.length;
-        updateBannerSlidePosition();
-      }, 4200);
+        goToBannerSlide(currentBannerSlideIdx + 1);
+      }, 4500);
     }
 
     window.pauseBannerAutoplay = () => {
@@ -1393,12 +1657,11 @@
     };
 
     window.handleBannerTouchEnd = (e) => {
-      if (e.changedTouches && e.changedTouches.length === 1 && activeBannerSlides.length > 1) {
-        const diffX = e.changedTouches[0].clientX - bannerTouchStartX;
-        if (Math.abs(diffX) > 30) {
+      if (e.changedTouches && e.changedTouches.length === 1) {
+        const diff = e.changedTouches[0].clientX - bannerTouchStartX;
+        if (Math.abs(diff) > 35) {
           bannerDidSwipe = true;
-          stepBannerSlide(diffX < 0 ? 1 : -1);
-          setTimeout(() => { bannerDidSwipe = false; }, 250);
+          stepBannerSlide(diff < 0 ? 1 : -1);
           return;
         }
       }
@@ -1406,21 +1669,26 @@
     };
 
     window.handleBannerSlideClick = (idx) => {
-      if (bannerDidSwipe) return;
+      if (bannerDidSwipe) {
+        bannerDidSwipe = false;
+        return;
+      }
       const slide = activeBannerSlides[idx];
       if (!slide) return;
+
       if (slide.actionType === 'product' && slide.targetValue) {
         const exists = allProducts.some(p => p.id === slide.targetValue);
         if (!exists) {
-          return showToast("This promotional product is currently unavailable", "error");
+          return showToast("Featured item is currently unavailable", "error");
         }
         openSingleProduct(slide.targetValue);
       } else if (slide.actionType === 'tryon') {
         openVirtualTryOn();
       } else {
-        const cat = slide.targetValue || 'All';
-        filterCategory(cat);
-        document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const targetCat = slide.targetValue || 'All';
+        filterCategory(targetCat);
+        const prodSec = document.getElementById('products-section');
+        if (prodSec) prodSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     };
 
@@ -1439,7 +1707,7 @@
       wrap.classList.remove('hidden');
 
       if (type === 'category') {
-        const cats = ['All', 'Georgette', 'Dubai Cherry', 'Cotton', 'Khimar & Niqab'];
+        const cats = ['All', ...getEffectiveCategories()];
         select.innerHTML = cats.map(c => `<option value="${escapeAttr(c)}">${escapeHTML(c)}</option>`).join('');
       } else if (type === 'product') {
         if (allProducts.length === 0) {
@@ -1450,108 +1718,31 @@
       }
     };
 
-    window.addBannerSlide = async () => {
-      const file = document.getElementById('slide-image-file').files[0];
-      let imageUrl = document.getElementById('slide-image-url').value.trim();
-      const tag = document.getElementById('slide-tag').value.trim();
-      const title = document.getElementById('slide-title').value.trim();
-      const actionType = document.getElementById('slide-action-type').value;
-      const targetValue = actionType === 'tryon' ? 'tryon' : document.getElementById('slide-target-value').value;
-
-      if (!file && !imageUrl) {
-        return showToast("Please upload a banner image or paste an image URL!", "error");
-      }
-      if (actionType === 'product' && !targetValue) {
-        return showToast("Please select a product for this banner!", "error");
-      }
-
-      const btn = document.getElementById('add-slide-btn');
-      btn.disabled = true;
-      btn.innerText = file ? "Uploading Banner..." : "Saving Slide...";
-
-      try {
-        if (file) {
-          imageUrl = await uploadToCloudinary(file);
-        }
-
-        const currentSlides = Array.isArray(storeSettings.bannerSlides) ? [...storeSettings.bannerSlides] : [];
-        currentSlides.push({
-          id: 'slide-' + Date.now(),
-          imageUrl,
-          tag,
-          title,
-          actionType,
-          targetValue
-        });
-
-        await setDoc(doc(db, "settings", "store_config"), { bannerSlides: currentSlides }, { merge: true });
-        storeSettings.bannerSlides = currentSlides;
-
-        document.getElementById('slide-image-file').value = '';
-        document.getElementById('slide-image-url').value = '';
-        document.getElementById('slide-tag').value = '';
-        document.getElementById('slide-title').value = '';
-
-        renderPromoSlideshow();
-        renderAdminSlidesList();
-        showToast("Slideshow banner added!", "success");
-      } catch (err) {
-        showToast("Error adding banner: " + err.message, "error");
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Add Slide to Slideshow`;
-        lucide.createIcons();
-      }
-    };
-
-    window.moveBannerSlide = async (idx, delta) => {
-      const slides = Array.isArray(storeSettings.bannerSlides) ? [...storeSettings.bannerSlides] : [];
-      const targetIdx = idx + delta;
-      if (targetIdx < 0 || targetIdx >= slides.length) return;
-      [slides[idx], slides[targetIdx]] = [slides[targetIdx], slides[idx]];
-      await setDoc(doc(db, "settings", "store_config"), { bannerSlides: slides }, { merge: true });
-      storeSettings.bannerSlides = slides;
-      renderPromoSlideshow();
-      renderAdminSlidesList();
-    };
-
-    window.deleteBannerSlide = async (idx) => {
-      const slides = Array.isArray(storeSettings.bannerSlides) ? [...storeSettings.bannerSlides] : [];
-      slides.splice(idx, 1);
-      await setDoc(doc(db, "settings", "store_config"), { bannerSlides: slides }, { merge: true });
-      storeSettings.bannerSlides = slides;
-      renderPromoSlideshow();
-      renderAdminSlidesList();
-      showToast("Banner slide removed");
-    };
-
     function renderAdminSlidesList() {
-      const list = document.getElementById('admin-slides-list');
+      const container = document.getElementById('admin-slides-list');
       const badge = document.getElementById('admin-slide-count-badge');
-      if (!list) return;
+      if (!container) return;
 
       const slides = Array.isArray(storeSettings.bannerSlides) ? storeSettings.bannerSlides : [];
       if (badge) badge.innerText = `${slides.length} Custom Slide${slides.length === 1 ? '' : 's'}`;
 
       if (slides.length === 0) {
-        list.innerHTML = `<p class="text-[11px] text-gray-400 text-center py-3 bg-[#FAFAFA] rounded-xl border border-dashed">No custom slides yet (default slides are showing). Add your banner above!</p>`;
+        container.innerHTML = `<p class="text-[11px] text-gray-400 text-center py-3">No custom banner slides yet. Upload a banner above to replace the default slides.</p>`;
         return;
       }
 
-      list.innerHTML = slides.map((s, idx) => {
-        let targetText = s.targetValue || 'All';
-        if (s.actionType === 'product') {
+      container.innerHTML = slides.map((s, idx) => {
+        let targetText = 'Open AI Virtual Try-On';
+        if (s.actionType === 'category') {
+          targetText = `Category: ${s.targetValue || 'All'}`;
+        } else if (s.actionType === 'product') {
           const prod = allProducts.find(p => p.id === s.targetValue);
-          targetText = prod ? `Product: ${prod.title}` : `Product ID: ${s.targetValue}`;
-        } else if (s.actionType === 'tryon') {
-          targetText = 'AI Virtual Try-On';
-        } else {
-          targetText = `Category: ${s.targetValue}`;
+          targetText = `Product: ${prod ? prod.title : s.targetLabel || s.targetValue}`;
         }
 
         return `
           <div class="flex items-center gap-2.5 bg-[#FAFAFA] p-2 rounded-xl border border-[#EBE3DE]">
-            <img src="${escapeAttr(s.imageUrl)}" onerror="handleBrokenImg(this)" class="w-16 h-10 object-cover rounded-lg shrink-0 bg-black">
+            <img src="${escapeAttr(optimizeCloudinaryUrl(s.imageUrl, 'thumb'))}" loading="lazy" decoding="async" onerror="handleBrokenImg(this)" class="w-16 h-10 object-cover rounded-lg shrink-0 bg-black">
             <div class="flex-1 min-w-0">
               <p class="text-xs font-bold truncate text-[#1A1818]">${escapeHTML(s.title || s.tag || `Banner Slide #${idx + 1}`)}</p>
               <span class="inline-block text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">${escapeHTML(targetText)}</span>
@@ -1565,6 +1756,89 @@
         `;
       }).join('');
     }
+
+    window.addBannerSlide = async () => {
+      const fileInput = document.getElementById('slide-image-file');
+      const urlInput = document.getElementById('slide-image-url');
+      const tag = document.getElementById('slide-tag').value.trim();
+      const title = document.getElementById('slide-title').value.trim();
+      const actionType = document.getElementById('slide-action-type').value;
+      const targetSelect = document.getElementById('slide-target-value');
+      const targetValue = actionType === 'tryon' ? '' : (targetSelect?.value || '');
+      const targetLabel = actionType === 'tryon' ? 'AI Virtual Try-On' : (targetSelect?.selectedOptions?.[0]?.text || targetValue);
+
+      let imageUrl = urlInput.value.trim();
+      const file = fileInput?.files?.[0];
+
+      if (!file && !imageUrl) {
+        return showToast("Please upload a banner image or paste an image URL!", "error");
+      }
+      if (actionType === 'product' && !targetValue) {
+        return showToast("Please select a product for this banner!", "error");
+      }
+
+      const btn = document.getElementById('add-slide-btn');
+      btn.disabled = true;
+      btn.innerText = file ? "Uploading Banner..." : "Adding Slide...";
+
+      try {
+        if (file) {
+          imageUrl = await uploadToCloudinary(file);
+        }
+        const currentSlides = Array.isArray(storeSettings.bannerSlides) ? [...storeSettings.bannerSlides] : [];
+        currentSlides.push({
+          id: 'slide_' + Date.now(),
+          imageUrl,
+          tag,
+          title,
+          actionType,
+          targetValue,
+          targetLabel
+        });
+
+        await setDoc(doc(db, "settings", "store_config"), { bannerSlides: currentSlides }, { merge: true });
+        storeSettings.bannerSlides = currentSlides;
+        cacheStoreLocally();
+
+        if (fileInput) fileInput.value = '';
+        urlInput.value = '';
+        document.getElementById('slide-tag').value = '';
+        document.getElementById('slide-title').value = '';
+
+        renderPromoSlideshow();
+        renderAdminSlidesList();
+        showToast("Banner slide added to slideshow!", "success");
+      } catch (err) {
+        showToast("Slide Error: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Add Slide to Slideshow`;
+        if (window.lucide) lucide.createIcons();
+      }
+    };
+
+    window.moveBannerSlide = async (idx, delta) => {
+      const slides = Array.isArray(storeSettings.bannerSlides) ? [...storeSettings.bannerSlides] : [];
+      const newIdx = idx + delta;
+      if (newIdx < 0 || newIdx >= slides.length) return;
+      [slides[idx], slides[newIdx]] = [slides[newIdx], slides[idx]];
+      await setDoc(doc(db, "settings", "store_config"), { bannerSlides: slides }, { merge: true });
+      storeSettings.bannerSlides = slides;
+      cacheStoreLocally();
+      renderPromoSlideshow();
+      renderAdminSlidesList();
+    };
+
+    window.deleteBannerSlide = async (idx) => {
+      const slides = Array.isArray(storeSettings.bannerSlides) ? [...storeSettings.bannerSlides] : [];
+      slides.splice(idx, 1);
+      await setDoc(doc(db, "settings", "store_config"), { bannerSlides: slides }, { merge: true });
+      storeSettings.bannerSlides = slides;
+      cacheStoreLocally();
+      renderPromoSlideshow();
+      renderAdminSlidesList();
+      showToast("Banner slide removed");
+    };
 
     function startOfferCountdown(endStr) {
       if (countdownInterval) clearInterval(countdownInterval);
@@ -1595,7 +1869,91 @@
       countdownInterval = setInterval(tick, 1000);
     }
 
-    // Fetch all products safely & reconcile cart items
+    window.saveAllStoreSettings = async () => {
+      try {
+        let logoUrl = document.getElementById('set-logo-url').value.trim();
+        const logoFile = document.getElementById('set-logo-file').files[0];
+        if (logoFile) {
+          showToast("Uploading brand logo...");
+          logoUrl = await uploadToCloudinary(logoFile);
+          document.getElementById('set-logo-file').value = '';
+        }
+
+        const dhakaVal = Math.max(0, Number(document.getElementById('set-dhaka-charge').value || 60));
+        const outsideVal = Math.max(0, Number(document.getElementById('set-outside-charge').value || 120));
+
+        const updated = {
+          logoUrl,
+          heroBadge: document.getElementById('set-hero-badge').value.trim() || 'New Modest Collection 2026',
+          heroHeading: document.getElementById('set-hero-heading').value.trim() || 'Elegance & Modesty in Every Fold',
+          heroSubtext: document.getElementById('set-hero-subtext').value.trim(),
+          offerText: document.getElementById('set-offer-text').value.trim(),
+          countdownEnd: document.getElementById('set-countdown-end').value,
+          instagram: document.getElementById('set-insta').value.trim(),
+          tiktok: document.getElementById('set-tiktok').value.trim(),
+          youtubeChannel: document.getElementById('set-yt-channel').value.trim(),
+          facebook: document.getElementById('set-fb').value.trim(),
+          whatsapp: document.getElementById('set-whatsapp').value.trim(),
+          sfApiKey: document.getElementById('set-sf-apikey').value.trim(),
+          sfSecretKey: document.getElementById('set-sf-secret').value.trim(),
+          geminiApiKey: document.getElementById('set-gemini-key').value.trim(),
+          pgwProvider: document.getElementById('set-pgw-provider').value,
+          pgwMode: document.getElementById('set-pgw-mode').value,
+          pgwKey1: document.getElementById('set-pgw-key1').value.trim(),
+          pgwKey2: document.getElementById('set-pgw-key2').value.trim(),
+          dhakaCharge: dhakaVal,
+          outsideCharge: outsideVal
+        };
+
+        await setDoc(doc(db, "settings", "store_config"), updated, { merge: true });
+        storeSettings = { ...storeSettings, ...updated };
+        cacheStoreLocally();
+        applyStoreSettingsToUI();
+        showToast("All Store & API Settings Saved!", "success");
+      } catch (err) {
+        showToast("Save Error: " + err.message, "error");
+      }
+    };
+
+    window.toggleAutoSteadfast = async () => {
+      const val = document.getElementById('auto-steadfast-toggle').checked;
+      await setDoc(doc(db, "settings", "store_config"), { autoSteadfast: val }, { merge: true });
+      storeSettings.autoSteadfast = val;
+      cacheStoreLocally();
+      showToast(val ? "Auto-Steadfast Enabled" : "Auto-Steadfast Paused", "success");
+    };
+
+    window.testSteadfastConnection = async () => {
+      const apiKey = document.getElementById('set-sf-apikey').value.trim() || storeSettings.sfApiKey;
+      const secretKey = document.getElementById('set-sf-secret').value.trim() || storeSettings.sfSecretKey;
+      if (!apiKey || !secretKey) {
+        return showToast("Enter Steadfast Api-Key & Secret-Key first", "error");
+      }
+      showToast("Testing Steadfast API connection...");
+      try {
+        const res = await fetch('/api/steadfast', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'check_status',
+            payload: { consignment_id: '000000' },
+            credentials: { apiKey, secretKey }
+          })
+        });
+        const data = await res.json();
+        if (res.status === 400 && data?.message?.includes('API Key')) {
+          showToast(data.message, "error");
+        } else if (data?.status === 401 || String(data?.message || '').toLowerCase().includes('unauthorized')) {
+          showToast("Invalid Steadfast API Key or Secret Key!", "error");
+        } else {
+          showToast("Steadfast API credentials verified!", "success");
+        }
+      } catch (e) {
+        showToast("Could not reach /api/steadfast endpoint", "error");
+      }
+    };
+
+    // ==================== PRODUCTS & SEARCH ====================
     async function loadProducts() {
       try {
         const snap = await getDocs(collection(db, "products"));
@@ -1682,12 +2040,7 @@
 
     window.filterCategory = (cat) => {
       selectedCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        const isMatch = (btn.dataset.cat || btn.innerText.trim()).toLowerCase() === cat.toLowerCase();
-        btn.className = isMatch
-          ? "cat-btn active shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#3A222C] text-white transition"
-          : "cat-btn shrink-0 px-3.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wider bg-[#F4EFEA] text-[#3A222C] hover:bg-[#EBE2DA] transition";
-      });
+      renderAllCategoryUIs();
       renderProducts();
     };
 
@@ -1696,7 +2049,7 @@
       const container = document.getElementById('product-list');
 
       const filtered = allProducts.filter(p => {
-        const matchCat = selectedCategory === 'All' || p.category === selectedCategory;
+        const matchCat = selectedCategory === 'All' || (p.category || '').toLowerCase() === selectedCategory.toLowerCase();
         const colorsText = toArrayField(p.colors, []).join(' ').toLowerCase();
         const matchSearch = (p.title || '').toLowerCase().includes(search) || colorsText.includes(search);
         return matchCat && matchSearch;
@@ -1707,9 +2060,9 @@
         return;
       }
 
-      container.innerHTML = filtered.map(p => {
+      container.innerHTML = filtered.map((p, index) => {
         const imgs = getProductImages(p);
-        const img = escapeAttr(imgs[0]);
+        const img = escapeAttr(optimizeCloudinaryUrl(imgs[0], 'card'));
         const safeTitle = escapeHTML(p.title);
         const safeId = escapeAttr(p.id);
         const isOut = !!p.outOfStock;
@@ -1720,7 +2073,7 @@
         return `
           <div class="bg-white rounded-2xl border border-[#EBE3DE] overflow-hidden shadow-2xs hover:shadow-md transition flex flex-col justify-between group">
             <div onclick="openSingleProduct('${safeId}')" class="cursor-pointer relative aspect-[4/5] bg-[#F4EFEA] overflow-hidden">
-              <img src="${img}" onerror="handleBrokenImg(this)" alt="${safeTitle}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
+              <img src="${img}" ${index < 4 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="handleBrokenImg(this)" alt="${safeTitle}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500">
               <div class="absolute top-2 left-2 right-2 flex flex-wrap gap-1">
                 ${hasDiscount && discountPct >= 5 ? `<span class="bg-[#2B1720] text-amber-300 text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full shadow-2xs">-${discountPct}%</span>` : ''}
                 ${p.freeDelivery ? `<span class="bg-emerald-600 text-white text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full shadow-2xs">Free Delivery</span>` : ''}
@@ -1745,9 +2098,18 @@
       }).join('');
     };
 
-    // Single Product View with Swipeable Horizontal Image Slider & Click-to-Zoom
-    window.openSingleProduct = (id, pushState = true) => {
-      const p = allProducts.find(item => item.id === id);
+    // ==================== SINGLE PRODUCT & GALLERY ====================
+    window.openSingleProduct = async (id, pushState = true) => {
+      let p = allProducts.find(item => item.id === id);
+      if (!p) {
+        try {
+          const singleSnap = await getDoc(doc(db, "products", id));
+          if (singleSnap.exists()) {
+            p = { id: singleSnap.id, ...singleSnap.data() };
+            allProducts.unshift(p);
+          }
+        } catch (e) {}
+      }
       if (!p) {
         showToast("Product not found", "error");
         navigateHome();
@@ -1764,31 +2126,28 @@
 
       const colors = toArrayField(p.colors, ['Standard']);
       const sizes = toArrayField(p.sizes, ['Free Size']);
+      const shareUrl = `${getSafeBaseUrl()}/?p=${p.id}`;
       const isOut = !!p.outOfStock;
       const stockCount = Number(p.stockCount || 0);
       const maxOrderQty = stockCount > 0 ? stockCount : 20;
       const hasDiscount = Number(p.oldPrice) > Number(p.price);
-      const waNum = (storeSettings.whatsapp || '8801314884277').replace(/\D/g, '');
-      const shareUrl = `${getSafeBaseUrl()}/?p=${p.id}`;
-      const safeTitle = escapeHTML(p.title);
-      const safeCat = escapeHTML(p.category);
-      const safeDesc = escapeHTML(p.description || 'Premium quality soft and breathable modest fashion crafted for everyday comfort and elegance.');
-      const safeId = escapeAttr(p.id);
 
+      const safeId = escapeAttr(p.id);
+      const safeTitle = escapeHTML(p.title);
+      const safeCat = escapeHTML(p.category || 'Collection');
+      const safeDesc = escapeHTML(p.description || 'Crafted from premium soft, breathable modest fabric.');
+      const waNum = String(storeSettings.whatsapp || '8801314884277').replace(/\D/g, '');
+
+      document.getElementById('single-share-top-btn').onclick = () => shareProductLink(shareUrl);
       document.getElementById('single-tryon-top-btn').onclick = () => openVirtualTryOn(p.id);
-      document.getElementById('single-share-top-btn').onclick = () => {
-        navigator.clipboard.writeText(shareUrl);
-        showToast("Product link copied!", "success");
-      };
 
       document.getElementById('single-product-container').innerHTML = `
-        <!-- Left Gallery: Touch-Swipeable Multiple Image Slider + Click to Zoom -->
         <div class="min-w-0 w-full space-y-2.5">
           <div class="w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#F4EFEA] border border-[#EBE3DE] relative group">
             <div id="single-gallery-slider" onscroll="onSingleGalleryScroll()" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar w-full">
               ${currentGalleryImages.map((imgUrl, idx) => `
                 <div onclick="openImageLightbox(${idx})" class="snap-center shrink-0 w-full flex items-center justify-center cursor-zoom-in relative">
-                  <img src="${escapeAttr(imgUrl)}" onerror="handleBrokenImg(this)" class="w-full h-auto max-h-[75vh] object-contain mx-auto select-none" alt="${safeTitle} (${idx + 1})">
+                  <img src="${escapeAttr(optimizeCloudinaryUrl(imgUrl, 'detail'))}" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="handleBrokenImg(this)" class="w-full h-auto max-h-[75vh] object-contain mx-auto select-none" alt="${safeTitle} (${idx + 1})">
                 </div>
               `).join('')}
             </div>
@@ -1821,14 +2180,13 @@
             <div class="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
               ${currentGalleryImages.map((imgUrl, idx) => `
                 <button type="button" onclick="goToSingleSlide(${idx})" class="single-thumb-btn w-14 h-16 rounded-xl overflow-hidden border-2 shrink-0 bg-[#F4EFEA] transition ${idx === 0 ? 'border-[#3A222C]' : 'border-transparent opacity-70'}">
-                  <img src="${escapeAttr(imgUrl)}" onerror="handleBrokenImg(this)" class="w-full h-full object-cover object-top">
+                  <img src="${escapeAttr(optimizeCloudinaryUrl(imgUrl, 'thumb'))}" loading="lazy" decoding="async" onerror="handleBrokenImg(this)" class="w-full h-full object-cover object-top">
                 </button>
               `).join('')}
             </div>
           ` : ''}
         </div>
 
-        <!-- Right Details & Order Controls -->
         <div class="min-w-0 w-full space-y-3 sm:space-y-4 flex flex-col justify-center">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-1.5">
@@ -1846,7 +2204,6 @@
 
           <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">${safeDesc}</p>
 
-          <!-- Color & Size Selectors -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label class="text-[10px] font-bold uppercase text-gray-500 block mb-1">Select Color:</label>
@@ -1873,7 +2230,6 @@
             </div>
           </div>
 
-          <!-- Quantity -->
           <div class="flex items-center gap-3">
             <label class="text-[11px] font-bold text-gray-500 uppercase">Quantity:</label>
             <div class="flex items-center border border-gray-200 rounded-xl overflow-hidden bg-[#FAFAFA]">
@@ -1883,7 +2239,6 @@
             </div>
           </div>
 
-          <!-- Order Buttons -->
           ${isOut ? `
             <div class="bg-rose-50 border border-rose-200 text-rose-700 p-3 rounded-xl text-xs font-bold text-center">
               Currently out of stock. Message us on WhatsApp for restock alerts.
@@ -1909,8 +2264,44 @@
           </div>
         </div>
       `;
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.selectSingleColor = (btn) => {
+      document.querySelectorAll('.color-choice').forEach(b => {
+        b.className = "color-choice px-3 py-1 rounded-lg border text-[11px] font-bold transition bg-[#FAFAFA] text-gray-700 border-gray-200";
+      });
+      btn.className = "color-choice px-3 py-1 rounded-lg border text-[11px] font-bold transition bg-[#3A222C] text-white border-[#3A222C]";
+      document.getElementById('selected-single-color').value = btn.dataset.value;
+    };
+
+    window.selectSingleSize = (btn) => {
+      document.querySelectorAll('.size-choice').forEach(b => {
+        b.className = "size-choice px-3 py-1 rounded-lg border text-[11px] font-bold transition bg-[#FAFAFA] text-gray-700 border-gray-200";
+      });
+      btn.className = "size-choice px-3 py-1 rounded-lg border text-[11px] font-bold transition bg-[#3A222C] text-white border-[#3A222C]";
+      document.getElementById('selected-single-size').value = btn.dataset.value;
+    };
+
+    window.adjustSingleQty = (delta, maxQty = 20) => {
+      const inp = document.getElementById('single-qty');
+      if (!inp) return;
+      const next = Math.max(1, Math.min(maxQty, Number(inp.value || 1) + delta));
+      inp.value = next;
+    };
+
+    window.shareProductLink = async (url) => {
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: currentSingleProduct?.title || 'Tijaratul Khair', url });
+          return;
+        }
+      } catch (e) {}
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("Product link copied!", "success");
+      } catch (e) {}
     };
 
     window.goToSingleSlide = (idx) => {
@@ -1954,7 +2345,7 @@
       });
     }
 
-    // Full-Screen Image Lightbox, Click-to-Zoom & Drag-to-Pan
+    // ==================== FULL-SCREEN LIGHTBOX ZOOM & PAN ====================
     function resetLightboxTransform() {
       lightboxZoomLevel = 1;
       lightboxPanX = 0;
@@ -1983,7 +2374,7 @@
       updateLightboxUI();
       document.getElementById('image-lightbox-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     };
 
     window.closeImageLightbox = () => {
@@ -2096,9 +2487,9 @@
       if (label) label.innerText = lightboxZoomLevel === 2 ? 'Zoom (2x)' : 'Reset (1x)';
     };
 
-    function updateLightboxUI() {
+    window.updateLightboxUI = () => {
       const img = document.getElementById('lightbox-main-img');
-      img.src = currentGalleryImages[currentGalleryIndex];
+      img.src = optimizeCloudinaryUrl(currentGalleryImages[currentGalleryIndex], 'zoom');
       resetLightboxTransform();
       document.getElementById('lightbox-counter').innerText = `${currentGalleryIndex + 1} / ${currentGalleryImages.length}`;
 
@@ -2109,59 +2500,24 @@
       const thumbs = document.getElementById('lightbox-thumbs');
       thumbs.innerHTML = hasMulti ? currentGalleryImages.map((url, idx) => `
         <button type="button" onclick="currentGalleryIndex=${idx}; updateLightboxUI();" class="w-12 h-14 rounded-lg overflow-hidden border-2 shrink-0 ${idx === currentGalleryIndex ? 'border-amber-400 scale-105' : 'border-white/20 opacity-60'}">
-          <img src="${escapeAttr(url)}" onerror="handleBrokenImg(this)" class="w-full h-full object-cover">
+          <img src="${escapeAttr(optimizeCloudinaryUrl(url, 'thumb'))}" loading="lazy" decoding="async" onerror="handleBrokenImg(this)" class="w-full h-full object-cover">
         </button>
       `).join('') : '';
-    }
-
-    window.updateLightboxUI = updateLightboxUI;
-
-    window.selectSingleColor = (btn) => {
-      document.querySelectorAll('.color-choice').forEach(b => {
-        b.className = "color-choice px-3 py-1 rounded-lg border text-[11px] font-bold transition bg-[#FAFAFA] text-gray-700 border-gray-200";
-      });
-      btn.className = "color-choice px-3 py-1 rounded-lg border text-[11px] font-bold transition bg-[#3A222C] text-white border-[#3A222C]";
-      document.getElementById('selected-single-color').value = btn.dataset.value || '';
     };
 
-    window.selectSingleSize = (btn) => {
-      document.querySelectorAll('.size-choice').forEach(b => {
-        b.className = "size-choice px-3 py-1 rounded-lg border text-[11px] font-bold transition bg-[#FAFAFA] text-gray-700 border-gray-200";
-      });
-      btn.className = "size-choice px-3 py-1 rounded-lg border text-[11px] font-bold transition bg-[#3A222C] text-white border-[#3A222C]";
-      document.getElementById('selected-single-size').value = btn.dataset.value || '';
-    };
-
-    window.adjustSingleQty = (delta, maxAllowed = 20) => {
-      const inp = document.getElementById('single-qty');
-      const current = parseInt(inp.value) || 1;
-      if (delta > 0 && current >= maxAllowed) {
-        showToast(`Maximum ${maxAllowed} available in stock`, "error");
-        return;
-      }
-      inp.value = Math.max(1, Math.min(maxAllowed, current + delta));
-    };
-
-    window.navigateHome = (e) => {
-      if (e) e.preventDefault();
-      safePushURL('/');
-      showView('view-store');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    // Gemini AI Helper Function (Uses gemini-3.5-flash-lite with automatic model fallback)
-    async function callGeminiAPI(promptText, imageBase64 = null, mimeType = 'image/jpeg') {
-      const key = storeSettings.geminiKey;
+    // ==================== GEMINI AI & VIRTUAL TRY-ON ====================
+    async function callGeminiAPI(promptText, imageBase64 = null, imageMime = 'image/jpeg') {
+      const key = (storeSettings.geminiApiKey || '').trim();
       if (!key) {
-        return "Gemini AI is ready! Please add your free Google Gemini API Key inside the Admin Panel → Slideshow, Logo & APIs tab to activate live AI answers.";
+        return "Gemini AI is ready! Admin needs to add the Gemini API Key in Admin Panel → Settings.";
       }
       const parts = [{ text: promptText }];
       if (imageBase64) {
-        parts.push({ inlineData: { mimeType, data: imageBase64 } });
+        parts.push({ inlineData: { mimeType: imageMime, data: imageBase64 } });
       }
-      const textModels = ['gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+      const models = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
       let lastError = "Could not get AI response.";
-      for (const model of textModels) {
+      for (const model of models) {
         try {
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
             method: 'POST',
@@ -2179,242 +2535,208 @@
       return lastError;
     }
 
-    window.quickAskProductAI = (question) => {
-      document.getElementById('product-ai-input').value = question;
+    window.quickAskProductAI = (q) => {
+      document.getElementById('product-ai-input').value = q;
       askProductGemini();
     };
 
     window.askProductGemini = async (e) => {
       if (e) e.preventDefault();
-      const input = document.getElementById('product-ai-input');
-      const q = input.value.trim();
-      if (!q || !currentSingleProduct) return;
+      const inp = document.getElementById('product-ai-input');
+      const question = inp.value.trim();
+      if (!question || !currentSingleProduct) return;
 
-      const replyBox = document.getElementById('product-ai-reply');
       const btn = document.getElementById('product-ai-btn');
-      replyBox.classList.remove('hidden');
-      replyBox.innerHTML = `<span class="text-gray-400 italic">Thinking...</span>`;
+      const replyBox = document.getElementById('product-ai-reply');
       btn.disabled = true;
+      btn.innerText = "...";
+      replyBox.classList.remove('hidden');
+      replyBox.innerText = "Thinking...";
 
       const p = currentSingleProduct;
-      const colorsStr = toArrayField(p.colors, ['Standard']).join(', ');
-      const sizesStr = toArrayField(p.sizes, ['Free Size']).join(', ');
-      const context = `You are the helpful fashion advisor for Tijaratul Khair (Bangladesh modest fashion store). Customer is viewing "${p.title}" (Category: ${p.category}, Price: ৳${p.price}, Colors: ${colorsStr}, Sizes: ${sizesStr}, Description: ${p.description || 'Premium modest wear'}, Free Delivery: ${p.freeDelivery ? 'Yes' : 'No'}). Delivery charge is ৳${storeSettings.dhakaCharge ?? 60} inside Dhaka, ৳${storeSettings.outsideCharge ?? 120} outside Dhaka. Answer concisely in the same language (Bangla/Banglish/English) the customer used. Question: ${q}`;
+      const context = `You are a helpful modest fashion assistant for Tijaratul Khair in Bangladesh. Product: "${p.title}", Category: ${p.category}, Price: ৳${p.price}, Colors: ${toArrayField(p.colors, ['Standard']).join(', ')}, Sizes: ${toArrayField(p.sizes, ['Free Size']).join(', ')}, Description: ${p.description || 'Premium modest fabric'}. Delivery: Inside Dhaka ৳${storeSettings.dhakaCharge || 60}, Outside Dhaka ৳${storeSettings.outsideCharge || 120}. Reply concisely in Bangla/Banglish/English matching the customer's language. Question: ${question}`;
 
-      try {
-        const answer = await callGeminiAPI(context);
-        replyBox.innerText = answer;
-      } catch (err) {
-        replyBox.innerText = "Error connecting to Gemini AI.";
-      } finally {
-        btn.disabled = false;
-      }
+      const ans = await callGeminiAPI(context);
+      replyBox.innerText = ans;
+      inp.value = '';
+      btn.disabled = false;
+      btn.innerText = "Ask";
     };
 
-    function compressImageFile(file, maxDimension = 1024, quality = 0.85) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error("Failed to read photo"));
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = () => reject(new Error("Invalid image format"));
-          img.onload = () => {
-            let { width, height } = img;
-            if (width > maxDimension || height > maxDimension) {
-              if (width > height) {
-                height = Math.round((height * maxDimension) / width);
-                width = maxDimension;
-              } else {
-                width = Math.round((width * maxDimension) / height);
-                height = maxDimension;
-              }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            const dataUrl = canvas.toDataURL('image/jpeg', quality);
-            resolve({
-              dataUrl,
-              base64: dataUrl.split(',')[1],
-              mimeType: 'image/jpeg'
-            });
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    // AI Virtual Try-On Studio
-    window.openVirtualTryOn = (productId = null) => {
+    window.openVirtualTryOn = (preselectId = null) => {
       showView('view-tryon');
       const select = document.getElementById('tryon-product-select');
       if (allProducts.length === 0) {
         select.innerHTML = `<option value="">No products available yet</option>`;
-        document.getElementById('tryon-color-pills').innerHTML = '';
         return;
       }
       select.innerHTML = allProducts.map(p => `<option value="${escapeAttr(p.id)}">${escapeHTML(p.title)} (৳${p.price})</option>`).join('');
-      if (productId && allProducts.some(p => p.id === productId)) select.value = productId;
+      if (preselectId && allProducts.some(p => p.id === preselectId)) {
+        select.value = preselectId;
+      } else if (currentSingleProduct) {
+        select.value = currentSingleProduct.id;
+      }
       onTryonProductChange();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     window.onTryonProductChange = () => {
-      const id = document.getElementById('tryon-product-select').value;
-      const p = allProducts.find(item => item.id === id);
-      const pillBox = document.getElementById('tryon-color-pills');
-      if (!p) return;
-      const colors = toArrayField(p.colors, ['Black', 'Maroon', 'Nude']);
-      document.getElementById('tryon-selected-color').value = colors[0];
-      pillBox.innerHTML = colors.map((c, idx) => `
-        <button type="button" data-value="${escapeAttr(c)}" onclick="selectTryonColor(this)" class="tryon-col-btn px-3 py-1 rounded-lg border text-xs font-bold ${idx === 0 ? 'bg-[#3A222C] text-white border-[#3A222C]' : 'bg-[#FAFAFA] text-gray-700'}">
+      const pid = document.getElementById('tryon-product-select').value;
+      const p = allProducts.find(item => item.id === pid);
+      const colors = toArrayField(p?.colors, ['Black', 'Maroon', 'Nude']);
+      const pills = document.getElementById('tryon-color-pills');
+      pills.innerHTML = colors.map((c, i) => `
+        <button type="button" data-val="${escapeAttr(c)}" onclick="selectTryonColor(this)" class="tryon-col-btn px-3 py-1 rounded-lg border text-xs font-bold ${i === 0 ? 'bg-[#3A222C] text-white border-[#3A222C]' : 'bg-[#FAFAFA] text-gray-700'}">
           ${escapeHTML(c)}
         </button>
       `).join('');
+      document.getElementById('tryon-selected-color').value = colors[0];
     };
 
     window.selectTryonColor = (btn) => {
-      document.querySelectorAll('.tryon-col-btn').forEach(b => b.className = "tryon-col-btn px-3 py-1 rounded-lg border text-xs font-bold bg-[#FAFAFA] text-gray-700");
+      document.querySelectorAll('.tryon-col-btn').forEach(b => {
+        b.className = "tryon-col-btn px-3 py-1 rounded-lg border text-xs font-bold bg-[#FAFAFA] text-gray-700";
+      });
       btn.className = "tryon-col-btn px-3 py-1 rounded-lg border text-xs font-bold bg-[#3A222C] text-white border-[#3A222C]";
-      document.getElementById('tryon-selected-color').value = btn.dataset.value || '';
+      document.getElementById('tryon-selected-color').value = btn.dataset.val;
     };
 
-    window.previewTryonUserPhoto = async (e) => {
-      const file = e.target.files[0];
+    window.previewTryonUserPhoto = (e) => {
+      const file = e.target.files?.[0];
       if (!file) return;
-      try {
-        const compressed = await compressImageFile(file, 1024, 0.85);
-        tryonUserPhotoBase64 = compressed.base64;
-        tryonUserPhotoMime = compressed.mimeType;
-        document.getElementById('tryon-user-preview-img').src = compressed.dataUrl;
-        document.getElementById('tryon-user-preview-box').classList.remove('hidden');
-      } catch (err) {
-        showToast(err.message, "error");
-      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 900;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          tryonUserPhotoBase64 = dataUrl.split(',')[1];
+          tryonUserPhotoMime = 'image/jpeg';
+          document.getElementById('tryon-user-preview-img').src = dataUrl;
+          document.getElementById('tryon-user-preview-box').classList.remove('hidden');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
     };
 
     window.runVirtualTryOn = async () => {
-      const prodId = document.getElementById('tryon-product-select').value;
-      const color = document.getElementById('tryon-selected-color').value;
-      const p = allProducts.find(item => item.id === prodId);
+      const pid = document.getElementById('tryon-product-select').value;
+      const p = allProducts.find(item => item.id === pid);
+      const color = document.getElementById('tryon-selected-color').value || 'Black';
+
       if (!p) return showToast("Please select a product first", "error");
-      if (!tryonUserPhotoBase64) return showToast("Please upload your photo first", "error");
+      if (!tryonUserPhotoBase64) return showToast("Please upload your photo first!", "error");
+
+      const key = (storeSettings.geminiApiKey || '').trim();
+      if (!key) return showToast("Admin must set Gemini API Key first!", "error");
 
       const btn = document.getElementById('generate-tryon-btn');
       const badge = document.getElementById('tryon-status-badge');
       const resultArea = document.getElementById('tryon-result-area');
       btn.disabled = true;
-      badge.innerText = "AI Processing...";
-      resultArea.innerHTML = `<div class="w-8 h-8 border-4 border-[#3A222C] border-t-transparent rounded-full animate-spin mb-2"></div><p class="text-xs font-bold text-[#3A222C]">Styling ${escapeHTML(color)} ${escapeHTML(p.title)} on your photo...</p>`;
+      btn.innerText = "AI Fitting in Progress...";
+      badge.innerText = "Generating...";
+      resultArea.innerHTML = `<div class="w-9 h-9 border-4 border-pink-600 border-t-transparent rounded-full animate-spin"></div><p class="text-xs font-bold text-gray-500 mt-3">Draping ${escapeHTML(color)} ${escapeHTML(p.title)}...</p>`;
 
       try {
+        const prompt = `Edit this person's photo so they are gracefully wearing a modest ${color} colored "${p.title}" (${p.category}). Preserve the person's exact face, skin tone, pose, and background while realistically draping the ${color} modest hijab/outfit with natural fabric folds and lighting.`;
+        const imgModels = ['gemini-3.1-flash-image', 'gemini-3.1-flash-lite-image'];
         let generatedImgUrl = null;
-        if (storeSettings.geminiKey) {
-          const imageModels = ['gemini-3.1-flash-image-preview', 'gemini-2.5-flash-image', 'gemini-3-pro-image-preview', 'gemini-2.0-flash-exp-image-generation'];
-          for (const modelName of imageModels) {
-            if (generatedImgUrl) break;
-            try {
-              const imgRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(storeSettings.geminiKey)}`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  contents: [{
-                    parts: [
-                      { text: `Dress the person in this photo in a modest ${color} ${p.title} (${p.category}) from Tijaratul Khair while preserving their exact face, pose, and background naturally.` },
-                      { inlineData: { mimeType: tryonUserPhotoMime, data: tryonUserPhotoBase64 } }
-                    ]
-                  }],
-                  generationConfig: { responseModalities: ["TEXT", "IMAGE"] }
-                })
-              });
-              const imgData = await imgRes.json();
-              const imgPart = imgData?.candidates?.[0]?.content?.parts?.find(pt => pt.inlineData);
-              if (imgPart?.inlineData?.data) {
-                generatedImgUrl = `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
-              }
-            } catch (e) {}
-          }
+
+        for (const modelName of imgModels) {
+          try {
+            const imgRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(key)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{
+                  parts: [
+                    { text: prompt },
+                    { inlineData: { mimeType: tryonUserPhotoMime, data: tryonUserPhotoBase64 } }
+                  ]
+                }],
+                generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
+              })
+            });
+            const imgData = await imgRes.json();
+            const inlinePart = imgData?.candidates?.[0]?.content?.parts?.find(pt => pt.inlineData);
+            if (inlinePart?.inlineData?.data) {
+              generatedImgUrl = `data:${inlinePart.inlineData.mimeType || 'image/png'};base64,${inlinePart.inlineData.data}`;
+              break;
+            }
+          } catch (e) {}
         }
-
-        const aiAdvice = await callGeminiAPI(
-          `Give a 2-sentence encouraging modest fashion styling review for wearing "${p.title}" in "${color}" color based on this customer's photo.`,
-          tryonUserPhotoBase64,
-          tryonUserPhotoMime
-        );
-
-        const prodImg = escapeAttr(getProductImages(p)[0]);
-        const userImgSrc = document.getElementById('tryon-user-preview-img').src;
 
         if (generatedImgUrl) {
-          resultArea.innerHTML = `
-            <img src="${generatedImgUrl}" class="max-h-80 rounded-xl object-contain shadow-md mb-2">
-            <p class="text-xs text-gray-700 leading-relaxed">${escapeHTML(aiAdvice)}</p>
-          `;
+          resultArea.innerHTML = `<img src="${generatedImgUrl}" class="max-h-[340px] w-auto rounded-xl shadow-md object-contain" alt="Virtual Try-On Result">`;
+          badge.innerText = "Completed ✓";
+          document.getElementById('tryon-order-btn').classList.remove('hidden');
         } else {
-          resultArea.innerHTML = `
-            <div class="grid grid-cols-2 gap-2 w-full mb-2">
-              <div class="relative rounded-xl overflow-hidden aspect-[3/4] border">
-                <img src="${userImgSrc}" class="w-full h-full object-cover">
-                <span class="absolute bottom-1 left-1 bg-black/70 text-white text-[9px] px-2 py-0.5 rounded">Your Photo</span>
-              </div>
-              <div class="relative rounded-xl overflow-hidden aspect-[3/4] border">
-                <img src="${prodImg}" onerror="handleBrokenImg(this)" class="w-full h-full object-cover">
-                <span class="absolute bottom-1 left-1 bg-[#3A222C] text-white text-[9px] px-2 py-0.5 rounded">${escapeHTML(color)}</span>
-              </div>
-            </div>
-            <p class="text-xs text-gray-700 leading-relaxed bg-white p-2.5 rounded-xl border">${escapeHTML(aiAdvice)}</p>
-          `;
+          const advice = await callGeminiAPI(`The customer uploaded their photo and wants to try "${p.title}" in "${color}" color. Give an encouraging, personalized styling preview in Bangla & English explaining how this ${color} shade will look on them and how to drape it neatly.`, tryonUserPhotoBase64, tryonUserPhotoMime);
+          resultArea.innerHTML = `<div class="text-left space-y-2 w-full"><span class="inline-block bg-pink-100 text-pink-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full">AI Stylist Preview: ${escapeHTML(color)}</span><p class="text-xs text-gray-700 leading-relaxed whitespace-pre-line">${escapeHTML(advice)}</p></div>`;
+          badge.innerText = "Styled ✓";
+          document.getElementById('tryon-order-btn').classList.remove('hidden');
         }
-
-        badge.innerText = "Completed";
-        document.getElementById('tryon-order-btn').classList.remove('hidden');
       } catch (err) {
+        resultArea.innerHTML = `<p class="text-xs text-rose-600 font-bold">Error: ${escapeHTML(err.message)}</p>`;
         badge.innerText = "Error";
-        resultArea.innerHTML = `<p class="text-xs text-rose-600 font-bold">Could not generate preview: ${escapeHTML(err.message)}</p>`;
       } finally {
         btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i> Generate Virtual Try-On`;
+        if (window.lucide) lucide.createIcons();
       }
     };
 
     window.orderFromTryOn = () => {
-      const prodId = document.getElementById('tryon-product-select').value;
-      const color = document.getElementById('tryon-selected-color').value;
-      const p = allProducts.find(item => item.id === prodId);
+      const pid = document.getElementById('tryon-product-select').value;
+      const color = document.getElementById('tryon-selected-color').value || 'Standard';
+      const p = allProducts.find(item => item.id === pid);
       if (!p) return;
-      if (p.outOfStock) return showToast("This item is currently out of stock", "error");
-      const img = getProductImages(p)[0];
+      if (p.outOfStock) return showToast("Sorry, this item is currently out of stock", "error");
+      const imgs = getProductImages(p);
       const size = toArrayField(p.sizes, ['Free Size'])[0];
       const existing = cart.find(i => i.id === p.id && i.color === color && i.size === size);
       if (existing) existing.qty += 1;
-      else cart.push({ id: p.id, title: p.title, price: Number(p.price), imageUrl: img, color, size, qty: 1, freeDelivery: !!p.freeDelivery });
+      else cart.push({ id: p.id, title: p.title, price: Number(p.price), imageUrl: imgs[0], color, size, freeDelivery: !!p.freeDelivery, qty: 1 });
       saveCart();
       toggleCartModal(true);
     };
 
-    // Cart & Checkout Functions
+    // ==================== CART & CHECKOUT ====================
     window.addToCart = (id, openCheckoutNow) => {
       const p = allProducts.find(item => item.id === id);
       if (!p) return;
-      if (p.outOfStock) return showToast("Sorry, this product is out of stock", "error");
+      if (p.outOfStock) return showToast("This item is currently out of stock", "error");
 
       const color = document.getElementById('selected-single-color')?.value || toArrayField(p.colors, ['Standard'])[0];
       const size = document.getElementById('selected-single-size')?.value || toArrayField(p.sizes, ['Free Size'])[0];
-      const qty = Math.max(1, parseInt(document.getElementById('single-qty')?.value || '1'));
-      const img = getProductImages(p)[0];
+      const qty = Math.max(1, parseInt(document.getElementById('single-qty')?.value || '1', 10));
       const maxStock = Number(p.stockCount) > 0 ? Number(p.stockCount) : 20;
+      const imgs = getProductImages(p);
 
-      const existing = cart.find(i => i.id === id && i.color === color && i.size === size);
+      const existing = cart.find(item => item.id === id && item.color === color && item.size === size);
       const currentInCart = existing ? existing.qty : 0;
-
       if (currentInCart + qty > maxStock) {
         return showToast(`Only ${maxStock} item(s) available in stock`, "error");
       }
 
       if (existing) existing.qty += qty;
-      else cart.push({ id: p.id, title: p.title, price: Number(p.price), imageUrl: img, color, size, qty, freeDelivery: !!p.freeDelivery });
+      else cart.push({ id: p.id, title: p.title, price: Number(p.price), imageUrl: imgs[0], color, size, freeDelivery: !!p.freeDelivery, qty });
 
       saveCart();
       if (openCheckoutNow) toggleCartModal(true);
@@ -2427,21 +2749,17 @@
     }
 
     function updateCartUI() {
-      const totalItems = cart.reduce((sum, i) => sum + (Number(i.qty) || 1), 0);
+      const totalItems = cart.reduce((sum, i) => sum + Number(i.qty || 1), 0);
       ['cart-badge', 'mobile-cart-badge'].forEach(id => {
-        const b = document.getElementById(id);
-        if (!b) return;
-        if (totalItems > 0) {
-          b.innerText = totalItems;
-          b.classList.remove('hidden');
-        } else {
-          b.classList.add('hidden');
-        }
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerText = totalItems;
+        el.classList.toggle('hidden', totalItems === 0);
       });
 
       const container = document.getElementById('cart-items-container');
       if (cart.length === 0) {
-        container.innerHTML = `<p class="text-xs text-gray-400 text-center py-6 font-bold uppercase">Your bag is empty</p>`;
+        container.innerHTML = `<p class="text-xs text-gray-400 text-center py-8 font-bold uppercase">Your bag is empty.</p>`;
         document.getElementById('checkout-form-box').classList.add('hidden');
         return;
       }
@@ -2449,7 +2767,7 @@
       document.getElementById('checkout-form-box').classList.remove('hidden');
       container.innerHTML = cart.map((item, idx) => `
         <div class="flex items-center justify-between gap-2.5 bg-[#F8F6F4] p-2.5 rounded-xl border border-[#EBE3DE]">
-          <img src="${escapeAttr(item.imageUrl)}" onerror="handleBrokenImg(this)" class="w-11 h-14 object-cover rounded-lg shrink-0">
+          <img src="${escapeAttr(optimizeCloudinaryUrl(item.imageUrl, 'thumb'))}" loading="lazy" decoding="async" onerror="handleBrokenImg(this)" class="w-11 h-14 object-cover rounded-lg shrink-0">
           <div class="flex-1 min-w-0">
             <h4 class="text-xs font-bold truncate">${escapeHTML(item.title)}</h4>
             <p class="text-[10px] text-gray-500">${escapeHTML(item.color)} • ${escapeHTML(item.size)} • ৳${item.price}</p>
@@ -2801,7 +3119,7 @@
         openTrackView(order.invoice);
       };
       document.getElementById('order-receipt-modal').classList.remove('hidden');
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     async function sendParcelToSteadfast(payload) {
@@ -2821,7 +3139,7 @@
       }
     }
 
-    // Real-Time 5-Step Parcel Tracking
+    // ==================== PARCEL TRACKING & CHATBOT ====================
     window.openTrackView = (prefillId = '', pushState = true) => {
       showView('view-track');
       if (prefillId) {
@@ -2901,7 +3219,6 @@
       }).join('');
     }
 
-    // Floating Gemini Chatbot
     window.toggleChatbot = (force) => {
       const win = document.getElementById('chatbot-window');
       if (typeof force === 'boolean') win.classList.toggle('hidden', !force);
@@ -2937,7 +3254,7 @@
       box.scrollTop = box.scrollHeight;
     };
 
-    // Profile View
+    // ==================== USER PROFILE ====================
     window.openProfileView = async () => {
       if (!currentUser) return loginWithGoogle();
       showView('view-profile');
@@ -2988,67 +3305,79 @@
     window.openAdminView = () => {
       showView('view-admin');
       loadAdminOrders();
+      renderAllCategoryUIs();
       renderAdminProducts();
       updateAdminSlideTargetOptions();
       renderAdminSlidesList();
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     };
 
     window.exitAdminMode = () => {
       navigateHome();
+      showToast("Exited Admin Mode");
     };
 
     window.switchAdminTab = (tab) => {
-      ['orders', 'products', 'settings'].forEach(t => {
-        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
-        document.getElementById(`tab-btn-${t}`).className = t === tab
-          ? "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-[#3A222C] text-white"
-          : "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]";
-      });
+      document.getElementById('admin-tab-orders').classList.toggle('hidden', tab !== 'orders');
+      document.getElementById('admin-tab-products').classList.toggle('hidden', tab !== 'products');
+      document.getElementById('admin-tab-settings').classList.toggle('hidden', tab !== 'settings');
+
+      document.getElementById('tab-btn-orders').className = tab === 'orders' ? "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-[#3A222C] text-white" : "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]";
+      document.getElementById('tab-btn-products').className = tab === 'products' ? "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-[#3A222C] text-white" : "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]";
+      document.getElementById('tab-btn-settings').className = tab === 'settings' ? "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-[#3A222C] text-white" : "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]";
+
       if (tab === 'settings') {
+        renderAdminCategoriesList();
         updateAdminSlideTargetOptions();
         renderAdminSlidesList();
       }
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     };
 
-    window.toggleAutoSteadfast = async () => {
-      const val = document.getElementById('auto-steadfast-toggle').checked;
-      storeSettings.autoSteadfast = val;
-      await setDoc(doc(db, "settings", "store_config"), { autoSteadfast: val }, { merge: true });
-      showToast(val ? "Auto-Steadfast Enabled" : "Auto-Steadfast Disabled", "success");
-    };
-
-    window.testSteadfastConnection = async () => {
-      const apiKey = document.getElementById('set-sf-apikey').value.trim() || storeSettings.sfApiKey;
-      const secretKey = document.getElementById('set-sf-secret').value.trim() || storeSettings.sfSecretKey;
-      showToast("Testing Steadfast API...");
-      try {
-        const res = await fetch('/api/steadfast', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'check_status',
-            payload: { consignment_id: '0' },
-            credentials: { apiKey, secretKey }
-          })
-        });
-        const data = await res.json();
-        if (res.status === 400 && data?.message?.includes('সেট করা নেই')) {
-          showToast("Please enter Api-Key & Secret-Key first", "error");
-        } else if (data?.status === 401 || String(data?.message || '').toLowerCase().includes('unauthenticated')) {
-          showToast("Invalid Steadfast Api-Key or Secret-Key!", "error");
-        } else {
-          showToast("Steadfast API Connected Successfully!", "success");
+    function prepareFastHighQualityUpload(file) {
+      return new Promise((resolve) => {
+        if (!file || !file.type.startsWith('image/') || file.size <= 1.5 * 1024 * 1024) {
+          return resolve(file);
         }
-      } catch (e) {
-        showToast("Could not reach /api/steadfast endpoint", "error");
-      }
-    };
+        const reader = new FileReader();
+        reader.onerror = () => resolve(file);
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => resolve(file);
+          img.onload = () => {
+            const maxDim = 2400;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+            canvas.toBlob((blob) => {
+              if (blob && blob.size < file.size) {
+                resolve(new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' }));
+              } else {
+                resolve(file);
+              }
+            }, 'image/jpeg', 0.92);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
 
     async function uploadToCloudinary(file) {
+      const optimizedFile = await prepareFastHighQualityUpload(file);
       const fd = new FormData();
-      fd.append('file', file);
+      fd.append('file', optimizedFile);
       fd.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
       const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, { method: 'POST', body: fd });
       const data = await res.json();
@@ -3056,50 +3385,9 @@
       return data.secure_url;
     }
 
-    window.saveAllStoreSettings = async () => {
-      try {
-        const logoFile = document.getElementById('set-logo-file').files[0];
-        let logoUrl = document.getElementById('set-logo-url').value.trim();
-        if (logoFile) {
-          showToast("Uploading logo...");
-          logoUrl = await uploadToCloudinary(logoFile);
-        }
-
-        const updated = {
-          logoUrl: logoUrl || storeSettings.logoUrl,
-          heroBadge: document.getElementById('set-hero-badge').value.trim() || 'New Modest Collection 2026',
-          heroHeading: document.getElementById('set-hero-heading').value.trim() || 'Elegance & Modesty in Every Fold',
-          heroSubtext: document.getElementById('set-hero-subtext').value.trim(),
-          instaUrl: document.getElementById('set-insta').value.trim(),
-          tiktokUrl: document.getElementById('set-tiktok').value.trim(),
-          ytChannelUrl: document.getElementById('set-yt-channel').value.trim(),
-          fbUrl: document.getElementById('set-fb').value.trim(),
-          whatsapp: document.getElementById('set-whatsapp').value.trim(),
-          offerText: document.getElementById('set-offer-text').value.trim(),
-          countdownEnd: document.getElementById('set-countdown-end').value,
-          sfApiKey: document.getElementById('set-sf-apikey').value.trim(),
-          sfSecretKey: document.getElementById('set-sf-secret').value.trim(),
-          geminiKey: document.getElementById('set-gemini-key').value.trim(),
-          pgwProvider: document.getElementById('set-pgw-provider').value,
-          pgwMode: document.getElementById('set-pgw-mode').value,
-          pgwKey1: document.getElementById('set-pgw-key1').value.trim(),
-          pgwKey2: document.getElementById('set-pgw-key2').value.trim(),
-          dhakaCharge: Math.max(0, Number(document.getElementById('set-dhaka-charge').value ?? 60)),
-          outsideCharge: Math.max(0, Number(document.getElementById('set-outside-charge').value ?? 120))
-        };
-
-        await setDoc(doc(db, "settings", "store_config"), updated, { merge: true });
-        storeSettings = { ...storeSettings, ...updated };
-        applyStoreSettingsToUI();
-        showToast("All Store & API Settings Saved!", "success");
-      } catch (err) {
-        showToast("Error saving settings: " + err.message, "error");
-      }
-    };
-
-    // Admin Multiple Images Queue & Preview Manager
     window.handleAdminImageFiles = (e) => {
       const files = Array.from(e.target.files || []);
+      if (!files.length) return;
       files.forEach(file => {
         adminPendingFiles.push({
           file,
@@ -3107,6 +3395,15 @@
         });
       });
       e.target.value = '';
+      renderAdminImagePreviews();
+      showToast(`${files.length} photo(s) added to queue`, "success");
+    };
+
+    window.removeAdminExistingUrl = (idx) => {
+      const urlInput = document.getElementById('prod-image-urls');
+      const urls = urlInput.value.split(',').map(s => s.trim()).filter(Boolean);
+      urls.splice(idx, 1);
+      urlInput.value = urls.join(', ');
       renderAdminImagePreviews();
     };
 
@@ -3116,21 +3413,19 @@
       renderAdminImagePreviews();
     };
 
-    window.removeAdminExistingUrl = (idx) => {
-      const urls = document.getElementById('prod-image-urls').value.split(',').map(s => s.trim()).filter(Boolean);
-      urls.splice(idx, 1);
-      document.getElementById('prod-image-urls').value = urls.join(', ');
-      renderAdminImagePreviews();
-    };
-
     window.renderAdminImagePreviews = () => {
-      const box = document.getElementById('admin-prod-img-previews');
+      const box = document.getElementById('admin-img-preview-box');
       if (!box) return;
-      const existingUrls = (document.getElementById('prod-image-urls')?.value || '').split(',').map(s => s.trim()).filter(Boolean);
+      const existingUrls = document.getElementById('prod-image-urls').value.split(',').map(s => s.trim()).filter(Boolean);
+
+      if (existingUrls.length === 0 && adminPendingFiles.length === 0) {
+        box.innerHTML = `<span class="text-[10px] text-gray-400 italic py-1">No photos selected yet</span>`;
+        return;
+      }
 
       const urlCards = existingUrls.map((url, idx) => `
         <div class="relative w-14 h-16 rounded-lg overflow-hidden border border-gray-300 shrink-0 bg-white">
-          <img src="${escapeAttr(url)}" onerror="handleBrokenImg(this)" class="w-full h-full object-cover">
+          <img src="${escapeAttr(optimizeCloudinaryUrl(url, 'thumb'))}" onerror="handleBrokenImg(this)" class="w-full h-full object-cover">
           ${idx === 0 && adminPendingFiles.length === 0 ? `<span class="absolute bottom-0 inset-x-0 bg-black/70 text-white text-[8px] text-center font-bold">Cover</span>` : ''}
           <button type="button" onclick="removeAdminExistingUrl(${idx})" class="absolute top-0.5 right-0.5 bg-rose-600 text-white w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center">✕</button>
         </div>
@@ -3147,7 +3442,6 @@
       box.innerHTML = [...urlCards, ...fileCards].join('');
     };
 
-    // Admin Product CRUD
     window.saveProductForm = async () => {
       const editId = document.getElementById('edit-prod-id').value;
       const title = document.getElementById('prod-title').value.trim();
@@ -3211,6 +3505,7 @@
 
         resetProductForm();
         await loadProducts();
+        cacheStoreLocally();
         renderAdminProducts();
         updateAdminSlideTargetOptions();
       } catch (err) {
@@ -3235,7 +3530,12 @@
       document.getElementById('prod-title').value = p.title || '';
       document.getElementById('prod-price').value = p.price || '';
       document.getElementById('prod-old-price').value = p.oldPrice || '';
-      document.getElementById('prod-cat').value = p.category || 'Georgette';
+      renderAllCategoryUIs();
+      const prodCatSel = document.getElementById('prod-cat');
+      if (p.category && !Array.from(prodCatSel.options).some(o => o.value === p.category)) {
+        prodCatSel.innerHTML += `<option value="${escapeAttr(p.category)}">${escapeHTML(p.category)}</option>`;
+      }
+      prodCatSel.value = p.category || getEffectiveCategories()[0] || 'Georgette';
       document.getElementById('prod-colors').value = toArrayField(p.colors, []).join(', ');
       document.getElementById('prod-sizes').value = toArrayField(p.sizes, []).join(', ');
       document.getElementById('prod-desc').value = p.description || '';
@@ -3245,7 +3545,7 @@
       document.getElementById('prod-stock-count').value = p.stockCount || '';
       document.getElementById('prod-image-urls').value = getProductImages(p).filter(u => u !== FALLBACK_IMG_SVG).join(', ');
       renderAdminImagePreviews();
-      document.getElementById('prod-form-heading').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     window.resetProductForm = () => {
@@ -3258,7 +3558,6 @@
       ['prod-title', 'prod-price', 'prod-old-price', 'prod-colors', 'prod-sizes', 'prod-desc', 'prod-stock-count', 'prod-image-urls'].forEach(id => {
         document.getElementById(id).value = '';
       });
-      document.getElementById('prod-image-files').value = '';
       ['prod-limited-stock', 'prod-free-delivery', 'prod-out-of-stock'].forEach(id => {
         document.getElementById(id).checked = false;
       });
@@ -3269,14 +3568,14 @@
       const container = document.getElementById('admin-products-list');
       container.innerHTML = allProducts.map(p => {
         const imgs = getProductImages(p);
-        const img = escapeAttr(imgs[0]);
+        const img = escapeAttr(optimizeCloudinaryUrl(imgs[0], 'thumb'));
         const adLink = `${getSafeBaseUrl()}/?p=${encodeURIComponent(p.id)}`;
         const safeId = escapeAttr(p.id);
         const isArmed = deleteConfirmArmedId === p.id;
         return `
           <div class="bg-white p-3 rounded-2xl border border-[#EBE3DE] flex gap-3 items-center">
             <div class="relative w-14 h-16 rounded-xl overflow-hidden shrink-0">
-              <img src="${img}" onerror="handleBrokenImg(this)" class="w-full h-full object-cover">
+              <img src="${img}" loading="lazy" decoding="async" onerror="handleBrokenImg(this)" class="w-full h-full object-cover">
               ${imgs.length > 1 ? `<span class="absolute bottom-0 inset-x-0 bg-black/70 text-white text-[8px] text-center font-bold">${imgs.length} pics</span>` : ''}
             </div>
             <div class="flex-1 min-w-0 space-y-1">
@@ -3312,11 +3611,12 @@
       await deleteDoc(doc(db, "products", id));
       showToast("Product deleted");
       await loadProducts();
+      cacheStoreLocally();
       renderAdminProducts();
       updateAdminSlideTargetOptions();
     };
 
-    // Admin Orders Management
+    // ==================== ADMIN ORDERS MANAGEMENT ====================
     async function loadAdminOrders() {
       const snap = await getDocs(collection(db, "orders"));
       allAdminOrders = snap.docs
@@ -3482,6 +3782,7 @@
       printArea.classList.add('hidden');
     };
 
+    renderAdminImagePreviews();
     init();
   </script>
 </body>
