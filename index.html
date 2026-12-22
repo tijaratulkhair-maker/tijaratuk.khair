@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1703866664734376');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1703866664734376');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="theme-color" content="#2B1720" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -563,7 +563,7 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
           <!-- Brand Logo, Hero Text & Socials -->
           <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] space-y-3">
             <h3 class="font-bold text-sm font-serif-brand text-[#3A222C]">Brand Logo, Hero Text & Socials</h3>
-            
+
             <div class="bg-[#F8F6F4] p-3 rounded-xl space-y-2">
               <label class="text-[10px] font-bold uppercase text-gray-600 block">Upload Brand Logo</label>
               <input type="file" id="set-logo-file" accept="image/*" class="w-full text-xs border rounded-lg p-1.5 bg-white">
@@ -618,10 +618,14 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
           <div class="bg-amber-50/70 border border-amber-200 p-3 rounded-xl space-y-2">
             <div class="flex items-center justify-between gap-2">
               <p class="text-[11px] font-extrabold text-amber-900 uppercase">1. Steadfast Courier API</p>
-              <button type="button" onclick="testSteadfastConnection()" class="bg-amber-900 text-white px-2.5 py-1 rounded-lg text-[10px] font-bold">Test API</button>
+              <button type="button" id="test-sf-btn" onclick="testSteadfastConnection()" class="bg-amber-900 hover:bg-amber-950 text-white px-2.5 py-1 rounded-lg text-[10px] font-bold transition">Test API</button>
             </div>
-            <input type="text" id="set-sf-apikey" placeholder="Steadfast Api-Key" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white font-mono">
-            <input type="password" id="set-sf-secret" placeholder="Steadfast Secret-Key" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white font-mono">
+            <input type="text" id="set-sf-apikey" placeholder="Steadfast Api-Key (or leave blank if set in Vercel Env)" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white font-mono">
+            <input type="password" id="set-sf-secret" placeholder="Steadfast Secret-Key (or leave blank if set in Vercel Env)" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white font-mono">
+            <p class="text-[10px] text-amber-800/90 leading-snug">
+              Production Tip: <strong>Vercel → Settings → Environment Variables</strong> এ <code>STEADFAST_API_KEY</code> ও <code>STEADFAST_SECRET_KEY</code> বসিয়ে নিচের ঘর খালি রাখলেও অটো কাজ করবে (সবচেয়ে নিরাপদ)।
+            </p>
+            <div id="sf-test-status" class="hidden text-[11px] rounded-lg p-2.5 font-semibold leading-snug border"></div>
           </div>
 
           <div class="bg-purple-50/70 border border-purple-200 p-3 rounded-xl space-y-2">
@@ -644,6 +648,9 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
             </div>
             <input type="text" id="set-pgw-key1" placeholder="App Key / Store ID / API Key" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white font-mono">
             <input type="password" id="set-pgw-key2" placeholder="App Secret / Store Pass / Base URL" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white font-mono">
+            <p class="text-[10px] text-emerald-900/80 leading-snug">
+              পেমেন্ট কনফার্মেশন ভেরিফিকেশনের জন্য <strong>Vercel Env</strong>-এ gateway credentials (যেমন bKash Username/Password) অবশ্যই সেট করবেন।
+            </p>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
@@ -988,6 +995,17 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
       return escapeHTML(str);
     }
 
+    window.copyTextFromBtn = async (btn, successMsg = 'Copied!') => {
+      const text = btn?.dataset?.copy || '';
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('Could not copy to clipboard', 'error');
+      }
+    };
+
     window.showToast = (msg, type = 'info') => {
       const box = document.getElementById('toast-box');
       if (!box) return;
@@ -1003,14 +1021,14 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
       setTimeout(() => {
         el.style.opacity = '0';
         setTimeout(() => el.remove(), 300);
-      }, 3200);
+      }, 3600);
     };
 
     function getSafeBaseUrl() {
       if (window.location.protocol === 'blob:' || window.location.origin === 'null') {
         return 'https://tijaratul-khair.vercel.app';
       }
-      return window.location.origin;
+      return window.location.origin.replace(/\/+$/, '');
     }
 
     function safePushURL(path) {
@@ -1039,7 +1057,6 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
       return [FALLBACK_IMG_SVG];
     }
 
-    // Smart Cloudinary Image Delivery Optimizer (Zero visual quality loss, 5x-8x faster loading)
     function optimizeCloudinaryUrl(url, variant = 'card') {
       if (!url || typeof url !== 'string') return FALLBACK_IMG_SVG;
       const clean = url.trim();
@@ -1063,6 +1080,36 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
       imgEl.src = FALLBACK_IMG_SVG;
     };
 
+    // Safely read API JSON responses (detects HTML 404/rewrite issues!)
+    async function parseApiResponse(res, endpointLabel) {
+      const contentType = String(res.headers.get('content-type') || '').toLowerCase();
+      const rawText = await res.text();
+      if (!contentType.includes('application/json')) {
+        if (rawText.trim().startsWith('<!DOCTYPE') || rawText.trim().startsWith('<html')) {
+          return {
+            ok: false,
+            status: res.status || 404,
+            isHtmlError: true,
+            message: `${endpointLabel} পাওয়া যায়নি (সার্ভার HTML পেজ ফেরত দিয়েছে)! নিশ্চিত করুন GitHub-এ api/ ফোল্ডারের ভেতরে ফাইলটি আছে এবং vercel.json আপডেট করা হয়েছে।`
+          };
+        }
+        return {
+          ok: false,
+          status: res.status || 500,
+          message: rawText.slice(0, 180) || `${endpointLabel} returned invalid response (HTTP ${res.status})`
+        };
+      }
+      try {
+        return JSON.parse(rawText);
+      } catch {
+        return {
+          ok: false,
+          status: res.status || 500,
+          message: `${endpointLabel} returned invalid JSON.`
+        };
+      }
+    }
+
     // ==================== CATEGORY MANAGEMENT ====================
     function getEffectiveCategories() {
       const list = Array.isArray(storeSettings.categories) && storeSettings.categories.length > 0
@@ -1074,7 +1121,6 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
     function renderAllCategoryUIs() {
       const cats = getEffectiveCategories();
 
-      // 1. Storefront Category Pills
       const pillContainer = document.getElementById('category-pills');
       if (pillContainer) {
         if (selectedCategory !== 'All' && !cats.some(c => c.toLowerCase() === selectedCategory.toLowerCase())) {
@@ -1091,7 +1137,6 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
         }).join('');
       }
 
-      // 2. Admin Product Add/Edit Dropdown
       const prodCatSelect = document.getElementById('prod-cat');
       if (prodCatSelect) {
         const prevVal = prodCatSelect.value;
@@ -1101,7 +1146,6 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
         if (prevVal && options.includes(prevVal)) prodCatSelect.value = prevVal;
       }
 
-      // 3. Admin Category Manager List
       renderAdminCategoriesList();
     }
 
@@ -1272,10 +1316,11 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
       }
     };
 
-    // ==================== LOCAL CACHE & NAVIGATION ====================
+    // ==================== LOCAL CACHE (NEVER CACHE SECRET API KEYS!) ====================
     function cacheStoreLocally() {
       try {
-        localStorage.setItem('tk_cache_settings', JSON.stringify(storeSettings));
+        const { sfApiKey, sfSecretKey, geminiApiKey, pgwKey1, pgwKey2, ...publicSettings } = storeSettings;
+        localStorage.setItem('tk_cache_settings', JSON.stringify(publicSettings));
         localStorage.setItem('tk_cache_products', JSON.stringify(allProducts));
       } catch (e) {}
     }
@@ -1285,7 +1330,8 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
         const cachedSettings = JSON.parse(localStorage.getItem('tk_cache_settings') || 'null');
         const cachedProducts = JSON.parse(localStorage.getItem('tk_cache_products') || 'null');
         if (cachedSettings && typeof cachedSettings === 'object') {
-          storeSettings = { ...storeSettings, ...cachedSettings };
+          const { sfApiKey, sfSecretKey, geminiApiKey, pgwKey1, pgwKey2, ...safeCached } = cachedSettings;
+          storeSettings = { ...storeSettings, ...safeCached };
           applyStoreSettingsToUI();
         }
         if (Array.isArray(cachedProducts) && cachedProducts.length > 0) {
@@ -1373,9 +1419,10 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
       const payStatus = params.get('pay_status');
       const payOrderId = params.get('order_id');
       const payTrx = params.get('trx');
+      const payVerified = params.get('verified');
 
       if (payStatus && payOrderId) {
-        await handlePaymentReturn(payStatus, payOrderId, payTrx);
+        await handlePaymentReturn(payStatus, payOrderId, payTrx, payVerified);
       } else if (!hadCachedProducts) {
         routeFromCurrentURL();
       } else if (!document.getElementById('view-single-product').classList.contains('hidden') && currentSingleProduct) {
@@ -1940,33 +1987,63 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
       showToast(val ? "Auto-Steadfast Enabled" : "Auto-Steadfast Paused", "success");
     };
 
-    window.testSteadfastConnection = async () => {
-      const apiKey = document.getElementById('set-sf-apikey').value.trim() || storeSettings.sfApiKey;
-      const secretKey = document.getElementById('set-sf-secret').value.trim() || storeSettings.sfSecretKey;
-      if (!apiKey || !secretKey) {
-        return showToast("Enter Steadfast Api-Key & Secret-Key first", "error");
+    function setSteadfastTestStatus(msg, type = 'info') {
+      const box = document.getElementById('sf-test-status');
+      if (!box) return;
+      box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-800', 'bg-rose-50', 'border-rose-300', 'text-rose-800', 'bg-amber-100', 'border-amber-300', 'text-amber-900');
+      if (type === 'success') {
+        box.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-800');
+      } else if (type === 'error') {
+        box.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-800');
+      } else {
+        box.classList.add('bg-amber-100', 'border-amber-300', 'text-amber-900');
       }
-      showToast("Testing Steadfast API connection...");
+      box.innerText = msg;
+    }
+
+    window.testSteadfastConnection = async () => {
+      const btn = document.getElementById('test-sf-btn');
+      const apiKey = document.getElementById('set-sf-apikey').value.trim();
+      const secretKey = document.getElementById('set-sf-secret').value.trim();
+
+      if ((apiKey && !secretKey) || (!apiKey && secretKey)) {
+        const msg = "Steadfast Api-Key এবং Secret-Key দুটোই একসাথে দিন!";
+        setSteadfastTestStatus(msg, 'error');
+        return showToast(msg, "error");
+      }
+
+      btn.disabled = true;
+      btn.innerText = "Testing...";
+      setSteadfastTestStatus("Testing Steadfast API connection via /api/steadfast ...", 'info');
+
       try {
         const res = await fetch('/api/steadfast', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            action: 'check_status',
-            payload: { consignment_id: '000000' },
-            credentials: { apiKey, secretKey }
+            action: 'check_balance',
+            credentials: apiKey && secretKey ? { apiKey, secretKey } : {}
           })
         });
-        const data = await res.json();
-        if (res.status === 400 && data?.message?.includes('API Key')) {
-          showToast(data.message, "error");
-        } else if (data?.status === 401 || String(data?.message || '').toLowerCase().includes('unauthorized')) {
-          showToast("Invalid Steadfast API Key or Secret Key!", "error");
+        const data = await parseApiResponse(res, '/api/steadfast');
+
+        if (data?.ok && data.current_balance !== undefined) {
+          const sourceLabel = data.credentialsSource === 'vercel_env' ? 'Vercel Env' : 'Admin Panel Input';
+          const okMsg = `✅ Connected! Current Balance: ৳${data.current_balance} (${sourceLabel})। পরিবর্তন করে থাকলে "Save All API Keys" ক্লিক করতে ভুলবেন না।`;
+          setSteadfastTestStatus(okMsg, 'success');
+          showToast(`Steadfast Connected! Balance: ৳${data.current_balance}`, "success");
         } else {
-          showToast("Steadfast API credentials verified!", "success");
+          const errMsg = `❌ Failed: ${data?.message || 'Unknown Steadfast error'}`;
+          setSteadfastTestStatus(errMsg, 'error');
+          showToast(data?.message || "Steadfast connection failed", "error");
         }
       } catch (e) {
-        showToast("Could not reach /api/steadfast endpoint", "error");
+        const errMsg = `❌ Network Error: ${e.message}. লোকাল ফাইল (file://) থেকে টেস্ট করলে কাজ করবে না—Vercel লাইভ লিংক থেকে টেস্ট করুন।`;
+        setSteadfastTestStatus(errMsg, 'error');
+        showToast("Could not reach /api/steadfast", "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Test API";
       }
     };
 
@@ -2318,7 +2395,9 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
       try {
         await navigator.clipboard.writeText(url);
         showToast("Product link copied!", "success");
-      } catch (e) {}
+      } catch (e) {
+        showToast("Could not copy link", "error");
+      }
     };
 
     window.goToSingleSlide = (idx) => {
@@ -2532,7 +2611,7 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
       if (imageBase64) {
         parts.push({ inlineData: { mimeType: imageMime, data: imageBase64 } });
       }
-      const models = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+      const models = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite'];
       let lastError = "Could not get AI response.";
       for (const model of models) {
         try {
@@ -2854,6 +2933,7 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
     function normalizeBDPhone(raw) {
       let digits = String(raw || '').replace(/\D/g, '');
       if (digits.startsWith('880')) digits = '0' + digits.slice(3);
+      if (digits.length === 10 && digits.startsWith('1')) digits = '0' + digits;
       return digits;
     }
 
@@ -2968,6 +3048,8 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
           dueCodAmount: totalAmount,
           status: 'Order Placed',
           steadfastCid: null,
+          steadfastTrackingCode: '',
+          steadfastLastStatus: '',
           steadfastNote: '',
           userId: currentUser ? currentUser.uid : null,
           createdAt: serverTimestamp()
@@ -3000,8 +3082,8 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
               }
             })
           });
-          const payData = await payRes.json();
-          if (payData.gatewayUrl) {
+          const payData = await parseApiResponse(payRes, '/api/payment');
+          if (payData?.gatewayUrl) {
             cart = [];
             saveCart();
             window.location.href = payData.gatewayUrl;
@@ -3010,11 +3092,12 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
             await updateDoc(doc(db, "orders", docRef.id), {
               paymentStatus: 'COD Fallback (Gateway Unconfigured)'
             });
-            showToast(payData.message || "Payment Gateway not configured; order saved as COD.", "error");
+            showToast(payData?.message || "Payment Gateway not configured; order saved as COD.", "error");
           }
         }
 
         let sfCid = null;
+        let sfTrack = '';
         if (storeSettings.autoSteadfast) {
           const itemSummary = cartSnapshot.map(i => `${i.title} (${i.color}/${i.size}) x${i.qty}`).join(', ');
           const sfRes = await sendParcelToSteadfast({
@@ -3025,11 +3108,14 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
             cod_amount: totalAmount,
             note: itemSummary
           });
-          if (sfRes && sfRes.status === 200 && sfRes.consignment) {
+          if (sfRes?.ok && sfRes?.consignment?.consignment_id) {
             sfCid = sfRes.consignment.consignment_id;
+            sfTrack = sfRes.consignment.tracking_code || '';
             await updateDoc(doc(db, "orders", docRef.id), {
               status: 'Packed',
               steadfastCid: sfCid,
+              steadfastTrackingCode: sfTrack,
+              steadfastLastStatus: sfRes.consignment.status || 'in_review',
               steadfastNote: ''
             });
           } else {
@@ -3042,7 +3128,7 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
         cart = [];
         saveCart();
         toggleCartModal(false);
-        showOrderReceiptModal({ ...orderData, steadfastCid: sfCid });
+        showOrderReceiptModal({ ...orderData, steadfastCid: sfCid, steadfastTrackingCode: sfTrack });
       } catch (err) {
         showToast("Order Error: " + err.message, "error");
       } finally {
@@ -3052,13 +3138,13 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
       }
     };
 
-    async function handlePaymentReturn(status, orderDocId, trx) {
+    async function handlePaymentReturn(status, orderDocId, trx, verified) {
       safePushURL('/');
       if (!orderDocId) {
         showView('view-store');
         return;
       }
-      if (status === 'success') {
+      if (status === 'success' && verified === '1') {
         try {
           const snap = await getDoc(doc(db, "orders", orderDocId));
           if (snap.exists()) {
@@ -3081,7 +3167,7 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
             });
 
             if (storeSettings.autoSteadfast && !o.steadfastCid) {
-              const itemSummary = (o.items || []).map(i => `${i.title} (${i.color}) x${i.qty}`).join(', ');
+              const itemSummary = (o.items || []).map(i => `${i.title} (${i.color}/${i.size}) x${i.qty}`).join(', ');
               const sfRes = await sendParcelToSteadfast({
                 invoice: o.invoice,
                 recipient_name: o.customerName,
@@ -3090,50 +3176,48 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
                 cod_amount: remainingCod,
                 note: itemSummary
               });
-              if (sfRes?.status === 200 && sfRes?.consignment) {
+              if (sfRes?.ok && sfRes?.consignment?.consignment_id) {
                 await updateDoc(doc(db, "orders", orderDocId), {
                   status: 'Packed',
                   steadfastCid: sfRes.consignment.consignment_id,
+                  steadfastTrackingCode: sfRes.consignment.tracking_code || '',
+                  steadfastLastStatus: sfRes.consignment.status || 'in_review',
                   steadfastNote: ''
                 });
               }
             }
-            showToast(`Payment Verified! Paid ৳${paidNow}, Due COD ৳${remainingCod}`, "success");
+            showToast("Payment Verified & Order Confirmed!", "success");
             openTrackView(o.invoice);
             return;
           }
         } catch (e) {}
       } else {
-        try {
-          const snap = await getDoc(doc(db, "orders", orderDocId));
-          if (snap.exists() && snap.data().paymentStatus === 'Pending Payment') {
-            await updateDoc(doc(db, "orders", orderDocId), {
-              paymentStatus: 'Payment Cancelled / Failed'
-            });
-          }
-        } catch (e) {}
-        showToast("Payment was cancelled or failed.", "error");
+        showToast(status === 'success' ? "Payment could not be verified server-side. Please contact support." : "Online payment was cancelled or failed.", "error");
       }
       showView('view-store');
     }
 
-    function showOrderReceiptModal(order) {
-      const trackUrl = `${getSafeBaseUrl()}/?track=${order.invoice}`;
-      document.getElementById('receipt-parcel-id').innerText = order.invoice;
+    function showOrderReceiptModal(o) {
+      document.getElementById('receipt-parcel-id').innerText = o.invoice;
       document.getElementById('receipt-details-box').innerHTML = `
-        <p><strong>Order Number:</strong> ${escapeHTML(order.invoice)}</p>
-        <p><strong>Customer:</strong> ${escapeHTML(order.customerName)} (${escapeHTML(order.customerPhone)})</p>
-        <p><strong>Address:</strong> ${escapeHTML(order.address)}</p>
-        <p><strong>Paid Online:</strong> ৳${order.paidAmount || 0} • <strong>Due COD:</strong> ৳${order.dueCodAmount}</p>
-        ${order.steadfastCid ? `<p class="text-emerald-700 font-bold"><strong>Steadfast CID:</strong> ${escapeHTML(order.steadfastCid)}</p>` : ''}
+        <div class="flex justify-between"><span>Name:</span><strong>${escapeHTML(o.customerName)}</strong></div>
+        <div class="flex justify-between"><span>Phone:</span><strong>${escapeHTML(o.customerPhone)}</strong></div>
+        <div class="flex justify-between"><span>Total:</span><strong>৳${o.totalAmount}</strong></div>
+        ${o.steadfastCid ? `<div class="flex justify-between text-emerald-700"><span>Steadfast CID:</span><strong>${escapeHTML(o.steadfastCid)}</strong></div>` : ''}
+        ${o.steadfastTrackingCode ? `<div class="flex justify-between text-emerald-700"><span>Tracking Code:</span><strong>${escapeHTML(o.steadfastTrackingCode)}</strong></div>` : ''}
       `;
-      document.getElementById('receipt-copy-link-btn').onclick = () => {
-        navigator.clipboard.writeText(trackUrl);
-        showToast("Tracking link copied!", "success");
+      const trackUrl = `${getSafeBaseUrl()}/?track=${encodeURIComponent(o.invoice)}`;
+      document.getElementById('receipt-copy-link-btn').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(trackUrl);
+          showToast("Live tracking link copied!", "success");
+        } catch (e) {
+          showToast("Could not copy link", "error");
+        }
       };
       document.getElementById('receipt-track-now-btn').onclick = () => {
         document.getElementById('order-receipt-modal').classList.add('hidden');
-        openTrackView(order.invoice);
+        openTrackView(o.invoice);
       };
       document.getElementById('order-receipt-modal').classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
@@ -3141,27 +3225,37 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
 
     async function sendParcelToSteadfast(payload) {
       try {
+        const apiKey = (storeSettings.sfApiKey || '').trim();
+        const secretKey = (storeSettings.sfSecretKey || '').trim();
+        const cleanPayload = {
+          invoice: String(payload.invoice || '').trim().replace(/[^A-Za-z0-9_-]/g, ''),
+          recipient_name: String(payload.recipient_name || '').trim().slice(0, 100),
+          recipient_phone: normalizeBDPhone(payload.recipient_phone),
+          recipient_address: String(payload.recipient_address || '').trim().slice(0, 250),
+          cod_amount: Math.max(0, Math.round(Number(payload.cod_amount) || 0)),
+          note: String(payload.note || '').trim().slice(0, 250)
+        };
         const res = await fetch('/api/steadfast', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             action: 'create_order',
-            payload,
-            credentials: { apiKey: storeSettings.sfApiKey, secretKey: storeSettings.sfSecretKey }
+            credentials: apiKey && secretKey ? { apiKey, secretKey } : {},
+            payload: cleanPayload
           })
         });
-        return await res.json();
-      } catch (err) {
-        return null;
+        return await parseApiResponse(res, '/api/steadfast');
+      } catch (e) {
+        return { ok: false, status: 500, message: e.message || 'Network error reaching /api/steadfast' };
       }
     }
 
-    // ==================== PARCEL TRACKING & CHATBOT ====================
+    // ==================== PARCEL TRACKING (PRIVACY-SAFE QUERY) ====================
     window.openTrackView = (prefillId = '', pushState = true) => {
+      if (pushState) safePushURL(prefillId ? `?track=${encodeURIComponent(prefillId)}` : '?track=');
       showView('view-track');
       if (prefillId) {
         document.getElementById('track-query-input').value = prefillId;
-        if (pushState) safePushURL(`?track=${encodeURIComponent(prefillId)}`);
         searchAndRenderParcel(prefillId);
       }
     };
@@ -3174,100 +3268,129 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
       searchAndRenderParcel(q);
     };
 
-    async function searchAndRenderParcel(queryText) {
+    async function searchAndRenderParcel(queryStr) {
       const container = document.getElementById('track-result-container');
-      container.innerHTML = `<p class="text-xs text-center py-8 text-gray-400 font-bold">Searching parcel...</p>`;
+      container.innerHTML = `<div class="text-center py-8 text-xs font-bold text-gray-400">Searching live status...</div>`;
+      const cleanUpper = queryStr.trim().toUpperCase();
+      const cleanPhone = normalizeBDPhone(queryStr);
 
-      const cleanUpper = queryText.toUpperCase();
-      const cleanPhone = normalizeBDPhone(queryText);
+      try {
+        const matchesMap = new Map();
+        const queriesToRun = [
+          getDocs(query(collection(db, "orders"), where("invoice", "==", cleanUpper)))
+        ];
+        if (/^01[3-9]\d{8}$/.test(cleanPhone)) {
+          queriesToRun.push(getDocs(query(collection(db, "orders"), where("customerPhone", "==", cleanPhone))));
+        }
 
-      const snap = await getDocs(collection(db, "orders"));
-      const matches = snap.docs
-        .map(d => ({ id: d.id, ...d.data() }))
-        .filter(o => (o.invoice || '').toUpperCase() === cleanUpper || (cleanPhone.length >= 10 && (o.customerPhone || '') === cleanPhone))
-        .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+        const results = await Promise.all(queriesToRun);
+        results.forEach(snap => {
+          snap.docs.forEach(d => matchesMap.set(d.id, { id: d.id, ...d.data() }));
+        });
 
-      if (matches.length === 0) {
-        container.innerHTML = `<div class="bg-white p-6 rounded-2xl border text-center text-xs text-gray-500 font-bold">No parcel found for "${escapeHTML(queryText)}".</div>`;
-        return;
-      }
+        const matches = Array.from(matchesMap.values())
+          .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
 
-      const stages = ['Order Placed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered'];
-      container.innerHTML = matches.map(o => {
-        const isCancelled = o.status === 'Cancelled';
-        const activeIdx = Math.max(0, stages.indexOf(o.status));
-        const shareLink = `${getSafeBaseUrl()}/?track=${encodeURIComponent(o.invoice)}`;
-        return `
-          <div class="bg-white p-4 sm:p-6 rounded-2xl border border-[#EBE3DE] space-y-4 shadow-2xs">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
-              <div>
-                <span class="text-xs font-extrabold text-[#3A222C] bg-[#F4EFEA] px-2.5 py-1 rounded-lg">${escapeHTML(o.invoice)}</span>
-                <p class="text-xs font-bold text-gray-800 mt-1">${escapeHTML(o.customerName)} • ${escapeHTML(o.customerPhone)}</p>
+        if (matches.length === 0) {
+          container.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-[#EBE3DE] text-center text-xs font-bold text-gray-500">No parcel found matching "${escapeHTML(queryStr)}". Try exact ID like TK-101 or your 11-digit phone number.</div>`;
+          return;
+        }
+
+        const steps = ['Order Placed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered'];
+        container.innerHTML = matches.map(o => {
+          const isCancelled = o.status === 'Cancelled';
+          const curIdx = Math.max(0, steps.indexOf(o.status || 'Order Placed'));
+          const shareLink = `${getSafeBaseUrl()}/?track=${encodeURIComponent(o.invoice)}`;
+          return `
+            <div class="bg-white p-4 sm:p-6 rounded-2xl border border-[#EBE3DE] space-y-4">
+              <div class="flex flex-wrap justify-between items-start gap-2 border-b pb-3">
+                <div>
+                  <span class="bg-[#3A222C] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">${escapeHTML(o.invoice)}</span>
+                  <h3 class="font-bold text-sm mt-1">${escapeHTML(o.customerName)} (${escapeHTML(o.customerPhone)})</h3>
+                  <p class="text-[11px] text-gray-500">${escapeHTML(o.address)}</p>
+                </div>
+                <div class="text-right space-y-1">
+                  <p class="text-xs font-bold ${isCancelled ? 'text-rose-700' : 'text-emerald-700'}">${escapeHTML(o.paymentStatus)}</p>
+                  ${o.steadfastCid ? `<p class="text-[10px] text-gray-500">Steadfast CID: <strong>${escapeHTML(o.steadfastCid)}</strong></p>` : ''}
+                  ${o.steadfastTrackingCode ? `<p class="text-[10px] text-gray-500">Tracking: <strong>${escapeHTML(o.steadfastTrackingCode)}</strong></p>` : ''}
+                  ${o.steadfastLastStatus ? `<p class="text-[10px] text-amber-800">Courier: <strong>${escapeHTML(o.steadfastLastStatus)}</strong></p>` : ''}
+                  <button type="button" data-copy="${escapeAttr(shareLink)}" onclick="copyTextFromBtn(this, 'Tracking link copied!')" class="text-[10px] text-[#3A222C] font-bold underline">Copy Link</button>
+                </div>
               </div>
-              <button type="button" onclick="navigator.clipboard.writeText('${escapeAttr(shareLink)}'); showToast('Tracking URL copied!', 'success')" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl text-[11px] font-bold">
-                Copy Share Link
-              </button>
-            </div>
 
-            ${isCancelled ? `
-              <div class="bg-rose-50 border border-rose-200 text-rose-700 p-3 rounded-xl text-xs font-extrabold text-center uppercase">
-                Order Cancelled
-              </div>
-            ` : `
-              <div class="grid grid-cols-5 gap-1 text-center pt-1">
-                ${stages.map((st, idx) => `
-                  <div class="flex flex-col items-center">
-                    <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-extrabold ${idx <= activeIdx ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-400'}">
-                      ${idx <= activeIdx ? '✓' : idx + 1}
+              ${isCancelled ? `
+                <div class="bg-rose-50 border border-rose-200 text-rose-700 p-3 rounded-xl text-xs font-bold text-center">
+                  This order has been Cancelled. Contact us on WhatsApp if you have any questions.
+                </div>
+              ` : `
+                <div class="grid grid-cols-5 gap-1 text-center pt-1">
+                  ${steps.map((s, idx) => `
+                    <div class="space-y-1">
+                      <div class="h-1.5 rounded-full ${idx <= curIdx ? 'bg-emerald-600' : 'bg-gray-200'}"></div>
+                      <p class="text-[9px] sm:text-[10px] font-bold leading-tight ${idx <= curIdx ? 'text-emerald-700' : 'text-gray-400'}">${s}</p>
                     </div>
-                    <span class="text-[9px] sm:text-[10px] font-bold mt-1 leading-tight ${idx <= activeIdx ? 'text-emerald-800' : 'text-gray-400'}">${st}</span>
-                  </div>
-                `).join('')}
-              </div>
-            `}
+                  `).join('')}
+                </div>
+              `}
 
-            <div class="bg-[#F8F6F4] p-3 rounded-xl text-xs space-y-1">
-              <p><strong>Items:</strong> ${escapeHTML((o.items || []).map(i => `${i.title} (${i.color}) x${i.qty}`).join(', '))}</p>
-              <p><strong>Payment:</strong> ${escapeHTML(o.paymentStatus || 'COD')} • <strong>Due COD:</strong> ৳${o.dueCodAmount ?? o.totalAmount}</p>
-              ${o.steadfastCid ? `<p class="text-emerald-700 font-bold">Steadfast Parcel ID: ${escapeHTML(o.steadfastCid)}</p>` : ''}
+              <div class="text-xs bg-[#F8F6F4] p-3 rounded-xl space-y-1">
+                ${(o.items || []).map(i => `<div class="flex justify-between"><span>${escapeHTML(i.title)} (${escapeHTML(i.color)}/${escapeHTML(i.size)}) x${i.qty}</span><strong>৳${i.price * i.qty}</strong></div>`).join('')}
+                <div class="flex justify-between border-t pt-1 font-extrabold text-[#3A222C]">
+                  <span>Due on Delivery (COD):</span><span>৳${o.dueCodAmount ?? o.totalAmount}</span>
+                </div>
+              </div>
             </div>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
+      } catch (e) {
+        container.innerHTML = `<p class="text-rose-600 text-xs p-4">Tracking Error: ${escapeHTML(e.message)}</p>`;
+      }
     }
 
+    // ==================== GEMINI CHATBOT ====================
     window.toggleChatbot = (force) => {
       const win = document.getElementById('chatbot-window');
       if (typeof force === 'boolean') win.classList.toggle('hidden', !force);
       else win.classList.toggle('hidden');
+      if (window.lucide) lucide.createIcons();
     };
 
     window.sendChatMessage = async (e) => {
       e.preventDefault();
       const inp = document.getElementById('chat-input');
-      const msg = inp.value.trim();
-      if (!msg) return;
-      inp.value = '';
+      const text = inp.value.trim();
+      if (!text) return;
 
       const box = document.getElementById('chat-messages');
-      box.innerHTML += `<div class="bg-[#3A222C] text-white p-2.5 rounded-xl ml-8">${escapeHTML(msg)}</div>`;
+      box.innerHTML += `<div class="bg-[#3A222C] text-white p-2.5 rounded-xl ml-8">${escapeHTML(text)}</div>`;
+      inp.value = '';
       box.scrollTop = box.scrollHeight;
 
-      const tkMatch = msg.toUpperCase().match(/TK-\d+/);
-      let parcelInfo = '';
+      const tkMatch = text.toUpperCase().match(/TK-\d+/);
+      let orderContext = '';
       if (tkMatch) {
-        const snap = await getDocs(query(collection(db, "orders"), where("invoice", "==", tkMatch[0])));
-        if (!snap.empty) {
-          const o = snap.docs[0].data();
-          parcelInfo = `Live Parcel Info for ${o.invoice}: Status is "${o.status}", Customer: ${o.customerName}, Due COD: ৳${o.dueCodAmount ?? o.totalAmount}, Steadfast CID: ${o.steadfastCid || 'Pending'}. Tracking link: ${getSafeBaseUrl()}/?track=${o.invoice}`;
-        }
+        try {
+          const snap = await getDocs(query(collection(db, "orders"), where("invoice", "==", tkMatch[0])));
+          if (!snap.empty) {
+            const o = snap.docs[0].data();
+            orderContext = `LIVE PARCEL INFO for ${o.invoice}: Status is "${o.status}", Payment: "${o.paymentStatus}", Steadfast CID: "${o.steadfastCid || 'Pending'}", Courier Status: "${o.steadfastLastStatus || 'N/A'}".`;
+          }
+        } catch (err) {}
       }
 
-      const catalogSummary = allProducts.slice(0, 15).map(p => `${p.title} (৳${p.price}, ${p.category})`).join('; ');
-      const prompt = `You are Tijaratul Khair's friendly shopping & parcel assistant in Bangladesh. Catalog: [${catalogSummary}]. ${parcelInfo} Answer briefly in Bangla/Banglish/English matching user's tone. User: ${msg}`;
+      const catalog = allProducts.slice(0, 20).map(p => `${p.title} (৳${p.price}, ${p.category}, Colors: ${toArrayField(p.colors, []).join('/')})`).join('; ');
+      const prompt = `You are Tijaratul Khair's polite AI assistant in Bangladesh. Reply concisely in Bangla/Banglish/English matching the user's language. Delivery: Inside Dhaka ৳${storeSettings.dhakaCharge || 60}, Outside Dhaka ৳${storeSettings.outsideCharge || 120}. Catalog: ${catalog}. ${orderContext} Customer message: ${text}`;
+
+      const typingId = 'typing-' + Date.now();
+      box.innerHTML += `<div id="${typingId}" class="bg-white border p-2.5 rounded-xl mr-8 text-gray-400">Typing...</div>`;
+      box.scrollTop = box.scrollHeight;
 
       const reply = await callGeminiAPI(prompt);
-      box.innerHTML += `<div class="bg-white border border-[#EBE3DE] p-2.5 rounded-xl mr-6 text-gray-800 whitespace-pre-line">${escapeHTML(reply)}</div>`;
+      const typingEl = document.getElementById(typingId);
+      if (typingEl) {
+        typingEl.classList.remove('text-gray-400');
+        typingEl.innerText = reply;
+      }
       box.scrollTop = box.scrollHeight;
     };
 
@@ -3275,58 +3398,57 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
     window.openProfileView = async () => {
       if (!currentUser) return loginWithGoogle();
       showView('view-profile');
-
       document.getElementById('prof-photo').src = currentUser.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(currentUser.email || 'U');
       document.getElementById('prof-name').innerText = currentUser.displayName || 'Customer';
       document.getElementById('prof-email').innerText = currentUser.email;
 
-      const userSnap = await getDoc(doc(db, "users", currentUser.uid));
-      if (userSnap.exists()) {
-        const d = userSnap.data();
+      const snap = await getDoc(doc(db, "users", currentUser.uid));
+      if (snap.exists()) {
+        const d = snap.data();
         document.getElementById('prof-phone').value = d.phone || '';
         document.getElementById('prof-zone').value = d.zone || 'dhaka';
         document.getElementById('prof-address').value = d.address || '';
       }
 
-      const snap = await getDocs(query(collection(db, "orders"), where("userId", "==", currentUser.uid)));
-      const list = document.getElementById('user-orders-list');
-      if (snap.empty) {
-        list.innerHTML = `<p class="text-xs text-gray-400 font-bold uppercase">No orders placed yet.</p>`;
-      } else {
-        const userOrders = snap.docs
-          .map(d => d.data())
-          .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
-        list.innerHTML = userOrders.map(o => `
-          <div class="border border-[#EBE3DE] bg-[#F8F6F4] rounded-xl p-3 flex justify-between items-center gap-2">
-            <div>
-              <p class="font-bold text-[#1A1818]">#${escapeHTML(o.invoice)} — ৳${o.totalAmount}</p>
-              <p class="text-[11px] text-gray-500">${escapeHTML((o.items || []).map(i => i.title + ' x' + i.qty).join(', '))}</p>
-            </div>
-            <button type="button" onclick="openTrackView('${escapeAttr(o.invoice)}')" class="bg-[#3A222C] text-white px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase">Track</button>
-          </div>
-        `).join('');
+      const ordList = document.getElementById('user-orders-list');
+      const ordSnap = await getDocs(query(collection(db, "orders"), where("userId", "==", currentUser.uid)));
+      const myOrders = ordSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+
+      if (myOrders.length === 0) {
+        ordList.innerHTML = `<p class="text-gray-400 py-4">No orders placed yet.</p>`;
+        return;
       }
+
+      ordList.innerHTML = myOrders.map(o => `
+        <div class="p-3 bg-[#FAFAFA] rounded-xl border border-[#EBE3DE] flex justify-between items-center gap-2">
+          <div>
+            <strong class="text-[#3A222C]">${escapeHTML(o.invoice)}</strong> — ৳${o.totalAmount}
+            <p class="text-[10px] text-gray-500">${escapeHTML(o.paymentStatus)} • ${escapeHTML(o.status)}</p>
+          </div>
+          <button type="button" data-inv="${escapeAttr(o.invoice)}" onclick="openTrackView(this.dataset.inv)" class="bg-[#3A222C] text-white px-3 py-1 rounded-lg text-[10px] font-bold">Track</button>
+        </div>
+      `).join('');
     };
 
     window.saveUserProfile = async () => {
       if (!currentUser) return;
       await setDoc(doc(db, "users", currentUser.uid), {
-        phone: normalizeBDPhone(document.getElementById('prof-phone').value.trim()),
+        phone: document.getElementById('prof-phone').value.trim(),
         zone: document.getElementById('prof-zone').value,
         address: document.getElementById('prof-address').value.trim()
       }, { merge: true });
       showToast("Profile updated!", "success");
     };
 
-    // ==================== ADMIN PANEL FUNCTIONS ====================
-    window.openAdminView = () => {
+    // ==================== ADMIN DASHBOARD ====================
+    window.openAdminView = async () => {
       showView('view-admin');
-      loadAdminOrders();
-      renderAllCategoryUIs();
-      renderAdminProducts();
+      applyStoreSettingsToUI();
       updateAdminSlideTargetOptions();
       renderAdminSlidesList();
-      if (window.lucide) lucide.createIcons();
+      await Promise.all([loadAdminOrders(), loadAdminProducts()]);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     window.exitAdminMode = () => {
@@ -3335,210 +3457,332 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
     };
 
     window.switchAdminTab = (tab) => {
-      document.getElementById('admin-tab-orders').classList.toggle('hidden', tab !== 'orders');
-      document.getElementById('admin-tab-products').classList.toggle('hidden', tab !== 'products');
-      document.getElementById('admin-tab-settings').classList.toggle('hidden', tab !== 'settings');
-
-      document.getElementById('tab-btn-orders').className = tab === 'orders' ? "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-[#3A222C] text-white" : "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]";
-      document.getElementById('tab-btn-products').className = tab === 'products' ? "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-[#3A222C] text-white" : "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]";
-      document.getElementById('tab-btn-settings').className = tab === 'settings' ? "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-[#3A222C] text-white" : "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]";
-
+      ['orders', 'products', 'settings'].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`tab-btn-${t}`).className = t === tab
+          ? "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-[#3A222C] text-white"
+          : "shrink-0 px-4 py-2 rounded-xl text-xs font-bold uppercase bg-white text-[#3A222C] border border-[#EBE3DE]";
+      });
       if (tab === 'settings') {
-        renderAdminCategoriesList();
+        renderAllCategoryUIs();
         updateAdminSlideTargetOptions();
         renderAdminSlidesList();
       }
-      if (window.lucide) lucide.createIcons();
     };
 
-    function prepareFastHighQualityUpload(file) {
-      return new Promise((resolve) => {
-        if (!file || !file.type.startsWith('image/') || file.size <= 1.5 * 1024 * 1024) {
-          return resolve(file);
-        }
-        const reader = new FileReader();
-        reader.onerror = () => resolve(file);
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = () => resolve(file);
-          img.onload = () => {
-            const maxDim = 2400;
-            let { width, height } = img;
-            if (width > maxDim || height > maxDim) {
-              if (width > height) {
-                height = Math.round((height * maxDim) / width);
-                width = maxDim;
-              } else {
-                width = Math.round((width * maxDim) / height);
-                height = maxDim;
-              }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-            canvas.toBlob((blob) => {
-              if (blob && blob.size < file.size) {
-                resolve(new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' }));
-              } else {
-                resolve(file);
-              }
-            }, 'image/jpeg', 0.92);
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      });
+    async function loadAdminOrders() {
+      const container = document.getElementById('admin-orders-list');
+      container.innerHTML = `<p class="text-xs text-gray-400">Loading orders...</p>`;
+      const snap = await getDocs(collection(db, "orders"));
+      allAdminOrders = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+      applyAdminOrderFilters();
     }
 
+    window.filterAdminOrders = (status) => {
+      currentAdminOrderFilter = status;
+      document.querySelectorAll('.ord-filter-btn').forEach(btn => {
+        const isActive = (status === 'All' && btn.innerText.startsWith('All')) || btn.innerText === status;
+        btn.className = isActive
+          ? "ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#3A222C] text-white"
+          : "ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border";
+      });
+      applyAdminOrderFilters();
+    };
+
+    window.applyAdminOrderFilters = () => {
+      const search = (document.getElementById('admin-order-search')?.value || '').trim().toLowerCase();
+      const filtered = allAdminOrders.filter(o => {
+        const matchStatus = currentAdminOrderFilter === 'All' || (o.status || 'Order Placed') === currentAdminOrderFilter;
+        const matchSearch = !search ||
+          String(o.invoice || '').toLowerCase().includes(search) ||
+          String(o.customerPhone || '').toLowerCase().includes(search) ||
+          String(o.customerName || '').toLowerCase().includes(search);
+        return matchStatus && matchSearch;
+      });
+      renderAdminOrders(filtered);
+    };
+
+    function renderAdminOrders(orders) {
+      const container = document.getElementById('admin-orders-list');
+      if (orders.length === 0) {
+        container.innerHTML = `<p class="text-xs text-gray-400 py-6 text-center">No matching orders found.</p>`;
+        return;
+      }
+
+      container.innerHTML = orders.map(o => {
+        const copySummary = `Order: ${o.invoice}\nName: ${o.customerName}\nPhone: ${o.customerPhone}\nAddress: ${o.address}\nItems: ${(o.items || []).map(i => `${i.title}(${i.color}/${i.size})x${i.qty}`).join(', ')}\nDue COD: ৳${o.dueCodAmount ?? o.totalAmount}`;
+        const safeId = escapeAttr(o.id);
+        return `
+          <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] space-y-2.5 text-xs shadow-2xs">
+            <div class="flex flex-wrap justify-between items-start gap-2 border-b pb-2">
+              <div>
+                <span class="bg-[#3A222C] text-white px-2 py-0.5 rounded font-bold text-[10px]">${escapeHTML(o.invoice)}</span>
+                <strong class="ml-1 text-sm">${escapeHTML(o.customerName)}</strong>
+                <span class="text-gray-500">(${escapeHTML(o.customerPhone)})</span>
+                <p class="text-[11px] text-gray-600 mt-0.5">${escapeHTML(o.address)}</p>
+              </div>
+              <div class="text-right">
+                <p class="font-extrabold text-[#3A222C] text-sm">Total: ৳${o.totalAmount} (Due: ৳${o.dueCodAmount ?? o.totalAmount})</p>
+                <p class="text-[10px] font-bold ${o.status === 'Cancelled' ? 'text-rose-700' : 'text-emerald-700'}">${escapeHTML(o.paymentStatus)}</p>
+                ${o.steadfastCid ? `<p class="text-[10px] text-amber-800 font-bold">SF CID: ${escapeHTML(o.steadfastCid)}</p>` : ''}
+                ${o.steadfastTrackingCode ? `<p class="text-[10px] text-amber-700">Track: ${escapeHTML(o.steadfastTrackingCode)}</p>` : ''}
+                ${o.steadfastLastStatus ? `<p class="text-[10px] text-emerald-700">Courier: ${escapeHTML(o.steadfastLastStatus)}</p>` : ''}
+                ${o.steadfastNote && !o.steadfastCid ? `<p class="text-[10px] text-rose-600 max-w-[220px] truncate" title="${escapeAttr(o.steadfastNote)}">⚠ ${escapeHTML(o.steadfastNote)}</p>` : ''}
+              </div>
+            </div>
+
+            <div class="bg-[#F8F6F4] p-2 rounded-lg text-[11px]">
+              ${(o.items || []).map(i => `• ${escapeHTML(i.title)} (${escapeHTML(i.color)}/${escapeHTML(i.size)}) x${i.qty}`).join('<br>')}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <select data-ord-id="${safeId}" onchange="updateOrderStatus(this.dataset.ordId, this.value)" class="px-2.5 py-1.5 border rounded-lg text-[11px] font-bold bg-[#FAFAFA]">
+                ${['Order Placed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+
+              ${!o.steadfastCid && o.status !== 'Cancelled' ? `<button type="button" data-ord-id="${safeId}" onclick="manualSendSteadfast(this.dataset.ordId)" class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-[10px] font-bold">Send Steadfast</button>` : ''}
+              ${o.steadfastCid ? `<button type="button" data-ord-id="${safeId}" data-cid="${escapeAttr(o.steadfastCid)}" onclick="syncSteadfastStatus(this.dataset.ordId, this.dataset.cid)" class="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-[10px] font-bold">Sync Status</button>` : ''}
+              <button type="button" data-ord-id="${safeId}" onclick="printShippingLabel(this.dataset.ordId)" class="bg-gray-800 text-white px-3 py-1.5 rounded-lg text-[10px] font-bold">Print Label</button>
+              <button type="button" data-copy="${escapeAttr(copySummary)}" onclick="copyTextFromBtn(this, 'Order details copied!')" class="bg-[#F4EFEA] text-[#3A222C] px-3 py-1.5 rounded-lg text-[10px] font-bold">Copy</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.updateOrderStatus = async (docId, newStatus) => {
+      const order = allAdminOrders.find(o => o.id === docId);
+      const prevStatus = order?.status || 'Order Placed';
+      await updateDoc(doc(db, "orders", docId), { status: newStatus });
+
+      if (order && newStatus === 'Cancelled' && prevStatus !== 'Cancelled') {
+        await adjustProductStock(order.items || [], 1);
+      } else if (order && prevStatus === 'Cancelled' && newStatus !== 'Cancelled') {
+        await adjustProductStock(order.items || [], -1);
+      }
+
+      if (order) order.status = newStatus;
+      showToast(`Status updated to ${newStatus}`, "success");
+      applyAdminOrderFilters();
+    };
+
+    window.manualSendSteadfast = async (docId) => {
+      const o = allAdminOrders.find(x => x.id === docId);
+      if (!o) return;
+      showToast("Sending parcel to Steadfast...");
+      const res = await sendParcelToSteadfast({
+        invoice: o.invoice,
+        recipient_name: o.customerName,
+        recipient_phone: o.customerPhone,
+        recipient_address: o.address,
+        cod_amount: o.dueCodAmount ?? o.totalAmount,
+        note: (o.items || []).map(i => `${i.title} x${i.qty}`).join(', ')
+      });
+      if (res?.ok && res?.consignment?.consignment_id) {
+        const updates = {
+          status: 'Packed',
+          steadfastCid: res.consignment.consignment_id,
+          steadfastTrackingCode: res.consignment.tracking_code || '',
+          steadfastLastStatus: res.consignment.status || 'in_review',
+          steadfastNote: ''
+        };
+        await updateDoc(doc(db, "orders", docId), updates);
+        Object.assign(o, updates);
+        applyAdminOrderFilters();
+        showToast(`Sent! CID: ${res.consignment.consignment_id}`, "success");
+      } else {
+        const errMsg = res?.message || "Steadfast Error: Check API keys & /api/steadfast";
+        await updateDoc(doc(db, "orders", docId), { steadfastNote: errMsg });
+        o.steadfastNote = errMsg;
+        applyAdminOrderFilters();
+        showToast(errMsg, "error");
+      }
+    };
+
+    window.syncSteadfastStatus = async (docId, cid) => {
+      showToast("Syncing live Steadfast status...");
+      try {
+        const apiKey = (storeSettings.sfApiKey || '').trim();
+        const secretKey = (storeSettings.sfSecretKey || '').trim();
+        const res = await fetch('/api/steadfast', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'check_status',
+            credentials: apiKey && secretKey ? { apiKey, secretKey } : {},
+            payload: { consignment_id: cid }
+          })
+        });
+        const data = await parseApiResponse(res, '/api/steadfast');
+        if (data?.ok && data.delivery_status) {
+          const sfStatus = String(data.delivery_status).toLowerCase();
+          let mapped = null;
+          if (sfStatus === 'delivered' || sfStatus === 'partial_delivered' || sfStatus === 'delivered_approval_pending' || sfStatus === 'partial_delivered_approval_pending') {
+            mapped = 'Delivered';
+          } else if (sfStatus === 'cancelled' || sfStatus === 'cancelled_approval_pending') {
+            mapped = 'Cancelled';
+          } else if (sfStatus === 'hold' || sfStatus === 'pending' || sfStatus === 'unknown_approval_pending') {
+            mapped = 'Out for Delivery';
+          } else if (sfStatus === 'in_transit') {
+            mapped = 'Shipped';
+          } else if (sfStatus === 'in_review') {
+            mapped = 'Packed';
+          }
+
+          const updates = { steadfastLastStatus: sfStatus };
+          if (mapped) updates.status = mapped;
+          await updateDoc(doc(db, "orders", docId), updates);
+
+          const order = allAdminOrders.find(x => x.id === docId);
+          if (order) Object.assign(order, updates);
+          applyAdminOrderFilters();
+          showToast(`Steadfast Status: ${sfStatus}`, "success");
+        } else {
+          showToast(data?.message || "Could not fetch status", "error");
+        }
+      } catch (e) {
+        showToast("Sync error: " + e.message, "error");
+      }
+    };
+
+    window.printShippingLabel = (docId) => {
+      const o = allAdminOrders.find(x => x.id === docId);
+      if (!o) return;
+      const printArea = document.getElementById('print-area');
+      printArea.classList.remove('hidden');
+      printArea.innerHTML = `
+        <div style="border:2px solid #000; padding:18px; max-width:420px; font-family:sans-serif; color:#000;">
+          <h2 style="margin:0; font-size:20px;">TIJARATUL KHAIR</h2>
+          <p style="margin:2px 0 10px; font-size:11px;">Premium Hijab & Modest Fashion • Cash Memo</p>
+          <hr/>
+          <p style="font-size:13px;"><strong>Parcel ID:</strong> ${escapeHTML(o.invoice)} ${o.steadfastCid ? `| <strong>CID:</strong> ${escapeHTML(o.steadfastCid)}` : ''}</p>
+          ${o.steadfastTrackingCode ? `<p style="font-size:12px;"><strong>Tracking Code:</strong> ${escapeHTML(o.steadfastTrackingCode)}</p>` : ''}
+          <p style="font-size:13px;"><strong>To:</strong> ${escapeHTML(o.customerName)} (${escapeHTML(o.customerPhone)})</p>
+          <p style="font-size:12px;"><strong>Address:</strong> ${escapeHTML(o.address)}</p>
+          <hr/>
+          <div style="font-size:12px; margin:8px 0;">
+            ${(o.items || []).map(i => `<div>• ${escapeHTML(i.title)} (${escapeHTML(i.color)}/${escapeHTML(i.size)}) x${i.qty} — ৳${i.price * i.qty}</div>`).join('')}
+          </div>
+          <hr/>
+          <p style="font-size:14px; font-weight:bold;">Payment: ${escapeHTML(o.paymentStatus)}</p>
+          <p style="font-size:16px; font-weight:bold;">COLLECT COD: ৳${o.dueCodAmount ?? o.totalAmount}</p>
+        </div>
+      `;
+      setTimeout(() => {
+        window.print();
+        printArea.classList.add('hidden');
+      }, 150);
+    };
+
+    // ==================== ADMIN MULTI-IMAGE UPLOAD & PRODUCT CRUD ====================
     async function uploadToCloudinary(file) {
-      const optimizedFile = await prepareFastHighQualityUpload(file);
-      const fd = new FormData();
-      fd.append('file', optimizedFile);
-      fd.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
-      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, { method: 'POST', body: fd });
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+        method: 'POST',
+        body: formData
+      });
       const data = await res.json();
-      if (!data.secure_url) throw new Error("Image upload failed");
+      if (!res.ok || !data.secure_url) {
+        throw new Error(data?.error?.message || "Cloudinary upload failed — check Upload Preset name & Unsigned mode!");
+      }
       return data.secure_url;
     }
 
     window.handleAdminImageFiles = (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      files.forEach(file => {
-        adminPendingFiles.push({
-          file,
-          previewUrl: URL.createObjectURL(file)
-        });
+      const newFiles = Array.from(e.target.files || []);
+      if (newFiles.length === 0) return;
+      newFiles.forEach(file => {
+        const exists = adminPendingFiles.some(f => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified);
+        if (!exists) adminPendingFiles.push(file);
       });
       e.target.value = '';
       renderAdminImagePreviews();
-      showToast(`${files.length} photo(s) added to queue`, "success");
+      showToast(`${adminPendingFiles.length} photo(s) queued`, "info");
     };
 
-    window.removeAdminExistingUrl = (idx) => {
-      const urlInput = document.getElementById('prod-image-urls');
-      const urls = urlInput.value.split(',').map(s => s.trim()).filter(Boolean);
-      urls.splice(idx, 1);
-      urlInput.value = urls.join(', ');
+    window.removePendingAdminFile = (idx) => {
+      adminPendingFiles.splice(idx, 1);
       renderAdminImagePreviews();
     };
 
-    window.removeAdminPendingFile = (idx) => {
-      const removed = adminPendingFiles.splice(idx, 1)[0];
-      if (removed?.previewUrl) URL.revokeObjectURL(removed.previewUrl);
+    window.removeExistingAdminUrl = (idx) => {
+      const inp = document.getElementById('prod-image-urls');
+      const urls = toArrayField(inp.value, []);
+      urls.splice(idx, 1);
+      inp.value = urls.join(', ');
       renderAdminImagePreviews();
     };
 
     window.renderAdminImagePreviews = () => {
       const box = document.getElementById('admin-img-preview-box');
       if (!box) return;
-      const existingUrls = document.getElementById('prod-image-urls').value.split(',').map(s => s.trim()).filter(Boolean);
+      const urlItems = toArrayField(document.getElementById('prod-image-urls').value, []);
+      let html = '';
 
-      if (existingUrls.length === 0 && adminPendingFiles.length === 0) {
-        box.innerHTML = `<span class="text-[10px] text-gray-400 italic py-1">No photos selected yet</span>`;
-        return;
-      }
+      urlItems.forEach((url, idx) => {
+        html += `
+          <div class="relative shrink-0 w-14 h-16 rounded-lg overflow-hidden border border-emerald-400 bg-white">
+            <img src="${escapeAttr(optimizeCloudinaryUrl(url, 'thumb'))}" loading="lazy" decoding="async" onerror="handleBrokenImg(this)" class="w-full h-full object-cover">
+            <button type="button" onclick="removeExistingAdminUrl(${idx})" class="absolute top-0.5 right-0.5 bg-rose-600 text-white w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center shadow">✕</button>
+          </div>
+        `;
+      });
 
-      const urlCards = existingUrls.map((url, idx) => `
-        <div class="relative w-14 h-16 rounded-lg overflow-hidden border border-gray-300 shrink-0 bg-white">
-          <img src="${escapeAttr(optimizeCloudinaryUrl(url, 'thumb'))}" onerror="handleBrokenImg(this)" class="w-full h-full object-cover">
-          ${idx === 0 && adminPendingFiles.length === 0 ? `<span class="absolute bottom-0 inset-x-0 bg-black/70 text-white text-[8px] text-center font-bold">Cover</span>` : ''}
-          <button type="button" onclick="removeAdminExistingUrl(${idx})" class="absolute top-0.5 right-0.5 bg-rose-600 text-white w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center">✕</button>
-        </div>
-      `);
+      adminPendingFiles.forEach((file, idx) => {
+        const objUrl = URL.createObjectURL(file);
+        html += `
+          <div class="relative shrink-0 w-14 h-16 rounded-lg overflow-hidden border border-amber-400 bg-white">
+            <img src="${objUrl}" class="w-full h-full object-cover">
+            <span class="absolute bottom-0 inset-x-0 bg-amber-500 text-white text-[8px] font-bold text-center">NEW</span>
+            <button type="button" onclick="removePendingAdminFile(${idx})" class="absolute top-0.5 right-0.5 bg-rose-600 text-white w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center shadow">✕</button>
+          </div>
+        `;
+      });
 
-      const fileCards = adminPendingFiles.map((item, idx) => `
-        <div class="relative w-14 h-16 rounded-lg overflow-hidden border-2 border-emerald-500 shrink-0 bg-white">
-          <img src="${item.previewUrl}" class="w-full h-full object-cover">
-          ${idx === 0 && existingUrls.length === 0 ? `<span class="absolute bottom-0 inset-x-0 bg-emerald-700 text-white text-[8px] text-center font-bold">Cover</span>` : ''}
-          <button type="button" onclick="removeAdminPendingFile(${idx})" class="absolute top-0.5 right-0.5 bg-rose-600 text-white w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center">✕</button>
-        </div>
-      `);
-
-      box.innerHTML = [...urlCards, ...fileCards].join('');
+      box.innerHTML = html || `<p class="text-[10px] text-gray-400">No photos selected yet.</p>`;
     };
 
-    window.saveProductForm = async () => {
-      const editId = document.getElementById('edit-prod-id').value;
-      const title = document.getElementById('prod-title').value.trim();
-      const price = Number(document.getElementById('prod-price').value);
-      const rawOldPrice = document.getElementById('prod-old-price').value ? Number(document.getElementById('prod-old-price').value) : null;
-      const oldPrice = (rawOldPrice && rawOldPrice > price) ? rawOldPrice : null;
-      const category = document.getElementById('prod-cat').value;
-      const colors = document.getElementById('prod-colors').value.split(',').map(s => s.trim()).filter(Boolean);
-      const sizes = document.getElementById('prod-sizes').value.split(',').map(s => s.trim()).filter(Boolean);
-      const description = document.getElementById('prod-desc').value.trim();
-      const limitedStock = document.getElementById('prod-limited-stock').checked;
-      const freeDelivery = document.getElementById('prod-free-delivery').checked;
-      const outOfStock = document.getElementById('prod-out-of-stock').checked;
-      const stockCount = document.getElementById('prod-stock-count').value ? Math.max(0, Number(document.getElementById('prod-stock-count').value)) : 0;
-
-      const pastedUrls = document.getElementById('prod-image-urls').value.split(',').map(s => s.trim()).filter(Boolean);
-
-      if (!title || isNaN(price) || price <= 0) {
-        return showToast("Valid Title and positive Price are required!", "error");
-      }
-
-      const btn = document.getElementById('save-prod-btn');
-      btn.disabled = true;
-      btn.innerText = adminPendingFiles.length ? `Uploading ${adminPendingFiles.length} photo(s)...` : "Saving Product...";
-
-      try {
-        let uploadedUrls = [];
-        for (const item of adminPendingFiles) {
-          const url = await uploadToCloudinary(item.file);
-          uploadedUrls.push(url);
-        }
-        const finalImages = [...pastedUrls, ...uploadedUrls];
-        if (finalImages.length === 0) {
-          throw new Error("Please add at least 1 product image!");
-        }
-
-        const payload = {
-          title,
-          price,
-          oldPrice,
-          category,
-          colors: colors.length ? colors : ['Standard'],
-          sizes: sizes.length ? sizes : ['Free Size'],
-          description,
-          limitedStock,
-          freeDelivery,
-          outOfStock,
-          stockCount,
-          images: finalImages,
-          imageUrl: finalImages[0]
-        };
-
-        if (editId) {
-          await updateDoc(doc(db, "products", editId), payload);
-          showToast("Product updated!", "success");
-        } else {
-          payload.createdAt = serverTimestamp();
-          await addDoc(collection(db, "products"), payload);
-          showToast("Product published!", "success");
-        }
-
-        resetProductForm();
-        await loadProducts();
-        cacheStoreLocally();
-        renderAdminProducts();
-        updateAdminSlideTargetOptions();
-      } catch (err) {
-        showToast(err.message, "error");
-      } finally {
-        btn.disabled = false;
-        btn.innerText = editId ? "Update Product" : "Publish Product";
-      }
+    window.loadAdminProducts = async () => {
+      await loadProducts();
+      renderAdminProducts();
+      renderAllCategoryUIs();
+      updateAdminSlideTargetOptions();
     };
 
-    window.editAdminProduct = (id) => {
-      const p = allProducts.find(item => item.id === id);
+    function renderAdminProducts() {
+      const container = document.getElementById('admin-products-list');
+      container.innerHTML = allProducts.map(p => {
+        const imgs = getProductImages(p);
+        const adLink = `${getSafeBaseUrl()}/?p=${p.id}`;
+        const safeId = escapeAttr(p.id);
+        const isArmed = deleteConfirmArmedId === p.id;
+        return `
+          <div class="bg-white p-3 rounded-2xl border border-[#EBE3DE] flex gap-3 items-center shadow-2xs">
+            <div class="relative shrink-0">
+              <img src="${escapeAttr(optimizeCloudinaryUrl(imgs[0], 'thumb'))}" loading="lazy" decoding="async" onerror="handleBrokenImg(this)" class="w-16 h-20 object-cover rounded-xl bg-[#F4EFEA]">
+              ${imgs.length > 1 ? `<span class="absolute bottom-1 right-1 bg-black/75 text-white text-[9px] font-bold px-1.5 rounded">${imgs.length}</span>` : ''}
+            </div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <h4 class="font-bold text-xs truncate">${escapeHTML(p.title)}</h4>
+              <p class="text-[11px] font-extrabold text-[#3A222C]">৳${p.price} <span class="text-gray-400 font-normal">• ${escapeHTML(p.category)}</span></p>
+              <div class="flex flex-wrap gap-1 pt-0.5">
+                <button type="button" data-copy="${escapeAttr(adLink)}" onclick="copyTextFromBtn(this, 'Direct Ad Link copied!')" class="bg-[#F4EFEA] text-[#3A222C] px-2 py-1 rounded text-[10px] font-bold">Ad Link</button>
+                <button type="button" data-pid="${safeId}" onclick="editProductForm(this.dataset.pid)" class="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-1 rounded text-[10px] font-bold">Edit</button>
+                <button type="button" data-pid="${safeId}" onclick="deleteProduct(this.dataset.pid)" class="${isArmed ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-600'} px-2 py-1 rounded text-[10px] font-bold transition">${isArmed ? 'Sure?' : 'Delete'}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.editProductForm = (id) => {
+      const p = allProducts.find(x => x.id === id);
       if (!p) return;
-      adminPendingFiles.forEach(item => item.previewUrl && URL.revokeObjectURL(item.previewUrl));
-      adminPendingFiles = [];
-
       document.getElementById('edit-prod-id').value = p.id;
       document.getElementById('prod-form-heading').innerText = "Edit Product";
       document.getElementById('cancel-edit-prod-btn').classList.remove('hidden');
@@ -3547,12 +3791,17 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
       document.getElementById('prod-title').value = p.title || '';
       document.getElementById('prod-price').value = p.price || '';
       document.getElementById('prod-old-price').value = p.oldPrice || '';
-      renderAllCategoryUIs();
-      const prodCatSel = document.getElementById('prod-cat');
-      if (p.category && !Array.from(prodCatSel.options).some(o => o.value === p.category)) {
-        prodCatSel.innerHTML += `<option value="${escapeAttr(p.category)}">${escapeHTML(p.category)}</option>`;
+
+      const catSelect = document.getElementById('prod-cat');
+      const prodCatVal = p.category || getEffectiveCategories()[0] || 'Georgette';
+      if (!Array.from(catSelect.options).some(o => o.value === prodCatVal)) {
+        const opt = document.createElement('option');
+        opt.value = prodCatVal;
+        opt.text = prodCatVal;
+        catSelect.appendChild(opt);
       }
-      prodCatSel.value = p.category || getEffectiveCategories()[0] || 'Georgette';
+      catSelect.value = prodCatVal;
+
       document.getElementById('prod-colors').value = toArrayField(p.colors, []).join(', ');
       document.getElementById('prod-sizes').value = toArrayField(p.sizes, []).join(', ');
       document.getElementById('prod-desc').value = p.description || '';
@@ -3560,14 +3809,16 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
       document.getElementById('prod-free-delivery').checked = !!p.freeDelivery;
       document.getElementById('prod-out-of-stock').checked = !!p.outOfStock;
       document.getElementById('prod-stock-count').value = p.stockCount || '';
-      document.getElementById('prod-image-urls').value = getProductImages(p).filter(u => u !== FALLBACK_IMG_SVG).join(', ');
+
+      const rawExisting = toArrayField(p.images, []);
+      const existingList = rawExisting.length > 0 ? rawExisting : (p.imageUrl ? [p.imageUrl] : []);
+      document.getElementById('prod-image-urls').value = existingList.join(', ');
+      adminPendingFiles = [];
       renderAdminImagePreviews();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     window.resetProductForm = () => {
-      adminPendingFiles.forEach(item => item.previewUrl && URL.revokeObjectURL(item.previewUrl));
-      adminPendingFiles = [];
       document.getElementById('edit-prod-id').value = '';
       document.getElementById('prod-form-heading').innerText = "Add New Product";
       document.getElementById('cancel-edit-prod-btn').classList.add('hidden');
@@ -3578,44 +3829,79 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
       ['prod-limited-stock', 'prod-free-delivery', 'prod-out-of-stock'].forEach(id => {
         document.getElementById(id).checked = false;
       });
+      adminPendingFiles = [];
       renderAdminImagePreviews();
     };
 
-    function renderAdminProducts() {
-      const container = document.getElementById('admin-products-list');
-      container.innerHTML = allProducts.map(p => {
-        const imgs = getProductImages(p);
-        const img = escapeAttr(optimizeCloudinaryUrl(imgs[0], 'thumb'));
-        const adLink = `${getSafeBaseUrl()}/?p=${encodeURIComponent(p.id)}`;
-        const safeId = escapeAttr(p.id);
-        const isArmed = deleteConfirmArmedId === p.id;
-        return `
-          <div class="bg-white p-3 rounded-2xl border border-[#EBE3DE] flex gap-3 items-center">
-            <div class="relative w-14 h-16 rounded-xl overflow-hidden shrink-0">
-              <img src="${img}" loading="lazy" decoding="async" onerror="handleBrokenImg(this)" class="w-full h-full object-cover">
-              ${imgs.length > 1 ? `<span class="absolute bottom-0 inset-x-0 bg-black/70 text-white text-[8px] text-center font-bold">${imgs.length} pics</span>` : ''}
-            </div>
-            <div class="flex-1 min-w-0 space-y-1">
-              <h4 class="font-bold text-xs truncate">${escapeHTML(p.title)}</h4>
-              <p class="text-xs font-extrabold text-[#3A222C]">৳${p.price} <span class="font-normal text-gray-500">• ${escapeHTML(p.category)}</span></p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <button type="button" onclick="navigator.clipboard.writeText('${escapeAttr(adLink)}'); showToast('Ad Link Copied!', 'success')" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-1 rounded-lg text-[10px] font-bold">Ad Link</button>
-                <button type="button" onclick="editAdminProduct('${safeId}')" class="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-1 rounded-lg text-[10px] font-bold">Edit</button>
-                <button type="button" onclick="deleteAdminProduct('${safeId}')" class="${isArmed ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-600'} px-2 py-1 rounded-lg text-[10px] font-bold transition">
-                  ${isArmed ? 'Sure?' : 'Delete'}
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
+    window.saveProductForm = async () => {
+      const editId = document.getElementById('edit-prod-id').value;
+      const title = document.getElementById('prod-title').value.trim();
+      const price = Number(document.getElementById('prod-price').value);
+      const oldPrice = Number(document.getElementById('prod-old-price').value) || null;
+      const category = document.getElementById('prod-cat').value;
+      const colors = toArrayField(document.getElementById('prod-colors').value, ['Standard']);
+      const sizes = toArrayField(document.getElementById('prod-sizes').value, ['Free Size']);
+      const description = document.getElementById('prod-desc').value.trim();
+      const limitedStock = document.getElementById('prod-limited-stock').checked;
+      const freeDelivery = document.getElementById('prod-free-delivery').checked;
+      const outOfStock = document.getElementById('prod-out-of-stock').checked;
+      const stockCount = Number(document.getElementById('prod-stock-count').value) || 0;
+      const existingUrls = toArrayField(document.getElementById('prod-image-urls').value, []);
 
-    window.deleteAdminProduct = async (id) => {
+      if (!title || !price || price <= 0) return showToast("Product Name & valid Price are required!", "error");
+
+      const btn = document.getElementById('save-prod-btn');
+      btn.disabled = true;
+      btn.innerText = adminPendingFiles.length > 0 ? `Uploading ${adminPendingFiles.length} Photo(s)...` : "Saving...";
+
+      try {
+        const uploadedUrls = [];
+        for (const f of adminPendingFiles) {
+          const url = await uploadToCloudinary(f);
+          uploadedUrls.push(url);
+        }
+        const finalImages = [...existingUrls, ...uploadedUrls];
+        if (finalImages.length === 0) throw new Error("Please add at least 1 product photo!");
+
+        const data = {
+          title,
+          price,
+          oldPrice,
+          category,
+          colors,
+          sizes,
+          description,
+          limitedStock,
+          freeDelivery,
+          outOfStock,
+          stockCount,
+          images: finalImages,
+          imageUrl: finalImages[0]
+        };
+
+        if (editId) {
+          await updateDoc(doc(db, "products", editId), data);
+          showToast("Product Updated!", "success");
+        } else {
+          await addDoc(collection(db, "products"), { ...data, createdAt: serverTimestamp() });
+          showToast("Product Published!", "success");
+        }
+        resetProductForm();
+        await loadAdminProducts();
+        cacheStoreLocally();
+      } catch (err) {
+        showToast("Error: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerText = editId ? "Update Product" : "Publish Product";
+      }
+    };
+
+    window.deleteProduct = async (id) => {
       if (deleteConfirmArmedId !== id) {
         deleteConfirmArmedId = id;
         renderAdminProducts();
-        showToast("Tap 'Sure?' again to confirm delete");
+        showToast("Tap 'Sure?' again to delete this product");
         setTimeout(() => {
           if (deleteConfirmArmedId === id) {
             deleteConfirmArmedId = null;
@@ -3626,180 +3912,11 @@ src="https://www.facebook.com/tr?id=1703866664734376&ev=PageView&noscript=1"
       }
       deleteConfirmArmedId = null;
       await deleteDoc(doc(db, "products", id));
-      showToast("Product deleted");
-      await loadProducts();
+      await loadAdminProducts();
       cacheStoreLocally();
-      renderAdminProducts();
-      updateAdminSlideTargetOptions();
+      showToast("Product Deleted");
     };
 
-    // ==================== ADMIN ORDERS MANAGEMENT ====================
-    async function loadAdminOrders() {
-      const snap = await getDocs(collection(db, "orders"));
-      allAdminOrders = snap.docs
-        .map(d => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
-      applyAdminOrderFilters();
-    }
-
-    window.filterAdminOrders = (status) => {
-      currentAdminOrderFilter = status;
-      document.querySelectorAll('.ord-filter-btn').forEach(b => {
-        b.className = b.innerText.includes(status)
-          ? "ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#3A222C] text-white"
-          : "ord-filter-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white border";
-      });
-      applyAdminOrderFilters();
-    };
-
-    window.applyAdminOrderFilters = () => {
-      const q = (document.getElementById('admin-order-search')?.value || '').trim().toLowerCase();
-      const filtered = allAdminOrders.filter(o => {
-        const matchStage = currentAdminOrderFilter === 'All' || o.status === currentAdminOrderFilter;
-        const matchQuery = !q ||
-          (o.invoice || '').toLowerCase().includes(q) ||
-          (o.customerPhone || '').toLowerCase().includes(q) ||
-          (o.customerName || '').toLowerCase().includes(q);
-        return matchStage && matchQuery;
-      });
-      renderAdminOrders(filtered);
-    };
-
-    function renderAdminOrders(orders) {
-      const container = document.getElementById('admin-orders-list');
-      if (orders.length === 0) {
-        container.innerHTML = `<p class="text-xs text-gray-400 text-center py-8 font-bold uppercase">No orders found.</p>`;
-        return;
-      }
-      const stages = ['Order Placed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled'];
-      container.innerHTML = orders.map(o => {
-        const itemsText = (o.items || []).map(i => `${i.title} (${i.color}/${i.size || 'Free'}) x${i.qty}`).join(', ');
-        const safeOrderId = escapeAttr(o.id);
-        const safeCid = escapeAttr(o.steadfastCid || '');
-        const isPaid = (o.paymentStatus || '').startsWith('Paid') || (o.paymentStatus || '').startsWith('Advance Paid');
-        const copySummary = `${o.invoice} | ${o.customerName} | ${o.customerPhone} | ${o.address} | COD: ৳${o.dueCodAmount ?? o.totalAmount}`;
-        return `
-          <div class="bg-white p-4 rounded-2xl border border-[#EBE3DE] space-y-2.5 shadow-2xs">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="font-extrabold text-xs text-[#3A222C] bg-[#F4EFEA] px-2.5 py-1 rounded-lg">${escapeHTML(o.invoice)}</span>
-                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${escapeHTML(o.paymentStatus || 'COD')}</span>
-                ${o.steadfastCid ? `<span class="text-[10px] font-mono bg-blue-50 text-blue-800 px-2 py-0.5 rounded font-bold">CID: ${escapeHTML(o.steadfastCid)}</span>` : ''}
-                ${!o.steadfastCid && o.steadfastNote ? `<span class="text-[10px] bg-rose-50 text-rose-700 px-2 py-0.5 rounded font-semibold">${escapeHTML(o.steadfastNote)}</span>` : ''}
-              </div>
-              <select onchange="updateOrderStage('${safeOrderId}', this.value)" class="px-2.5 py-1 border rounded-lg text-xs font-bold bg-[#FAFAFA]">
-                ${stages.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
-              </select>
-            </div>
-
-            <div class="text-xs space-y-0.5">
-              <p class="font-bold text-gray-900">${escapeHTML(o.customerName)} — <a href="tel:${escapeAttr(o.customerPhone)}" class="underline text-blue-600">${escapeHTML(o.customerPhone)}</a></p>
-              <p class="text-gray-600">${escapeHTML(o.address)} (${escapeHTML((o.zone || '').toUpperCase())})</p>
-              <p class="text-gray-700 font-medium">${escapeHTML(itemsText)}</p>
-              <p class="font-extrabold text-[#3A222C] pt-0.5">Total: ৳${o.totalAmount} • Paid: ৳${o.paidAmount || 0} • Due COD: ৳${o.dueCodAmount ?? o.totalAmount}</p>
-            </div>
-
-            <div class="flex flex-wrap gap-2 pt-1">
-              ${!o.steadfastCid ? `
-                <button type="button" onclick="manualSendSteadfast('${safeOrderId}')" class="bg-[#3A222C] text-white px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Send Steadfast</button>
-              ` : `
-                <button type="button" onclick="syncSteadfastStatus('${safeOrderId}', '${safeCid}')" class="bg-blue-600 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Sync Live Status</button>
-              `}
-              <button type="button" onclick="printShippingLabel('${safeOrderId}')" class="bg-gray-100 text-gray-800 px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Print Label</button>
-              <button type="button" onclick="navigator.clipboard.writeText('${escapeAttr(copySummary)}'); showToast('Order info copied!', 'success')" class="bg-[#F4EFEA] text-[#3A222C] px-3 py-1.5 rounded-xl text-[11px] font-bold uppercase">Copy Info</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    window.updateOrderStage = async (orderId, newStage) => {
-      const existing = allAdminOrders.find(o => o.id === orderId);
-      await updateDoc(doc(db, "orders", orderId), { status: newStage });
-      if (existing && newStage === 'Cancelled' && existing.status !== 'Cancelled') {
-        await adjustProductStock(existing.items || [], 1);
-      }
-      showToast(`Order marked as ${newStage}`, "success");
-      loadAdminOrders();
-    };
-
-    window.manualSendSteadfast = async (orderDocId) => {
-      const o = allAdminOrders.find(item => item.id === orderDocId);
-      if (!o) return;
-      const itemsText = (o.items || []).map(i => `${i.title} (${i.color}) x${i.qty}`).join(', ');
-      const res = await sendParcelToSteadfast({
-        invoice: o.invoice,
-        recipient_name: o.customerName,
-        recipient_phone: o.customerPhone,
-        recipient_address: o.address,
-        cod_amount: o.dueCodAmount ?? o.totalAmount,
-        note: itemsText
-      });
-      if (res && res.status === 200 && res.consignment) {
-        await updateDoc(doc(db, "orders", orderDocId), {
-          status: 'Packed',
-          steadfastCid: res.consignment.consignment_id,
-          steadfastNote: ''
-        });
-        showToast("Sent to Steadfast! CID: " + res.consignment.consignment_id, "success");
-        loadAdminOrders();
-      } else {
-        showToast(res?.message || "Steadfast Error: Check API Keys", "error");
-      }
-    };
-
-    window.syncSteadfastStatus = async (orderDocId, cid) => {
-      try {
-        const res = await fetch('/api/steadfast', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'check_status',
-            payload: { consignment_id: cid },
-            credentials: { apiKey: storeSettings.sfApiKey, secretKey: storeSettings.sfSecretKey }
-          })
-        });
-        const data = await res.json();
-        const sfStatus = (data?.delivery_status || '').toLowerCase();
-        let mappedStage = null;
-        if (sfStatus.includes('delivered')) mappedStage = 'Delivered';
-        else if (sfStatus.includes('pending') || sfStatus.includes('hold')) mappedStage = 'Out for Delivery';
-        else if (sfStatus.includes('transit')) mappedStage = 'Shipped';
-
-        if (mappedStage) {
-          await updateDoc(doc(db, "orders", orderDocId), { status: mappedStage });
-          loadAdminOrders();
-        }
-        showToast(`Steadfast Status: ${data?.delivery_status || 'In Review'}`, "success");
-      } catch (e) {
-        showToast("Could not sync status", "error");
-      }
-    };
-
-    window.printShippingLabel = (orderDocId) => {
-      const o = allAdminOrders.find(item => item.id === orderDocId);
-      if (!o) return;
-      const printArea = document.getElementById('print-area');
-      printArea.classList.remove('hidden');
-      printArea.innerHTML = `
-        <div style="border: 2px solid #000; padding: 14px; max-width: 360px; font-family: sans-serif;">
-          <h2 style="margin:0; font-size: 18px;">TIJARATUL KHAIR</h2>
-          <p style="margin:2px 0 8px; font-size: 11px;">Trading & Commerce • Helpline: ${escapeHTML(storeSettings.whatsapp)}</p>
-          <hr/>
-          <p style="margin:6px 0; font-size: 13px;"><strong>Parcel ID:</strong> ${escapeHTML(o.invoice)}</p>
-          <p style="margin:4px 0; font-size: 13px;"><strong>Steadfast CID:</strong> ${escapeHTML(o.steadfastCid || 'Pending')}</p>
-          <p style="margin:4px 0; font-size: 13px;"><strong>Customer:</strong> ${escapeHTML(o.customerName)}</p>
-          <p style="margin:4px 0; font-size: 13px;"><strong>Phone:</strong> ${escapeHTML(o.customerPhone)}</p>
-          <p style="margin:4px 0; font-size: 13px;"><strong>Address:</strong> ${escapeHTML(o.address)}</p>
-          <hr/>
-          <p style="margin:6px 0; font-size: 15px;"><strong>COD Amount: ৳${o.dueCodAmount ?? o.totalAmount}</strong></p>
-        </div>
-      `;
-      window.print();
-      printArea.classList.add('hidden');
-    };
-
-    renderAdminImagePreviews();
     init();
   </script>
 </body>
