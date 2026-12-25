@@ -59,6 +59,48 @@
       #print-area { position: fixed; left: 0; top: 0; width: 100%; background: white; padding: 16px; z-index: 9999; }
     }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="liquid-glass">
+@media screen {
+html,body{font-family:'Plus Jakarta Sans','Hind Siliguri',sans-serif}
+.font-serif-brand{font-family:'Playfair Display','Hind Siliguri',serif}
+html{background:#F6F1F3} body{background:transparent}
+body::before{content:"";position:fixed;inset:-10vmax;z-index:-1;pointer-events:none;background:
+radial-gradient(40vmax 40vmax at 10% 14%,#F1BFD0,transparent 70%),
+radial-gradient(45vmax 45vmax at 92% 24%,#D3C5F1,transparent 70%),
+radial-gradient(45vmax 45vmax at 22% 88%,#F6DAAE,transparent 70%),
+radial-gradient(38vmax 38vmax at 82% 84%,#C3E0DB,transparent 70%),#F6F1F3}
+body :is(.bg-white,.bg-\[\#FAFAFA\],.bg-\[\#F8F6F4\]):is(.border,.rounded-xl,.rounded-2xl,.rounded-3xl):not([class*="hover:bg-"]:hover){background-color:rgba(255,255,255,.6)}
+body .bg-\[\#F4EFEA\]:not([class*="hover:bg-"]:hover){background-color:rgba(58,34,44,.07)}
+body :is(.rounded-2xl,.rounded-3xl).border-\[\#EBE3DE\]:not([class*="ring-"]){border-color:rgba(255,255,255,.9);box-shadow:0 10px 30px -14px rgba(58,34,44,.28),inset 0 1px 0 #fff}
+body .rounded-2xl:not([class*="rounded-t"],[class*="rounded-b"]){border-radius:22px}
+body .rounded-xl{border-radius:15px}
+body .bg-\[\#3A222C\]:not([class*="ring-"]){background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.02) 55%,rgba(0,0,0,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 7px 18px -9px rgba(58,34,44,.7)}
+body :is(header.sticky,.fixed.bottom-0.inset-x-0){background-color:rgba(255,255,255,.55);border-color:rgba(255,255,255,.85);box-shadow:0 8px 30px -14px rgba(58,34,44,.3),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+body .fixed.inset-0:is(.bg-black\/50,.bg-black\/60){background-color:rgba(44,24,34,.34);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body .fixed.inset-0 > :is(.bg-white,.bg-\[\#FAFAFA\],.bg-\[\#F8F6F4\]){background-color:rgba(255,255,255,.88)!important}
+body .fixed.z-50.bg-white{background-color:rgba(255,255,255,.8)!important;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+body :is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]),select,textarea):not([class*="text-white"]){background-color:rgba(255,255,255,.72)}
+body :is(button,a,input,select,textarea):focus-visible{outline:2px solid rgba(58,34,44,.6);outline-offset:2px}
+body button:active{scale:.97}
+@media (max-width:639px){
+body .fixed.bottom-0.inset-x-0{left:8px;right:8px;bottom:6px;border-radius:24px;border-width:1px}
+body .fixed.bottom-16.right-3{bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body :is(header.sticky,.fixed.bottom-0.inset-x-0){background-color:rgba(255,255,255,.97)}}
+}
+</style>
+<style id="lg2">
+@media screen{
+body::before{background:radial-gradient(circle at 10% 20%,#F49FC0 0 8vmax,transparent 26vmax),radial-gradient(circle at 90% 14%,#B5A0F5 0 8vmax,transparent 28vmax),radial-gradient(circle at 80% 64%,#FFC48C 0 7vmax,transparent 25vmax),radial-gradient(circle at 14% 82%,#8ED8D2 0 7vmax,transparent 26vmax),linear-gradient(160deg,#FBE8F0,#EEE8FB 50%,#FFF0E0)}
+body :is(.bg-white,.bg-\[\#FAFAFA\],.bg-\[\#F8F6F4\]):is(.border,.rounded-xl,.rounded-2xl,.rounded-3xl):not([class*="hover:bg-"]:hover){background-color:rgba(255,255,255,.3);background-image:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.18) 42%,rgba(255,255,255,.08) 65%,rgba(255,255,255,.45))}
+body :is(.rounded-2xl,.rounded-3xl).border:not([class*="ring-"]){border-color:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,inset 0 0 22px rgba(255,255,255,.45),0 18px 36px -22px rgba(88,40,90,.55)}
+body :is(button,a,span).bg-white{background-image:none!important;background-color:rgba(255,255,255,.94)!important}
+body header.sticky{top:8px;margin:8px 8px 0;border:1px solid #fff;border-radius:24px;background-color:rgba(255,255,255,.4)}
+body .fixed.bottom-0.inset-x-0{background-color:rgba(255,255,255,.45)}
+body .bg-\[\#3A222C\]:not([class*="ring-"]){background-image:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.04) 48%,rgba(190,70,130,.3));box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 10px 22px -10px rgba(88,30,70,.75)}
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#3A222C] selection:text-white pb-20 sm:pb-0">
 
