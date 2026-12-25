@@ -1,46 +1,12 @@
-return res.redirect(
-      302,
-      `${origin}/?pay_status=${finalStatus}&verified=${verified}&order_id=${encodeURIComponent(orderId)}&trx=${encodeURIComponent(trx || 'UNVERIFIED')}`
-    );
-  }
+import crypto from 'node:crypto';
 
-  if (req.method !== 'POST') {
-    return res.status(405).json({ ok: false, message: 'Method Not Allowed' });
-  }
+// Signs a verified gateway result so it cannot be faked by typing a URL
+function signReturn(orderId, trx, amt) {
+  const key = [process.env.BKASH_APP_SECRET, process.env.SSLC_STORE_PASS, process.env.UDDOKTAPAY_API_KEY].filter(Boolean).join('|');
+  return key ? crypto.createHmac('sha256', key).update(`${orderId}|${trx}|${amt}`).digest('hex') : '';
+}
 
-  const { action, provider, mode = 'live', gatewayConfig = {}, order = {}, origin: reqOrigin } = body;
-
-  try {
-    if (action !== 'init_payment') {
-      return res.status(400).json({ ok: false, message: 'Invalid payment action' });
-    }
-
-    if (!order?.orderDocId || !order?.invoice || !order?.amount || Number(order.amount) <= 0) {
-      return res.status(400).json({ ok: false, message: 'Invalid order details for payment.' });
-    }
-
-    const origin = getBaseOrigin(req, reqOrigin);
-    const cleanMode = mode === 'sandbox' ? 'sandbox' : 'live';
-    const callbackBase = `${origin}/api/payment?callback=true&provider=${encodeURIComponent(provider)}&mode=${encodeURIComponent(cleanMode)}&orderId=${encodeURIComponent(order.orderDocId)}`;
-
-    // 1. bKash Official Tokenized PGW
-    if (provider === 'bkash') {
-      const appKey = String(process.env.BKASH_APP_KEY || gatewayConfig?.key1 || '').trim();
-      const appSecret = String(process.env.BKASH_APP_SECRET || gatewayConfig?.key2 || '').trim();
-      const username = String(process.env.BKASH_USERNAME || '').trim();
-      const password = String(process.env.BKASH_PASSWORD || '').trim();
-      const baseUrl = getBkashBaseUrl(cleanMode);
-
-      if (!appKey || !appSecret || !username || !password) {
-        return res.status(400).json({
-          ok: false,
-          message: 'Vercel Environment Variables-এ BKASH_APP_KEY, BKASH_APP_SECRET, BKASH_USERNAME, BKASH_PASSWORD সেট করুন।'
-        });
-      }
-
-      const tokenRes = await fetch(`${baseUrl}/tokenized/checkout/token/grant`, {
-        method: 'POST',
-        head// Configure CORS and disable caching for payment endpoints
+// Configure CORS and disable caching for payment endpoints
 function setCorsHeaders(res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -146,6 +112,7 @@ export default async function handler(req, res) {
 
     let finalStatus = 'failed';
     let verified = '0';
+    let amt = '';
     let trx = paymentID || invoiceId || body?.tran_id || body?.bank_tran_id || '';
 
     try {
@@ -183,7 +150,7 @@ export default async function handler(req, res) {
               ) {
                 finalStatus = 'success';
                 verified = '1';
-                trx = execData.trxID || paymentID;
+                trx = execData.trxID || paymentID; amt = String(execData.amount || '');
               }
             }
           }
@@ -204,7 +171,7 @@ export default async function handler(req, res) {
             if (valData?.status === 'VALID' || valData?.status === 'VALIDATED') {
               finalStatus = 'success';
               verified = '1';
-              trx = valData.tran_id || valData.bank_tran_id || valId;
+              trx = valData.tran_id || valData.bank_tran_id || valId; amt = String(valData.amount || '');
             }
           }
         }
@@ -227,7 +194,7 @@ export default async function handler(req, res) {
             if (String(vData?.status || '').toUpperCase() === 'COMPLETED') {
               finalStatus = 'success';
               verified = '1';
-              trx = vData.transaction_id || invoiceId;
+              trx = vData.transaction_id || invoiceId; amt = String(vData.amount || '');
             }
           }
         }
@@ -236,7 +203,54 @@ export default async function handler(req, res) {
       finalStatus = 'failed';
       verified = '0';
     }
-ers: { 'Content-Type': 'application/json', username, password },
+
+    return res.redirect(
+      302,
+      `${origin}/?pay_status=${finalStatus}&verified=${verified}&order_id=${encodeURIComponent(orderId)}&trx=${encodeURIComponent(trx || 'UNVERIFIED')}&amt=${encodeURIComponent(amt)}&sig=${verified === '1' ? signReturn(orderId, trx || 'UNVERIFIED', amt) : ''}`
+    );
+  }
+
+  if (req.method !== 'POST') {
+    return res.status(405).json({ ok: false, message: 'Method Not Allowed' });
+  }
+
+  const { action, provider, mode = 'live', gatewayConfig = {}, order = {}, origin: reqOrigin } = body;
+
+  try {
+    if (action === 'verify_return') {
+      const good = signReturn(body.orderDocId, body.trx, body.amt);
+      return res.status(200).json({ ok: Boolean(good) && body.sig === good });
+    }
+    if (action !== 'init_payment') {
+      return res.status(400).json({ ok: false, message: 'Invalid payment action' });
+    }
+
+    if (!order?.orderDocId || !order?.invoice || !order?.amount || Number(order.amount) <= 0) {
+      return res.status(400).json({ ok: false, message: 'Invalid order details for payment.' });
+    }
+
+    const origin = getBaseOrigin(req, reqOrigin);
+    const cleanMode = mode === 'sandbox' ? 'sandbox' : 'live';
+    const callbackBase = `${origin}/api/payment?callback=true&provider=${encodeURIComponent(provider)}&mode=${encodeURIComponent(cleanMode)}&orderId=${encodeURIComponent(order.orderDocId)}`;
+
+    // 1. bKash Official Tokenized PGW
+    if (provider === 'bkash') {
+      const appKey = String(process.env.BKASH_APP_KEY || gatewayConfig?.key1 || '').trim();
+      const appSecret = String(process.env.BKASH_APP_SECRET || gatewayConfig?.key2 || '').trim();
+      const username = String(process.env.BKASH_USERNAME || '').trim();
+      const password = String(process.env.BKASH_PASSWORD || '').trim();
+      const baseUrl = getBkashBaseUrl(cleanMode);
+
+      if (!appKey || !appSecret || !username || !password) {
+        return res.status(400).json({
+          ok: false,
+          message: 'Vercel Environment Variables-এ BKASH_APP_KEY, BKASH_APP_SECRET, BKASH_USERNAME, BKASH_PASSWORD সেট করুন।'
+        });
+      }
+
+      const tokenRes = await fetch(`${baseUrl}/tokenized/checkout/token/grant`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', username, password },
         body: JSON.stringify({ app_key: appKey, app_secret: appSecret })
       });
       const tokenData = safeParseJSON(await tokenRes.text());
@@ -345,4 +359,5 @@ ers: { 'Content-Type': 'application/json', username, password },
   } catch (err) {
     return res.status(500).json({ ok: false, message: err?.message || 'Payment server error' });
   }
+}
 }
